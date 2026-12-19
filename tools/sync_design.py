@@ -1,0 +1,193 @@
+"""Dizayn papkasidan (index.html, i18n.js, visit.js, img/, lib/) Django fayllarini yangilaydi.
+
+Ishlatish:  python tools/sync_design.py <dizayn papkasi>
+Yaratadi: templates/core/index.html, templates/core/_products.html, static/css/site.css,
+          static/js/site.js, static/js/visit.js, core/content/texts.json, static/img, static/lib.
+Har bir almashtirish aniq bir marta topilishi shart, aks holda skript to'xtaydi (dizayn kodi o'zgargan bo'lsa).
+"""
+import json, re, shutil, subprocess, sys
+from pathlib import Path
+
+D = Path(sys.argv[1])
+P = Path(__file__).resolve().parent.parent
+
+
+def R(s, a, b, count=1):
+    n = s.count(a)
+    if n != count:
+        sys.exit(f"Topilmadi ({n} marta): {a[:100]!r}")
+    return s.replace(a, b)
+
+
+# ---------- texts.json ----------
+raw = subprocess.run(["node", "-e", f"global.window={{}};require({json.dumps(str(D / 'i18n.js'))});process.stdout.write(JSON.stringify(window.T))"],
+                     capture_output=True, text=True, check=True, encoding="utf-8").stdout
+T = json.loads(raw)
+EXTRA = {
+    "uz": {"hero.b1dev": "Xizmatlarni ko'rish", "foot.hsDev": "Xizmatlar",
+           "visit.listNp": ["Eshik oldida kutib olish", "Qabulxonada suhbat", "Qilingan loyihalar", "Dasturchilar bo'limi", "Uchrashuv xonasi"],
+           "visit.d3np": "Biznesingiz uchun dasturni buyurtma asosida ishlab chiqamiz. Nimadan boshlaymiz?",
+           "contact.ok": "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
+           "contact.err": "Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki Telegram orqali yozing.",
+           "contact.sending": "Yuborilmoqda…", "bot.qDev": "Ishlab chiqish",
+           "contact.hours": 'Ish vaqti', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Telefon', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Sayt', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: biznes uchun IT mahsulotlar va dasturlar",
+           "meta.desc": "Saidex: veb-saytlar, Telegram botlar, mobil ilovalar va biznes jarayonlarini avtomatlashtirish. Bepul konsultatsiya. Toshkent, O'zbekiston."},
+    "ru": {"hero.b1dev": "Смотреть услуги", "foot.hsDev": "Услуги",
+           "visit.listNp": ["Встреча у двери", "Разговор на ресепшене", "Наши проекты", "Отдел разработки", "Переговорная"],
+           "visit.d3np": "Разработаем программу под ваш бизнес на заказ. С чего начнём?",
+           "contact.ok": "Спасибо! Заявка принята. Мы скоро свяжемся с вами.",
+           "contact.err": "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
+           "contact.sending": "Отправка…", "bot.qDev": "Разработка",
+           "contact.hours": 'Время работы', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Телефон', 'whatsapp': 'WhatsApp', 'email': 'Почта', 'website': 'Сайт', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: IT-продукты и программы для бизнеса",
+           "meta.desc": "Saidex: сайты, Telegram-боты, мобильные приложения и автоматизация бизнес-процессов. Бесплатная консультация. Ташкент, Узбекистан."},
+    "en": {"hero.b1dev": "See services", "foot.hsDev": "Services",
+           "visit.listNp": ["Welcome at the door", "Talk at reception", "Our projects", "Development team", "Meeting room"],
+           "visit.d3np": "We build custom software for your business. Where shall we start?",
+           "contact.ok": "Thank you! Your request has been received. We will contact you soon.",
+           "contact.err": "Could not send. Please try again or message us on Telegram.",
+           "contact.sending": "Sending…", "bot.qDev": "Development",
+           "contact.hours": 'Working hours', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Phone', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Website', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: IT products and software for business",
+           "meta.desc": "Saidex: websites, Telegram bots, mobile apps and business process automation. Free consultation. Tashkent, Uzbekistan."},
+}
+for l, d in EXTRA.items():
+    for k, v in d.items():
+        a, b = k.split(".")
+        T[l].setdefault(a, {})[b] = v
+    T[l]["contact"].setdefault("hoursV", "")
+(P / "core/content/texts.json").write_text(json.dumps(T, ensure_ascii=False, indent=1), encoding="utf-8")
+
+# ---------- assets ----------
+for sub in ("img", "lib"):
+    shutil.copytree(D / sub, P / "static" / sub, dirs_exist_ok=True)
+for f in ("manager-back.png", "manager.png", "recep.png"):  # ishlatilmaydi
+    (P / "static/img/office" / f).unlink(missing_ok=True)
+
+# ---------- index.html -> template + css + js ----------
+s = (D / "index.html").read_text(encoding="utf-8")
+m = re.search(r"<style>\n?(.*?)</style>", s, re.S)
+(P / "static/css/site.css").write_text(m.group(1), encoding="utf-8")
+s = s.replace(m.group(0), "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">")
+m = re.search(r'<script src="i18n.js"></script>\n<script>\n(.*?)</script>\n', s, re.S)
+js = m.group(1)
+s = s.replace(m.group(0), "@@SCRIPTS@@\n")
+s = R(s, '<script src="lib/three.min.js"></script>\n<script src="visit.js"></script>\n', "")
+s = re.sub(r'<script type="module">.*?</script>\n?', "", s, flags=re.S)  # artifact runtime
+s = re.sub(r'<meta name="claude:search"[^>]*>\n', "", s)
+s = re.sub(r'(src|href)="img/([^"]+)"', lambda m: f"{m.group(1)}=\"{{% static 'img/{m.group(2)}' %}}\"", s)
+s = re.sub(r'(<(\w+)\b[^<>]*\sdata-t="([\w.]+)"[^<>]*>)([^<]*)(</\2>)',
+           lambda m: f'{m.group(1)}{{% t "{m.group(3)}"{" h2=1" if m.group(2) == "h2" else ""} %}}{m.group(5)}', s)
+s = re.sub(r'(\sdata-tp="([\w.]+)")', lambda m: f'{m.group(1)} placeholder="{{% t "{m.group(2)}" %}}"', s)
+
+s = R(s, '<html lang="uz">', '<html lang="{{ lang }}">')
+s = re.sub(r"<title>[^<]*</title>", lambda _: """<title>{% t "meta.title" %}</title>
+<meta name="description" content="{% t "meta.desc" %}">
+<link rel="canonical" href="{{ abs_urls|get_item:lang }}">
+{% for code, url in abs_urls.items %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ abs_urls.uz }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% t "meta.title" %}">
+<meta property="og:description" content="{% t "meta.desc" %}">
+<meta property="og:url" content="{{ abs_urls|get_item:lang }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<meta name="theme-color" content="#13285c">""", s, count=1)
+s = R(s, "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">",
+      "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">\n<link rel=\"icon\" href=\"{% static 'img/favicon.ico' %}\" sizes=\"any\">\n<link rel=\"apple-touch-icon\" href=\"{% static 'img/favicon-180.png' %}\">")
+if '<li><a href="#mahsulotlar" data-t="nav.prod">' in s:  # tepadagi menyu havolalari (dizayndan olib tashlangan bo'lishi mumkin)
+    s = R(s, '<li><a href="#mahsulotlar" data-t="nav.prod">{% t "nav.prod" %}</a></li>',
+          '{% if flags.showProducts %}<li><a href="#mahsulotlar" data-t="nav.prod">{% t "nav.prod" %}</a></li>{% endif %}')
+s = R(s, '<button type="button" data-l="uz" aria-pressed="true">UZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>',
+      '{% for code, url in lang_urls.items %}<button type="button" data-l="{{ code }}" aria-pressed="{% if code == lang %}true{% else %}false{% endif %}">{{ code|upper }}</button>{% endfor %}')
+s = R(s, '<a class="btn pri" href="#mahsulotlar"><span data-t="hero.b1">{% t "hero.b1" %}</span>',
+      '{% if flags.showProducts %}<a class="btn pri" href="#mahsulotlar"><span data-t="hero.b1">{% t "hero.b1" %}</span>{% else %}<a class="btn pri" href="#ishlab-chiqish"><span data-t="hero.b1dev">{% t "hero.b1dev" %}</span>{% endif %}')
+m = re.search(r'<section class="band alt" id="mahsulotlar">.*?</section>\n', s, re.S)
+(P / "templates/core/_products.html").write_text(
+    "{% load saidex %}{# \"Tayyor mahsulotlar\" bo'limi. Admin > Sayt sozlamalari > show_products bilan yoqiladi. #}\n" + m.group(0), encoding="utf-8")
+s = s.replace(m.group(0), '{% if flags.showProducts %}{% include "core/_products.html" %}{% endif %}\n')
+# Loyihalar va fikrlar faqat admin paneldan: yozuv bo'lmasa bo'lim umuman chiqmaydi, namuna/izoh yo'q
+for key in ("work", "rev"):
+    s = R(s, f'\n    <p class="note" data-t="{key}.note">{{% t "{key}.note" %}}</p>', "")
+s = R(s, '<p class="note" data-t="contact.note">{% t "contact.note" %}</p>', '')
+for sid, flag in (("loyihalar", "hasProjects"), ("fikrlar", "hasReviews")):
+    m = re.search(rf'<section class="band[^"]*" id="{sid}">.*?</section>\n', s, re.S)
+    s = s.replace(m.group(0), f"{{% if flags.{flag} %}}" + m.group(0).rstrip("\n") + "{% endif %}\n")
+s = R(s, '<li><a href="#loyihalar" data-t="nav.work">{% t "nav.work" %}</a></li>', '{% if flags.hasProjects %}<li><a href="#loyihalar" data-t="nav.work">{% t "nav.work" %}</a></li>{% endif %}')
+s = R(s, '<li><a href="#fikrlar" data-t="nav.rev">{% t "nav.rev" %}</a></li>', '{% if flags.hasReviews %}<li><a href="#fikrlar" data-t="nav.rev">{% t "nav.rev" %}</a></li>{% endif %}')
+# Aloqa kanallari admin paneldan (Aloqa kanallari jadvali)
+m = re.search(r'<div class="ways">.*?\n      </div>\n', s, re.S)
+s = s.replace(m.group(0), """<div class="ways">
+        {% for c in contacts %}<a class="way" href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}><div class="ic">{% include "core/_icon.html" with p=c.platform %}</div><div>{% if c.label %}<span>{{ c.label }}</span>{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}<b>{{ c.value }}</b></div></a>
+        {% endfor %}{% if site.work_hours %}<div class="way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8DB4FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span data-t="contact.hours">{% t "contact.hours" %}</span><b data-t="contact.hoursV">{% t "contact.hoursV" %}</b></div></div>{% endif %}
+      </div>
+""")
+s = R(s, '<li><a href="https://t.me/saidex_uz">Telegram</a></li>',
+      '{% for c in footer_contacts %}<li><a href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{% if c.label %}{{ c.label }}{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}</a></li>{% endfor %}')
+s = R(s, '<h4 data-t="foot.hs">{% t "foot.hs" %}</h4>', '{% if flags.showProducts %}<h4 data-t="foot.hs">{% t "foot.hs" %}</h4>{% else %}<h4 data-t="foot.hsDev">{% t "foot.hsDev" %}</h4>{% endif %}')
+s = R(s, '<form id="f">', '<form id="f" method="post" action="{% url \'api_lead\' %}">{% csrf_token %}\n      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">')
+s = R(s, "@@SCRIPTS@@", """{{ T|json_script:"saidex-texts" }}
+{{ bootstrap|json_script:"saidex-data" }}
+<script>window.T=JSON.parse(document.getElementById('saidex-texts').textContent);window.SAIDEX=JSON.parse(document.getElementById('saidex-data').textContent);</script>
+<script src="{% static 'js/site.js' %}"></script>
+<script src="{% static 'lib/three.min.js' %}"></script>
+<script src="{% static 'js/visit.js' %}"></script>""")
+left = [l for l in re.findall(r'data-t="[^"]+"[^>]*>(?!\{%)[^<]+<', s)]
+(P / "templates/core/index.html").write_text("{% load static saidex %}" + s, encoding="utf-8")
+
+# ---------- site.js ----------
+j = js
+j = R(j, "const ic=[", "// Saidex sayti: window.T (matnlar) va window.SAIDEX (sozlamalar) shablondan keladi.\nconst S=window.SAIDEX||{},ST=S.static||'/static/',PROD=!!S.showProducts;\nconst svc=(S.media&&S.media.services)||[],kindOf=i=>((svc[i]&&svc[i].kind)||i%4+1)-1;\nconst esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst ic=[")
+j = R(j, "const $=id=>document.getElementById(id);", """const $=id=>document.getElementById(id);
+const csrf=()=>(document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)||[])[1]||(document.querySelector('[name=csrfmiddlewaretoken]')||{}).value||'';
+const post=(url,data)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':csrf()},body:JSON.stringify(data)});""")
+j = R(j, "let lang='uz',slide=0;\ntry{const s=localStorage.getItem('saidex-lang');if(s&&T[s])lang=s}catch(e){}", "let lang=T[S.lang]?S.lang:'uz',slide=0;")
+j = R(j, "try{localStorage.setItem('saidex-lang',l)}catch(e){}", "try{localStorage.setItem('saidex-lang',l)}catch(e){}\n if(S.langUrls&&S.langUrls[l]&&location.pathname!==S.langUrls[l])history.replaceState(null,'',S.langUrls[l]+location.hash);")
+j = R(j, "['mahsulotlar','prod'],", "...(PROD?[['mahsulotlar','prod']]:[]),")
+j = R(j, " $('prods').innerHTML=L.prod.items.map(", " if($('prods'))$('prods').innerHTML=L.prod.items.map(")
+j = R(j, "['loyihalar','work'],['fikrlar','rev'],", "...(S.hasProjects?[['loyihalar','work']]:[]),...(S.hasReviews?[['fikrlar','rev']]:[]),")
+j = R(j, " $('vlist').innerHTML=L.visit.list.map(", " $('vlist').innerHTML=(PROD?L.visit.list:L.visit.listNp).map(")
+j = R(j, " $('works').innerHTML=L.work.items.map((p,i)=>`<article class=\"wk\"><div class=\"shot\">${shots[i]}</div><div class=\"tx\"><span class=\"tag\">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');",
+      " if($('works')){const md=(S.media&&S.media.projects)||[];$('works').innerHTML=L.work.items.map((p,i)=>{const m=md[i]||{},pic=m.img?`<img src=\"${esc(m.img)}\" alt=\"${esc(p[1])}\" loading=\"lazy\" style=\"width:100%;height:100%;object-fit:cover\">`:shots[((m.ill||i+1)-1)%shots.length],tag=m.url?'a':'article',hr=m.url?` href=\"${esc(m.url)}\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none\"`:'';return `<${tag} class=\"wk\"${hr}><div class=\"shot\">${pic}</div><div class=\"tx\"><span class=\"tag\">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div></${tag}>`}).join('')}")
+j = R(j, " $('reviews').innerHTML=[1,2,3].map(()=>`<figure class=\"q\">${q}<blockquote>${L.rev.q}</blockquote><figcaption class=\"who\"><div class=\"av\"></div><div><b>${L.rev.name}</b><span>${L.rev.role}</span></div></figcaption></figure>`).join('');",
+      " if($('reviews')){const rv=L.rev.items||[],ra=(S.media&&S.media.reviews)||[];$('reviews').innerHTML=rv.map((r,i)=>`<figure class=\"q\" style=\"border-style:solid\">${q}<blockquote>${esc(r[0])}</blockquote><figcaption class=\"who\">${ra[i]&&ra[i].img?`<img class=\"av\" src=\"${esc(ra[i].img)}\" alt=\"${esc(r[1])}\" style=\"object-fit:cover;border-style:solid\">`:`<div class=\"av\" style=\"border-style:solid;display:grid;place-items:center;font-weight:700;color:#8DB4FF;background:rgba(61,107,255,.18)\">${esc((r[1]||'?').trim().charAt(0).toUpperCase())}</div>`}<div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></figcaption></figure>`).join('')}")
+j = R(j, "sv.innerHTML=L.contact.opts.map(o=>`<option>${o}</option>`)", "sv.innerHTML=(PROD?L.contact.opts:L.contact.opts.slice(1)).map(o=>`<option>${o}</option>`)")
+j = R(j, " $('fs').innerHTML=L.foot.s.map(s=>`<li><a href=\"#mahsulotlar\">${s}</a></li>`).join('');",
+      " $('fs').innerHTML=PROD?L.foot.s.map(s=>`<li><a href=\"#mahsulotlar\">${esc(s)}</a></li>`).join(''):L.dev.items.map(d=>`<li><a href=\"#ishlab-chiqish\">${esc(d[0])}</a></li>`).join('');")
+j = R(j, "<img src=\"img/mock/${im}.svg\" alt=\"\">", "<img src=\"${ST}img/mock/${im}.svg\" alt=\"\">")
+j = R(j, "document.getElementById(go==='cons'?'aloqa':'mahsulotlar')", "document.getElementById(go==='cons'?'aloqa':(PROD?'mahsulotlar':'ishlab-chiqish'))")
+j = R(j, "return['prod','prod'];", "return PROD?['prod','prod']:['dev','cons'];")
+j = R(j, "setTimeout(()=>{ty.remove();const [k,go]=intent(q);addM(T[lang].bot.a[k],'b',go)},900)}",
+      "const t0=Date.now(),done=(k,go)=>setTimeout(()=>{ty.remove();addM(T[lang].bot.a[k]||T[lang].bot.a.def,'b',go)},Math.max(0,900-(Date.now()-t0)));\n  if(S.api&&S.api.chat)post(S.api.chat,{q,lang}).then(r=>r.ok?r.json():Promise.reject()).then(d=>done(d.key,d.go)).catch(()=>done(...intent(q)));else done(...intent(q))}")
+j = R(j, "const keys=['prod','price','visit','cons'];$('cbQ').innerHTML='';T[lang].bot.q.forEach((t,i)=>{",
+      "const keys=[PROD?'prod':'dev','price','visit','cons'];$('cbQ').innerHTML='';T[lang].bot.q.map((t,i)=>i===0&&!PROD?T[lang].bot.qDev:t).forEach((t,i)=>{")
+j = R(j, "addM(T[lang].bot.a[k],'b',k==='price'?'cons':k)}", "addM(T[lang].bot.a[k],'b',k==='price'||k==='dev'?'cons':k)}")
+j = R(j, "f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='block';f.reset()});",
+      """f.addEventListener('submit',e=>{e.preventDefault();const btn=f.querySelector('button[type=submit]'),fd=Object.fromEntries(new FormData(f));fd.lang=lang;
+ btn.disabled=true;btn.textContent=T[lang].contact.sending;ok.style.display='none';
+ post(S.api.lead,fd).then(r=>r.json().then(d=>({r,d}))).then(({r,d})=>{if(!r.ok||!d.ok)throw 0;ok.dataset.t='contact.ok';ok.textContent=T[lang].contact.ok;ok.style.display='block';f.reset()})
+  .catch(()=>{ok.dataset.t='contact.err';ok.textContent=T[lang].contact.err;ok.style.display='block'})
+  .finally(()=>{btn.disabled=false;btn.textContent=T[lang].contact.send})});""")
+j = R(j, "$('devs').innerHTML=L.dev.items.map((d,i)=>`<div class=\"dl\">${ic[i]}", " $('devs').innerHTML=L.dev.items.map((d,i)=>`<div class=\"dl\">${ic[kindOf(i)]}")
+j = R(j, "dss.forEach((d,k)=>d.classList.toggle('on',k===dI));dEl=0;runScene(dI)}", "const sc=kindOf(dI);dss.forEach((d,k)=>d.classList.toggle('on',k===sc));dEl=0;runScene(sc)}")
+(P / "static/js/site.js").write_text(j, encoding="utf-8")
+
+# ---------- visit.js ----------
+v = (D / "visit.js").read_text(encoding="utf-8")
+v = R(v, "const L=()=>T[lng()];", "const L=()=>T[lng()];\nconst SX=window.SAIDEX||{},ST=SX.static||'/static/',PROD=!!SX.showProducts;")
+v = R(v, "fetch('img/logo.svg')", "fetch(ST+'img/logo.svg')")
+v = R(v, "tl.load('img/office/car.png')", "tl.load(ST+'img/office/car.png')")
+v = R(v, "const prodScr=[-8.9,-6.7,-4.5,-2.3].map(z=>screen(1.9,1.2,10.17,z,-PI/2));",
+      "const prodScr=PROD?[-8.9,-6.7,-4.5,-2.3].map(z=>screen(1.9,1.2,10.17,z,-PI/2)):[]; // \"Tayyor mahsulotlar\" devori")
+v = R(v, "prodScr.forEach((s,i)=>{const it=W.prod.items[i],", "prodScr.forEach((s,i)=>{const it=W.prod.items[i];if(!it){drawLogo(s.x,s.c.width,s.c.height,'#0A1430',.5);s.t.needsUpdate=true;return}const ")
+v = R(v, "projScr.forEach((s,i)=>{const it=W.work.items[i],", "projScr.forEach((s,i)=>{const it=W.work.items[i];if(!it){drawLogo(s.x,s.c.width,s.c.height,'#0A1430',.5);s.t.needsUpdate=true;return}const ")
+v = R(v, "function menu(){showSay('host','d3',[[0,()=>go('prod')],[1,()=>go('proj')],", "function menu(){showSay('host',PROD?'d3':'d3np',[...(PROD?[[0,()=>go('prod')]]:[]),...(SX.hasProjects?[[1,()=>go('proj')]]:[]),")
+# loyiha rasmi yuklangan bo'lsa 3D devordagi ekranda ham ko'rinadi
+v = R(v, "x.fillStyle='#e6edff';rr(x,w*.58,80,w*.36,h-120,14);x.fill();", "x.fillStyle='#e6edff';rr(x,w*.58,80,w*.36,h-120,14);x.fill();const pim=projImg(i,s);if(pim){x.save();rr(x,w*.58,80,w*.36,h-120,14);x.clip();const r=Math.max(w*.36/pim.width,(h-120)/pim.height),iw=pim.width*r,ih=pim.height*r;x.drawImage(pim,w*.58+(w*.36-iw)/2,80+(h-120-ih)/2,iw,ih);x.restore()}else{")
+v = R(v, "for(let k=0;k<4;k++){rr(x,w*.62,150+k*44,w*.28*(k%2?.7:1),22,7);x.fill()}", "for(let k=0;k<4;k++){rr(x,w*.62,150+k*44,w*.28*(k%2?.7:1),22,7);x.fill()}}")
+v = R(v, "function redraw(){", "const PIMG={};function projImg(i){const m=((SX.media||{}).projects||[])[i];if(!m||!m.img)return null;if(PIMG[i]===undefined){PIMG[i]=null;const im=new Image();im.onload=()=>{PIMG[i]=im;redraw()};im.src=m.img}return PIMG[i]}\nfunction redraw(){")
+left_img = re.findall(r"(?<!ST\+)['\"`]img/", v)
+if left_img:
+    sys.exit(f"visit.js da yangi rasm yo'llari bor: {left_img}")
+(P / "static/js/visit.js").write_text(v, encoding="utf-8")
+print("Tayyor. SSR qilinmagan matnlar:", len(left))

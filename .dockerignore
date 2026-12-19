@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.production.example
+.venv
+venv
+__pycache__
+*.pyc
+db.sqlite3
+media
+staticfiles
+.git
+*.bat

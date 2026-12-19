@@ -1,0 +1,1028 @@
+{
+ "uz": {
+  "bot": {
+   "name": "Saidex yordamchi",
+   "st": "onlayn · AI",
+   "hi": "Salom! 👋 Savolingiz bormi?",
+   "greet": "Assalomu alaykum! Men Saidex AI yordamchisiman. Sizga qanday yordam bera olaman?",
+   "ph": "Savolingizni yozing…",
+   "q": [
+    "Tayyor mahsulotlar",
+    "Narxlar",
+    "3D ofis",
+    "Konsultatsiya"
+   ],
+   "a": {
+    "prod": "Bizda tayyor tizimlar bor: Saidex CRM, Ombor, Kassa va Telegram do'kon boti. Biznesingizga moslab bir necha kunda ishga tushiramiz.",
+    "price": "Narx tanlangan mahsulot va sozlamalarga bog'liq. Vazifangizni yozsangiz, mutaxassisimiz taxminiy narx va muddatni hisoblab beradi.",
+    "visit": "3D ofisimizga kirib ko'ring: menejer sizni kutib oladi va mahsulotlarni ko'rsatadi.",
+    "cons": "Bepul konsultatsiya uchun ariza qoldiring, 30 daqiqa ichida bog'lanamiz.",
+    "dev": "Veb-sayt, Telegram bot va integratsiyalarni buyurtma asosida ishlab chiqamiz.",
+    "def": "Yaxshi savol! Batafsil javob uchun mutaxassisimiz bilan bog'laning, aloqa formasiga yo'naltiraman."
+   },
+   "go": {
+    "visit": "3D ofisga kirish",
+    "cons": "Ariza qoldirish",
+    "prod": "Mahsulotlarni ko'rish"
+   },
+   "qDev": "Ishlab chiqish"
+  },
+  "nav": {
+   "home": "Bosh sahifa",
+   "homeP": "Saidex haqida qisqacha",
+   "prod": "Mahsulotlar",
+   "dev": "Ishlab chiqish",
+   "visit": "3D ofis",
+   "work": "Loyihalar",
+   "rev": "Fikrlar",
+   "contact": "Aloqa",
+   "cta": "Bog'lanish"
+  },
+  "hero": {
+   "h": "Biznes uchun IT mahsulotlar yaratamiz",
+   "lead": "Saidex tayyor dasturiy mahsulotlarni sotadi va buyurtma asosida yangilarini ishlab chiqadi: CRM va savdo tizimlari, veb-saytlar, mobil ilovalar, Telegram botlar. O'rnatamiz, xodimlaringizni o'rgatamiz va qo'llab-quvvatlaymiz.",
+   "b1": "Mahsulotlarni ko'rish",
+   "b2": "3D ofisga tashrif",
+   "chips": [
+    "CRM",
+    "Ombor va savdo",
+    "Veb-saytlar",
+    "Mobil ilovalar",
+    "Telegram botlar"
+   ],
+   "b1dev": "Xizmatlarni ko'rish"
+  },
+  "mock": {
+   "tabs": [
+    "Veb-sayt",
+    "Telegram bot",
+    "AI assistent"
+   ],
+   "url": "uyim-mebel.uz",
+   "sh": "Uyingiz uchun qulay mebel",
+   "sp": "O'z ustaxonamizda yasaymiz. Toshkent bo'ylab bepul yetkazamiz.",
+   "n1": "Divanlar",
+   "n2": "Stollar",
+   "n3": "Yetkazish",
+   "cart": "Savat · 2",
+   "cur": "so'm",
+   "sb": "Katalogni ko'rish",
+   "bot": "Do'kon boti",
+   "st": "bot · onlayn",
+   "b1": "Assalomu alaykum! Nima buyurtma qilamiz?",
+   "kb": [
+    "Katalog",
+    "Savat",
+    "Buyurtmalarim"
+   ],
+   "b2": "Divan narxi qancha?",
+   "b3": "\"Oslo\" divani 4 200 000 so'm. Savatga qo'shaymi?",
+   "ai": "AI assistent",
+   "a1": "Ertaga yetkazib berasizmi?",
+   "a2": "Ha, Toshkent bo'ylab ertaga 10:00 dan 18:00 gacha. Manzilingizni yozing, buyurtmani rasmiylashtiraman.",
+   "inp": "Xabar yozing…",
+   "note": "Interfeys namunalari"
+  },
+  "prod": {
+   "eb": "Mahsulotlar",
+   "h": "Tayyor mahsulotlar",
+   "p": "Ko'p kompaniyalarga kerak bo'ladigan tizimlarni tayyor holda taklif qilamiz. Biznesingizga moslab sozlaymiz va bir necha kunda ishga tushiramiz.",
+   "demo": "Demo so'rash",
+   "note": "Namuna ro'yxat: haqiqiy mahsulotlar nomi va imkoniyatlari bilan almashtiriladi.",
+   "items": [
+    [
+     "Saidex CRM",
+     "Mijozlar, savdo va menejerlar ishi bitta tizimda.",
+     [
+      "Mijozlar bazasi",
+      "Savdo voronkasi",
+      "Telegram integratsiya"
+     ]
+    ],
+    [
+     "Saidex Ombor",
+     "Tovar qoldig'i, kirim-chiqim va filiallar hisobi.",
+     [
+      "Qoldiq nazorati",
+      "Shtrix-kod",
+      "Filiallar"
+     ]
+    ],
+    [
+     "Saidex Kassa",
+     "Do'kon va kafelar uchun sotuv nuqtasi tizimi.",
+     [
+      "Tez sotuv",
+      "Chek va hisobot",
+      "Click / Payme"
+     ]
+    ],
+    [
+     "Saidex Bot",
+     "Tayyor Telegram do'kon: katalog, savat, to'lov.",
+     [
+      "Katalog",
+      "Buyurtmalar",
+      "Admin panel"
+     ]
+    ]
+   ]
+  },
+  "dev": {
+   "eb": "Ishlab chiqish",
+   "h": "Buyurtma asosida ishlab chiqish",
+   "sc": {
+    "log": [
+     "Buyurtma #1024 → 1C",
+     "Click to'lovi → CRM",
+     "Qoldiq yangilandi → Excel"
+    ],
+    "q": "3 o'rinli yashil divan",
+    "match": "mos"
+   },
+   "p": "Tayyor yechim to'g'ri kelmasa, aynan sizning jarayoningiz uchun dastur yozamiz: g'oyadan ishga tushirishgacha bitta jamoa.",
+   "items": [
+    [
+     "Veb-saytlar va veb-tizimlar",
+     "Korporativ saytlar, internet-do'konlar, kabinetlar va boshqaruv panellari."
+    ],
+    [
+     "Telegram botlar va Mini App",
+     "Buyurtma, bron, to'lov va mijozlarga xizmat Telegram ichida."
+    ],
+    [
+     "Integratsiya va avtomatlashtirish",
+     "1C, CRM, to'lov tizimlari va jadvallarni o'zaro bog'lash, qo'l mehnatini kamaytirish."
+    ],
+    [
+     "Sun'iy intellekt funksiyalari",
+     "Kerak bo'lganda mahsulotga AI yordamchi yoki aqlli qidiruv qo'shamiz."
+    ]
+   ]
+  },
+  "visit": {
+   "eb": "3D ofis",
+   "h": "Saidex ofisiga tashrif buyuring",
+   "p": "Virtual ofisimizga kiring: menejer sizni eshik oldida kutib oladi, qabulxonada suhbatlashasiz, keyin mahsulotlar, loyihalar, dasturchilar bo'limi va uchrashuv xonasini ko'rasiz.",
+   "free": "Bepul konsultatsiya olish",
+   "btn": "Ofisga kirish",
+   "tip": "3D tashrif, taxminan 1 daqiqa",
+   "list": [
+    "Eshik oldida kutib olish",
+    "Qabulxonada suhbat",
+    "Mahsulotlar va loyihalar",
+    "Dasturchilar bo'limi",
+    "Uchrashuv xonasi"
+   ],
+   "host": "Saidex menejeri",
+   "you": "Siz",
+   "d1": "Assalomu alaykum! Saidex ofisiga xush kelibsiz. Marhamat, ichkariga kiring.",
+   "d2": "Va alaykum assalom! Biznesim uchun dastur kerak edi, nima taklif qila olasiz?",
+   "d3": "Tayyor mahsulotlarimiz ham bor, buyurtma asosida ham ishlab chiqamiz. Nimadan boshlaymiz?",
+   "menu": [
+    "Tayyor mahsulotlar",
+    "Qilingan loyihalar",
+    "Dasturchilar bo'limi",
+    "Uchrashuv xonasi",
+    "Saytga qaytish"
+   ],
+   "sProd": "O'ng devorda tayyor mahsulotlarimiz. Har birini biznesingizga moslab sozlaymiz.",
+   "sProj": "Chap devorda qilgan ishlarimizdan namunalar.",
+   "sDev": "Bu dasturchilar bo'limi. Mahsulotlaringiz shu yerda yoziladi, sinovdan o'tadi va ishga tushadi.",
+   "sCons": "Uchrashuv xonasi. Shu yerda vazifangizni muhokama qilamiz, muddat va narxni kelishamiz.",
+   "consBtn": "Uchrashuvga yozilish",
+   "back": "Qabulxonaga qaytish",
+   "skip": "O'tkazib yuborish",
+   "close": "Yopish",
+   "noGL": "Brauzeringiz 3D ko'rinishni ochmadi. Saytning qolgan qismi odatdagidek ishlaydi.",
+   "sign": "Xush kelibsiz",
+   "listNp": [
+    "Eshik oldida kutib olish",
+    "Qabulxonada suhbat",
+    "Qilingan loyihalar",
+    "Dasturchilar bo'limi",
+    "Uchrashuv xonasi"
+   ],
+   "d3np": "Biznesingiz uchun dasturni buyurtma asosida ishlab chiqamiz. Nimadan boshlaymiz?"
+  },
+  "proc": {
+   "eb": "Jarayon",
+   "h": "Qanday ishlaymiz",
+   "p": "Har bosqich oxirida natijani o'z ko'zingiz bilan ko'rasiz va tasdiqlaysiz, keyin davom etamiz.",
+   "steps": [
+    [
+     "Suhbat",
+     "Vazifangizni tinglaymiz: tayyor mahsulot to'g'ri keladimi yoki yangisi kerakmi.",
+     "Bepul"
+    ],
+    [
+     "Taklif",
+     "Yechim, muddat va narxni yozma taklif qilamiz.",
+     "Aniq smeta"
+    ],
+    [
+     "Ishlab chiqish",
+     "Dizayn, dasturlash va sinov. Oraliq natijalarni ko'rsatib boramiz.",
+     "Shaffof jarayon"
+    ],
+    [
+     "Ishga tushirish",
+     "O'rnatamiz, xodimlarni o'rgatamiz va qo'llab-quvvatlaymiz.",
+     "Kafolat"
+    ]
+   ]
+  },
+  "work": {
+   "eb": "Portfolio",
+   "h": "Qilingan ishlar",
+   "p": "Savdo, tibbiyot, logistika va ta'lim: har bir loyiha mijozning aniq muammosini hal qilgan.",
+   "note": "Namuna kartalar: haqiqiy loyihalaringiz nomi, rasmi va tavsifi bilan almashtiriladi.",
+   "items": [
+    [
+     "Veb-tizim",
+     "Distribyutor uchun savdo tizimi",
+     "Agentlar buyurtmasi, ombor qoldig'i va qarzdorlik hisobi bitta panelda."
+    ],
+    [
+     "Mobil ilova",
+     "Kafe tarmog'i uchun ilova",
+     "Menyu, buyurtma, yetkazib berish va bonus tizimi."
+    ],
+    [
+     "Telegram bot",
+     "Do'kon uchun Telegram Mini App",
+     "Katalog, savat, Click orqali to'lov va buyurtma tarixi."
+    ],
+    [
+     "Integratsiya",
+     "Savdo bo'limi uchun CRM",
+     "Sayt, Instagram va Telegram arizalari bitta CRM ga tushadi."
+    ],
+    [
+     "Veb-sayt",
+     "Qurilish kompaniyasi sayti",
+     "Obyektlar katalogi, narx kalkulyatori va onlayn ariza."
+    ],
+    [
+     "Kassa tizimi",
+     "Do'konlar tarmog'i uchun kassa",
+     "Sotuv, qaytarish, smenalar va filiallar bo'yicha hisobot."
+    ]
+   ]
+  },
+  "rev": {
+   "eb": "Fikrlar",
+   "h": "Mijozlar fikri",
+   "p": "Biz bilan ishlagan kompaniyalar rahbarlari: natija va hamkorlik haqida o'z so'zlari bilan.",
+   "q": "Mijozning haqiqiy fikri shu yerga qo'yiladi: qanday vazifa bor edi, qanday mahsulot qilindi va natijada nima o'zgardi.",
+   "name": "Mijoz ismi",
+   "role": "Lavozimi, kompaniya nomi",
+   "note": "Bo'sh joylar: haqiqiy fikrlar, ism va kompaniya nomi qo'yiladi."
+  },
+  "contact": {
+   "eb": "Aloqa",
+   "lead2": "Ofisga kelmasdan ham vazifangizni muhokama qilamiz: 30 daqiqa, majburiyatsiz.",
+   "h": "Loyihangizni muhokama qilamiz",
+   "lead": "Vazifangizni yozing: tayyor mahsulot mos keladimi yoki yangisini ishlab chiqish kerakmi, shuni aytamiz va taxminiy muddat va narxni hisoblaymiz.",
+   "tg": "Telegram",
+   "ph": "Telefon",
+   "site": "Sayt",
+   "note": "Telegram manzili va telefon raqami namuna, haqiqiysi bilan almashtiriladi.",
+   "ft": "Ariza qoldirish",
+   "name": "Ismingiz",
+   "cont": "Telefon yoki Telegram",
+   "co": "Kompaniya va soha",
+   "coP": "Masalan: mebel do'koni, 12 xodim",
+   "sv": "Nima kerak?",
+   "opts": [
+    "Tayyor mahsulot (CRM, ombor, kassa)",
+    "Veb-sayt yoki veb-tizim",
+    "Mobil ilova",
+    "Telegram bot",
+    "Hali bilmayman, maslahat kerak"
+   ],
+   "ms": "Vazifani qisqacha yozing",
+   "msP": "Qanday dastur kerak, nima qilishi kerak?",
+   "send": "Yuborish",
+   "ok": "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
+   "err": "Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki Telegram orqali yozing.",
+   "sending": "Yuborilmoqda…",
+   "hours": "Ish vaqti",
+   "pl": {
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "phone": "Telefon",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "website": "Sayt",
+    "facebook": "Facebook",
+    "youtube": "YouTube",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok"
+   },
+   "hoursV": ""
+  },
+  "foot": {
+   "about": "Biznes uchun IT mahsulotlar: tayyor tizimlar va buyurtma asosida ishlab chiqish.",
+   "hs": "Mahsulotlar",
+   "hc": "Kompaniya",
+   "hk": "Aloqa",
+   "s": [
+    "Saidex CRM",
+    "Saidex Ombor",
+    "Saidex Kassa",
+    "Saidex Bot"
+   ],
+   "city": "Toshkent, O'zbekiston",
+   "hsDev": "Xizmatlar"
+  },
+  "meta": {
+   "title": "Saidex: biznes uchun IT mahsulotlar va dasturlar",
+   "desc": "Saidex: veb-saytlar, Telegram botlar, mobil ilovalar va biznes jarayonlarini avtomatlashtirish. Bepul konsultatsiya. Toshkent, O'zbekiston."
+  }
+ },
+ "ru": {
+  "bot": {
+   "name": "Помощник Saidex",
+   "st": "онлайн · AI",
+   "hi": "Привет! 👋 Есть вопрос?",
+   "greet": "Здравствуйте! Я AI-помощник Saidex. Чем могу помочь?",
+   "ph": "Напишите вопрос…",
+   "q": [
+    "Готовые продукты",
+    "Цены",
+    "3D-офис",
+    "Консультация"
+   ],
+   "a": {
+    "prod": "У нас есть готовые системы: Saidex CRM, Склад, Касса и Telegram-бот магазина. Настроим под ваш бизнес и запустим за несколько дней.",
+    "price": "Цена зависит от продукта и настроек. Опишите задачу, и специалист рассчитает примерную стоимость и сроки.",
+    "visit": "Загляните в наш 3D-офис: менеджер встретит вас и покажет продукты.",
+    "cons": "Оставьте заявку на бесплатную консультацию, мы свяжемся в течение 30 минут.",
+    "dev": "Разрабатываем сайты, Telegram-ботов и интеграции на заказ.",
+    "def": "Хороший вопрос! Для подробного ответа свяжитесь со специалистом, я открою форму заявки."
+   },
+   "go": {
+    "visit": "Войти в 3D-офис",
+    "cons": "Оставить заявку",
+    "prod": "Смотреть продукты"
+   },
+   "qDev": "Разработка"
+  },
+  "nav": {
+   "home": "Главная",
+   "homeP": "Коротко о Saidex",
+   "prod": "Продукты",
+   "dev": "Разработка",
+   "visit": "3D-офис",
+   "work": "Проекты",
+   "rev": "Отзывы",
+   "contact": "Контакты",
+   "cta": "Связаться"
+  },
+  "hero": {
+   "h": "Создаём IT-продукты для бизнеса",
+   "lead": "Saidex продаёт готовые программные продукты и разрабатывает новые на заказ: CRM и системы продаж, сайты, мобильные приложения, Telegram-боты. Внедряем, обучаем сотрудников и сопровождаем.",
+   "b1": "Смотреть продукты",
+   "b2": "Посетить 3D-офис",
+   "chips": [
+    "CRM",
+    "Склад и продажи",
+    "Сайты",
+    "Мобильные приложения",
+    "Telegram-боты"
+   ],
+   "b1dev": "Смотреть услуги"
+  },
+  "mock": {
+   "tabs": [
+    "Сайт",
+    "Telegram-бот",
+    "AI-ассистент"
+   ],
+   "url": "uyim-mebel.uz",
+   "sh": "Удобная мебель для дома",
+   "sp": "Делаем в своей мастерской. Бесплатная доставка по Ташкенту.",
+   "n1": "Диваны",
+   "n2": "Столы",
+   "n3": "Доставка",
+   "cart": "Корзина · 2",
+   "cur": "сум",
+   "sb": "Смотреть каталог",
+   "bot": "Бот магазина",
+   "st": "бот · онлайн",
+   "b1": "Здравствуйте! Что будем заказывать?",
+   "kb": [
+    "Каталог",
+    "Корзина",
+    "Мои заказы"
+   ],
+   "b2": "Сколько стоит диван?",
+   "b3": "Диван «Осло» стоит 4 200 000 сум. Добавить в корзину?",
+   "ai": "AI-ассистент",
+   "a1": "Доставите завтра?",
+   "a2": "Да, по Ташкенту завтра с 10:00 до 18:00. Напишите адрес, и я оформлю заказ.",
+   "inp": "Сообщение…",
+   "note": "Примеры интерфейсов"
+  },
+  "prod": {
+   "eb": "Продукты",
+   "h": "Готовые продукты",
+   "p": "Системы, которые нужны многим компаниям, предлагаем в готовом виде. Настраиваем под ваш бизнес и запускаем за несколько дней.",
+   "demo": "Запросить демо",
+   "note": "Примерный список: заменяется названиями и возможностями реальных продуктов.",
+   "items": [
+    [
+     "Saidex CRM",
+     "Клиенты, продажи и работа менеджеров в одной системе.",
+     [
+      "База клиентов",
+      "Воронка продаж",
+      "Интеграция с Telegram"
+     ]
+    ],
+    [
+     "Saidex Склад",
+     "Остатки товаров, приход-расход и учёт по филиалам.",
+     [
+      "Контроль остатков",
+      "Штрихкоды",
+      "Филиалы"
+     ]
+    ],
+    [
+     "Saidex Касса",
+     "Система точки продаж для магазинов и кафе.",
+     [
+      "Быстрые продажи",
+      "Чеки и отчёты",
+      "Click / Payme"
+     ]
+    ],
+    [
+     "Saidex Bot",
+     "Готовый магазин в Telegram: каталог, корзина, оплата.",
+     [
+      "Каталог",
+      "Заказы",
+      "Админ-панель"
+     ]
+    ]
+   ]
+  },
+  "dev": {
+   "eb": "Разработка",
+   "h": "Разработка на заказ",
+   "sc": {
+    "log": [
+     "Заказ #1024 → 1C",
+     "Оплата Click → CRM",
+     "Остатки обновлены → Excel"
+    ],
+    "q": "зелёный диван на 3 места",
+    "match": "совпадение"
+   },
+   "p": "Если готовое решение не подходит, напишем программу именно под ваши процессы: одна команда от идеи до запуска.",
+   "items": [
+    [
+     "Сайты и веб-системы",
+     "Корпоративные сайты, интернет-магазины, личные кабинеты и панели управления."
+    ],
+    [
+     "Telegram-боты и Mini App",
+     "Заказы, бронирование, оплата и обслуживание клиентов прямо в Telegram."
+    ],
+    [
+     "Интеграция и автоматизация",
+     "Связываем 1C, CRM, платёжные системы и таблицы, сокращаем ручную работу."
+    ],
+    [
+     "Функции искусственного интеллекта",
+     "При необходимости добавляем в продукт AI-помощника или умный поиск."
+    ]
+   ]
+  },
+  "visit": {
+   "eb": "3D-офис",
+   "h": "Посетите офис Saidex",
+   "p": "Зайдите в наш виртуальный офис: менеджер встретит вас у двери, вы поговорите на ресепшене, а затем увидите продукты, проекты, отдел разработки и переговорную.",
+   "free": "Получить бесплатную консультацию",
+   "btn": "Войти в офис",
+   "tip": "3D-визит, около 1 минуты",
+   "list": [
+    "Встреча у двери",
+    "Разговор на ресепшене",
+    "Продукты и проекты",
+    "Отдел разработки",
+    "Переговорная"
+   ],
+   "host": "Менеджер Saidex",
+   "you": "Вы",
+   "d1": "Здравствуйте! Добро пожаловать в офис Saidex. Проходите, пожалуйста.",
+   "d2": "Здравствуйте! Мне нужна программа для бизнеса, что вы можете предложить?",
+   "d3": "У нас есть готовые продукты, а также разработка на заказ. С чего начнём?",
+   "menu": [
+    "Готовые продукты",
+    "Наши проекты",
+    "Отдел разработки",
+    "Переговорная",
+    "Вернуться на сайт"
+   ],
+   "sProd": "На правой стене наши готовые продукты. Каждый настраиваем под ваш бизнес.",
+   "sProj": "На левой стене примеры наших работ.",
+   "sDev": "Это отдел разработки. Здесь продукты пишут, тестируют и запускают.",
+   "sCons": "Переговорная. Здесь обсуждаем задачу, согласуем сроки и стоимость.",
+   "consBtn": "Записаться на встречу",
+   "back": "Вернуться на ресепшен",
+   "skip": "Пропустить",
+   "close": "Закрыть",
+   "noGL": "Ваш браузер не смог открыть 3D. Остальная часть сайта работает как обычно.",
+   "sign": "Добро пожаловать",
+   "listNp": [
+    "Встреча у двери",
+    "Разговор на ресепшене",
+    "Наши проекты",
+    "Отдел разработки",
+    "Переговорная"
+   ],
+   "d3np": "Разработаем программу под ваш бизнес на заказ. С чего начнём?"
+  },
+  "proc": {
+   "eb": "Процесс",
+   "h": "Как мы работаем",
+   "p": "В конце каждого этапа вы видите результат своими глазами и утверждаете его, затем идём дальше.",
+   "steps": [
+    [
+     "Разговор",
+     "Слушаем задачу: подойдёт готовый продукт или нужен новый.",
+     "Бесплатно"
+    ],
+    [
+     "Предложение",
+     "Письменно описываем решение, сроки и стоимость.",
+     "Точная смета"
+    ],
+    [
+     "Разработка",
+     "Дизайн, программирование и тестирование. Показываем промежуточные результаты.",
+     "Прозрачный процесс"
+    ],
+    [
+     "Запуск",
+     "Внедряем, обучаем сотрудников и сопровождаем.",
+     "Гарантия"
+    ]
+   ]
+  },
+  "work": {
+   "eb": "Портфолио",
+   "h": "Наши работы",
+   "p": "Торговля, медицина, логистика и образование: каждый проект решил конкретную задачу клиента.",
+   "note": "Примеры карточек: заменяются названиями, изображениями и описаниями ваших реальных проектов.",
+   "items": [
+    [
+     "Веб-система",
+     "Система продаж для дистрибьютора",
+     "Заказы агентов, остатки склада и учёт задолженности в одной панели."
+    ],
+    [
+     "Мобильное приложение",
+     "Приложение для сети кафе",
+     "Меню, заказ, доставка и бонусная система."
+    ],
+    [
+     "Telegram-бот",
+     "Telegram Mini App для магазина",
+     "Каталог, корзина, оплата через Click и история заказов."
+    ],
+    [
+     "Интеграция",
+     "CRM для отдела продаж",
+     "Заявки с сайта, Instagram и Telegram попадают в одну CRM."
+    ],
+    [
+     "Сайт",
+     "Сайт строительной компании",
+     "Каталог объектов, калькулятор цены и онлайн-заявка."
+    ],
+    [
+     "Кассовая система",
+     "Касса для сети магазинов",
+     "Продажи, возвраты, смены и отчёты по филиалам."
+    ]
+   ]
+  },
+  "rev": {
+   "eb": "Отзывы",
+   "h": "Отзывы клиентов",
+   "p": "Руководители компаний, которые работали с нами, о результате и сотрудничестве своими словами.",
+   "q": "Здесь будет реальный отзыв клиента: какая была задача, какой продукт сделали и что изменилось в результате.",
+   "name": "Имя клиента",
+   "role": "Должность, компания",
+   "note": "Пустые места: сюда добавляются реальные отзывы, имена и названия компаний."
+  },
+  "contact": {
+   "eb": "Контакты",
+   "lead2": "Обсудим задачу и без визита в офис: 30 минут, без обязательств.",
+   "h": "Обсудим ваш проект",
+   "lead": "Опишите задачу: скажем, подойдёт ли готовый продукт или нужна разработка, и рассчитаем примерные сроки и стоимость.",
+   "tg": "Telegram",
+   "ph": "Телефон",
+   "site": "Сайт",
+   "note": "Адрес Telegram и номер телефона примерные, заменяются настоящими.",
+   "ft": "Оставить заявку",
+   "name": "Ваше имя",
+   "cont": "Телефон или Telegram",
+   "co": "Компания и сфера",
+   "coP": "Например: мебельный магазин, 12 сотрудников",
+   "sv": "Что нужно?",
+   "opts": [
+    "Готовый продукт (CRM, склад, касса)",
+    "Сайт или веб-система",
+    "Мобильное приложение",
+    "Telegram-бот",
+    "Пока не знаю, нужен совет"
+   ],
+   "ms": "Коротко опишите задачу",
+   "msP": "Какая программа нужна и что она должна делать?",
+   "send": "Отправить",
+   "ok": "Спасибо! Заявка принята. Мы скоро свяжемся с вами.",
+   "err": "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
+   "sending": "Отправка…",
+   "hours": "Время работы",
+   "pl": {
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "phone": "Телефон",
+    "whatsapp": "WhatsApp",
+    "email": "Почта",
+    "website": "Сайт",
+    "facebook": "Facebook",
+    "youtube": "YouTube",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok"
+   },
+   "hoursV": ""
+  },
+  "foot": {
+   "about": "IT-продукты для бизнеса: готовые системы и разработка на заказ.",
+   "hs": "Продукты",
+   "hc": "Компания",
+   "hk": "Контакты",
+   "s": [
+    "Saidex CRM",
+    "Saidex Склад",
+    "Saidex Касса",
+    "Saidex Bot"
+   ],
+   "city": "Ташкент, Узбекистан",
+   "hsDev": "Услуги"
+  },
+  "meta": {
+   "title": "Saidex: IT-продукты и программы для бизнеса",
+   "desc": "Saidex: сайты, Telegram-боты, мобильные приложения и автоматизация бизнес-процессов. Бесплатная консультация. Ташкент, Узбекистан."
+  }
+ },
+ "en": {
+  "bot": {
+   "name": "Saidex assistant",
+   "st": "online · AI",
+   "hi": "Hi! 👋 Got a question?",
+   "greet": "Hello! I'm the Saidex AI assistant. How can I help?",
+   "ph": "Type your question…",
+   "q": [
+    "Ready products",
+    "Prices",
+    "3D office",
+    "Consultation"
+   ],
+   "a": {
+    "prod": "We have ready systems: Saidex CRM, Inventory, POS and a Telegram store bot. We set them up for your business and launch in a few days.",
+    "price": "The price depends on the product and setup. Describe your task and a specialist will estimate cost and timing.",
+    "visit": "Step into our 3D office: a manager will meet you and show the products.",
+    "cons": "Leave a request for a free consultation and we'll reply within 30 minutes.",
+    "dev": "We build custom websites, Telegram bots and integrations.",
+    "def": "Good question! For a detailed answer, talk to a specialist. I'll open the request form."
+   },
+   "go": {
+    "visit": "Enter the 3D office",
+    "cons": "Leave a request",
+    "prod": "View products"
+   },
+   "qDev": "Development"
+  },
+  "nav": {
+   "home": "Home",
+   "homeP": "Saidex at a glance",
+   "prod": "Products",
+   "dev": "Development",
+   "visit": "3D office",
+   "work": "Projects",
+   "rev": "Reviews",
+   "contact": "Contact",
+   "cta": "Get in touch"
+  },
+  "hero": {
+   "h": "We build IT products for business",
+   "lead": "Saidex sells ready-made software and builds new products to order: CRM and sales systems, websites, mobile apps, Telegram bots. We set it up, train your staff and keep supporting it.",
+   "b1": "See products",
+   "b2": "Visit the 3D office",
+   "chips": [
+    "CRM",
+    "Inventory and sales",
+    "Websites",
+    "Mobile apps",
+    "Telegram bots"
+   ],
+   "b1dev": "See services"
+  },
+  "mock": {
+   "tabs": [
+    "Website",
+    "Telegram bot",
+    "AI assistant"
+   ],
+   "url": "uyim-mebel.uz",
+   "sh": "Comfortable furniture for your home",
+   "sp": "Made in our own workshop. Free delivery across Tashkent.",
+   "n1": "Sofas",
+   "n2": "Tables",
+   "n3": "Delivery",
+   "cart": "Cart · 2",
+   "cur": "sum",
+   "sb": "View catalog",
+   "bot": "Store bot",
+   "st": "bot · online",
+   "b1": "Hello! What would you like to order?",
+   "kb": [
+    "Catalog",
+    "Cart",
+    "My orders"
+   ],
+   "b2": "How much is the sofa?",
+   "b3": "The \"Oslo\" sofa is 4,200,000 sum. Add it to your cart?",
+   "ai": "AI assistant",
+   "a1": "Can you deliver tomorrow?",
+   "a2": "Yes, anywhere in Tashkent tomorrow from 10 am to 6 pm. Send your address and I'll place the order.",
+   "inp": "Message…",
+   "note": "Interface samples"
+  },
+  "prod": {
+   "eb": "Products",
+   "h": "Ready-made products",
+   "p": "Systems that many companies need, offered ready to use. We tailor them to your business and launch within days.",
+   "demo": "Request a demo",
+   "note": "Sample list: to be replaced with the names and features of the real products.",
+   "items": [
+    [
+     "Saidex CRM",
+     "Customers, sales and your managers' work in one system.",
+     [
+      "Customer base",
+      "Sales pipeline",
+      "Telegram integration"
+     ]
+    ],
+    [
+     "Saidex Inventory",
+     "Stock levels, in and out movements and branch accounting.",
+     [
+      "Stock control",
+      "Barcodes",
+      "Branches"
+     ]
+    ],
+    [
+     "Saidex POS",
+     "Point-of-sale system for shops and cafes.",
+     [
+      "Fast checkout",
+      "Receipts and reports",
+      "Click / Payme"
+     ]
+    ],
+    [
+     "Saidex Bot",
+     "A ready Telegram store: catalog, cart, payment.",
+     [
+      "Catalog",
+      "Orders",
+      "Admin panel"
+     ]
+    ]
+   ]
+  },
+  "dev": {
+   "eb": "Development",
+   "h": "Custom development",
+   "sc": {
+    "log": [
+     "Order #1024 → 1C",
+     "Click payment → CRM",
+     "Stock updated → Excel"
+    ],
+    "q": "green 3-seat sofa",
+    "match": "match"
+   },
+   "p": "When a ready product doesn't fit, we write software for exactly your processes: one team from idea to launch.",
+   "items": [
+    [
+     "Websites and web systems",
+     "Company sites, online stores, customer portals and admin panels."
+    ],
+    [
+     "Telegram bots and Mini Apps",
+     "Orders, bookings, payments and customer service inside Telegram."
+    ],
+    [
+     "Integration and automation",
+     "Connecting 1C, CRM, payment systems and spreadsheets to cut manual work."
+    ],
+    [
+     "AI features",
+     "When it helps, we add an AI assistant or smart search to the product."
+    ]
+   ]
+  },
+  "visit": {
+   "eb": "3D office",
+   "h": "Visit the Saidex office",
+   "p": "Step into our virtual office: a manager meets you at the door, you talk at reception, then see our products, projects, the development team and the meeting room.",
+   "free": "Get a free consultation",
+   "btn": "Enter the office",
+   "tip": "3D visit, about 1 minute",
+   "list": [
+    "Welcome at the door",
+    "Talk at reception",
+    "Products and projects",
+    "Development team",
+    "Meeting room"
+   ],
+   "host": "Saidex manager",
+   "you": "You",
+   "d1": "Hello! Welcome to the Saidex office. Please, come in.",
+   "d2": "Hi! I need software for my business. What can you offer?",
+   "d3": "We have ready-made products and we also build to order. Where shall we start?",
+   "menu": [
+    "Ready-made products",
+    "Our projects",
+    "Development team",
+    "Meeting room",
+    "Back to the site"
+   ],
+   "sProd": "Our ready-made products are on the right wall. We tailor each one to your business.",
+   "sProj": "Examples of our work are on the left wall.",
+   "sDev": "This is the development team. Products are written, tested and launched here.",
+   "sCons": "The meeting room. Here we discuss your task and agree on timeline and price.",
+   "consBtn": "Book a meeting",
+   "back": "Back to reception",
+   "skip": "Skip",
+   "close": "Close",
+   "noGL": "Your browser couldn't open the 3D view. The rest of the site works as usual.",
+   "sign": "Welcome",
+   "listNp": [
+    "Welcome at the door",
+    "Talk at reception",
+    "Our projects",
+    "Development team",
+    "Meeting room"
+   ],
+   "d3np": "We build custom software for your business. Where shall we start?"
+  },
+  "proc": {
+   "eb": "Process",
+   "h": "How we work",
+   "p": "At the end of each stage you see the result yourself and sign it off before we move on.",
+   "steps": [
+    [
+     "Conversation",
+     "We listen to your task: will a ready product fit, or do you need a new one.",
+     "Free"
+    ],
+    [
+     "Proposal",
+     "We put the solution, timeline and price in writing.",
+     "Clear estimate"
+    ],
+    [
+     "Development",
+     "Design, coding and testing, with progress shown along the way.",
+     "Transparent process"
+    ],
+    [
+     "Launch",
+     "We set it up, train your staff and keep supporting it.",
+     "Warranty"
+    ]
+   ]
+  },
+  "work": {
+   "eb": "Portfolio",
+   "h": "Our work",
+   "p": "Retail, healthcare, logistics and education: every project solved a specific client problem.",
+   "note": "Sample cards: to be replaced with the names, images and descriptions of your real projects.",
+   "items": [
+    [
+     "Web system",
+     "Sales system for a distributor",
+     "Agent orders, stock levels and receivables in one panel."
+    ],
+    [
+     "Mobile app",
+     "App for a cafe chain",
+     "Menu, ordering, delivery and loyalty points."
+    ],
+    [
+     "Telegram bot",
+     "Telegram Mini App for a store",
+     "Catalog, cart, Click payment and order history."
+    ],
+    [
+     "Integration",
+     "CRM for a sales team",
+     "Requests from the site, Instagram and Telegram land in one CRM."
+    ],
+    [
+     "Website",
+     "Construction company website",
+     "Property catalog, price calculator and online requests."
+    ],
+    [
+     "POS system",
+     "Checkout for a store chain",
+     "Sales, returns, shifts and per-branch reports."
+    ]
+   ]
+  },
+  "rev": {
+   "eb": "Reviews",
+   "h": "Client reviews",
+   "p": "Leaders of companies we've worked with, on the results and the partnership in their own words.",
+   "q": "A real client review goes here: what the task was, what product was built and what changed as a result.",
+   "name": "Client name",
+   "role": "Position, company",
+   "note": "Empty slots: real reviews, names and company names go here."
+  },
+  "contact": {
+   "eb": "Contact",
+   "lead2": "We can discuss your task without an office visit: 30 minutes, no obligation.",
+   "h": "Let's discuss your project",
+   "lead": "Describe your task: we'll tell you whether a ready product fits or new development is needed, and estimate timeline and cost.",
+   "tg": "Telegram",
+   "ph": "Phone",
+   "site": "Website",
+   "note": "The Telegram handle and phone number are samples, to be replaced with the real ones.",
+   "ft": "Send a request",
+   "name": "Your name",
+   "cont": "Phone or Telegram",
+   "co": "Company and industry",
+   "coP": "For example: furniture store, 12 staff",
+   "sv": "What do you need?",
+   "opts": [
+    "Ready product (CRM, inventory, POS)",
+    "Website or web system",
+    "Mobile app",
+    "Telegram bot",
+    "Not sure yet, I need advice"
+   ],
+   "ms": "Briefly describe the task",
+   "msP": "What software do you need and what should it do?",
+   "send": "Send",
+   "ok": "Thank you! Your request has been received. We will contact you soon.",
+   "err": "Could not send. Please try again or message us on Telegram.",
+   "sending": "Sending…",
+   "hours": "Working hours",
+   "pl": {
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "phone": "Phone",
+    "whatsapp": "WhatsApp",
+    "email": "Email",
+    "website": "Website",
+    "facebook": "Facebook",
+    "youtube": "YouTube",
+    "linkedin": "LinkedIn",
+    "tiktok": "TikTok"
+   },
+   "hoursV": ""
+  },
+  "foot": {
+   "about": "IT products for business: ready-made systems and custom development.",
+   "hs": "Products",
+   "hc": "Company",
+   "hk": "Contact",
+   "s": [
+    "Saidex CRM",
+    "Saidex Inventory",
+    "Saidex POS",
+    "Saidex Bot"
+   ],
+   "city": "Tashkent, Uzbekistan",
+   "hsDev": "Services"
+  },
+  "meta": {
+   "title": "Saidex: IT products and software for business",
+   "desc": "Saidex: websites, Telegram bots, mobile apps and business process automation. Free consultation. Tashkent, Uzbekistan."
+  }
+ }
+}

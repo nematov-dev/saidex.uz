@@ -1,0 +1,177 @@
+{% load static saidex %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% t "meta.title" %}</title>
+<meta name="description" content="{% t "meta.desc" %}">
+<link rel="canonical" href="{{ abs_urls|get_item:lang }}">
+{% for code, url in abs_urls.items %}<link rel="alternate" hreflang="{{ code }}" href="{{ url }}">
+{% endfor %}<link rel="alternate" hreflang="x-default" href="{{ abs_urls.uz }}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{% t "meta.title" %}">
+<meta property="og:description" content="{% t "meta.desc" %}">
+<meta property="og:url" content="{{ abs_urls|get_item:lang }}">
+<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<meta name="theme-color" content="#13285c">
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">
+<link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Saidex"><svg class="lgo" viewBox="-2 -5 317.2 108.5" aria-hidden="true"><defs><linearGradient id="nbB" gradientUnits="userSpaceOnUse" x1="242.2" y1="100" x2="312.2" y2="-2"><stop offset="0" stop-color="#3D6BFF"/><stop offset="1" stop-color="#8DB4FF"/></linearGradient></defs><path d="M26.1 100.7Q22.400000000000002 100.7 18.5 99.9Q14.600000000000001 99.1 11.3 97.15Q8.0 95.2 5.7 91.85Q3.4000000000000004 88.5 2.7 83.5H16.900000000000002Q17.5 85.3 19.05 86.6Q20.6 87.9 22.650000000000002 88.5Q24.700000000000003 89.1 26.8 89.1Q28.200000000000003 89.1 29.6 88.9Q31.0 88.7 32.2 88.1Q33.4 87.5 34.1 86.55Q34.800000000000004 85.6 34.800000000000004 84.1Q34.800000000000004 82.6 33.95 81.69999999999999Q33.1 80.8 31.6 80.25Q30.1 79.7 28.0 79.3Q25.900000000000002 78.8 23.6 78.4Q21.3 78.0 19.1 77.5Q15.3 76.5 11.9 74.85Q8.5 73.2 6.35 70.19999999999999Q4.2 67.19999999999999 4.2 62.3Q4.2 58.0 6.050000000000001 54.95Q7.9 51.9 11.0 50.0Q14.100000000000001 48.099999999999994 17.900000000000002 47.25Q21.700000000000003 46.4 25.700000000000003 46.4Q31.1 46.4 35.7 48.15Q40.300000000000004 49.9 43.300000000000004 53.55Q46.300000000000004 57.199999999999996 47.0 63.0H33.6Q33.2 60.8 30.900000000000002 59.4Q28.6 58.0 25.200000000000003 58.0Q24.0 58.0 22.65 58.25Q21.3 58.5 20.200000000000003 59.0Q19.1 59.5 18.4 60.349999999999994Q17.7 61.199999999999996 17.7 62.6Q17.7 63.699999999999996 18.35 64.6Q19.0 65.5 20.3 66.15Q21.6 66.8 23.400000000000002 67.19999999999999Q26.6 67.9 30.1 68.55000000000001Q33.6 69.2 36.300000000000004 70.0Q39.6 70.8 42.35 72.35Q45.1 73.9 46.85 76.65Q48.6 79.4 48.6 83.8Q48.6 88.8 46.6 92.05Q44.6 95.3 41.25 97.19999999999999Q37.9 99.1 33.95 99.9Q30.0 100.7 26.1 100.7ZM70.5 100.7Q66.9 100.7 63.550000000000004 99.75Q60.2 98.8 57.60000000000001 96.8Q55.00000000000001 94.8 53.50000000000001 91.8Q52.00000000000001 88.8 52.00000000000001 84.8Q52.00000000000001 79.4 54.2 76.15Q56.400000000000006 72.9 60.10000000000001 71.2Q63.800000000000004 69.5 68.65 68.9Q73.5 68.3 78.7 68.3H86.30000000000001Q86.30000000000001 65.4 85.25 63.150000000000006Q84.2 60.9 82.1 59.65Q80.0 58.4 76.7 58.4Q74.60000000000001 58.4 72.70000000000002 58.95Q70.80000000000001 59.5 69.5 60.5Q68.2 61.5 67.80000000000001 63.1H53.60000000000001Q54.2 58.699999999999996 56.400000000000006 55.55Q58.60000000000001 52.4 61.85000000000001 50.4Q65.10000000000001 48.4 69.05000000000001 47.45Q73.0 46.5 77.2 46.5Q84.9 46.5 89.85000000000001 49.4Q94.80000000000001 52.3 97.25000000000001 57.9Q99.70000000000002 63.5 99.70000000000002 71.6V100.0H87.10000000000001L86.9 93.2Q84.4 96.7 81.25 98.30000000000001Q78.10000000000001 99.9 75.20000000000002 100.30000000000001Q72.30000000000001 100.7 70.5 100.7ZM73.7 89.6Q77.2 89.6 80.1 88.19999999999999Q83.0 86.8 84.7 84.4Q86.4 82.0 86.4 79.0V77.7H74.7Q73.2 77.7 71.65 77.95Q70.10000000000001 78.2 68.80000000000001 78.80000000000001Q67.5 79.4 66.7 80.5Q65.9 81.6 65.9 83.6Q65.9 85.6 66.95 86.94999999999999Q68.0 88.3 69.80000000000001 88.94999999999999Q71.60000000000001 89.6 73.7 89.6ZM107.60000000000001 100.0V47.3H121.60000000000001V100.0ZM114.60000000000001 42.0Q110.7 42.0 108.30000000000001 39.65Q105.9 37.3 105.9 33.599999999999994Q105.9 29.700000000000003 108.4 27.299999999999997Q110.9 24.89999999999999 114.7 24.89999999999999Q118.2 24.89999999999999 120.75 27.249999999999993Q123.30000000000001 29.599999999999994 123.30000000000001 33.5Q123.30000000000001 37.3 120.85000000000001 39.65Q118.4 42.0 114.60000000000001 42.0ZM151.4 100.7Q143.4 100.7 138.15 97.05000000000001Q132.9 93.4 130.3 87.25Q127.7 81.1 127.7 73.6Q127.7 65.69999999999999 130.5 59.55Q133.3 53.4 138.8 49.9Q144.3 46.4 152.5 46.4Q155.3 46.4 158.05 47.05Q160.8 47.699999999999996 163.15 48.949999999999996Q165.5 50.199999999999996 167.2 52.199999999999996V29.200000000000003H181.2V100.0H167.60000000000002L167.4 94.1Q165.60000000000002 96.4 163.05 97.85Q160.5 99.3 157.6 100.0Q154.7 100.7 151.4 100.7ZM154.2 88.1Q158.7 88.1 161.55 86.0Q164.4 83.9 165.8 80.6Q167.2 77.3 167.2 73.5Q167.2 69.6 165.85 66.35Q164.5 63.1 161.65 61.15Q158.8 59.199999999999996 154.2 59.199999999999996Q149.6 59.199999999999996 146.8 61.3Q144.0 63.4 142.85 66.75Q141.7 70.1 141.7 73.9Q141.7 76.7 142.35 79.25Q143.0 81.8 144.5 83.8Q146.0 85.8 148.4 86.94999999999999Q150.8 88.1 154.2 88.1ZM213.3 100.7Q205.00000000000003 100.7 199.20000000000002 97.4Q193.4 94.1 190.3 88.05Q187.20000000000002 82.0 187.20000000000002 73.9Q187.20000000000002 65.69999999999999 190.40000000000003 59.55Q193.60000000000002 53.4 199.45000000000002 49.9Q205.3 46.4 213.3 46.4Q219.3 46.4 223.85000000000002 48.4Q228.40000000000003 50.4 231.55 54.0Q234.70000000000002 57.599999999999994 236.25 62.349999999999994Q237.8 67.1 237.70000000000002 72.6Q237.70000000000002 74.0 237.60000000000002 75.3Q237.50000000000003 76.6 237.20000000000002 77.9H201.10000000000002Q201.4 80.9 202.8 83.4Q204.20000000000002 85.9 206.75 87.35Q209.3 88.8 213.10000000000002 88.8Q215.60000000000002 88.8 217.70000000000002 88.25Q219.8 87.7 221.3 86.5Q222.8 85.3 223.40000000000003 83.7H237.20000000000002Q235.90000000000003 89.6 232.35000000000002 93.4Q228.8 97.2 223.8 98.95Q218.8 100.7 213.3 100.7ZM224.3 68.1Q224.20000000000002 65.4 222.95000000000002 63.05Q221.70000000000002 60.699999999999996 219.25 59.25Q216.8 57.8 213.00000000000003 57.8Q209.20000000000002 57.8 206.65000000000003 59.3Q204.10000000000002 60.8 202.85000000000002 63.15Q201.60000000000002 65.5 201.4 68.1ZM255.20 47.30 L242.20 47.30 L258.34 70.29 L264.77 60.93ZM279.20 100.00 L292.20 100.00 L274.09 74.21 L268.37 84.57Z" fill="#EAF0FF"/><path class="bm-b" d="M242.20 100.00 L255.85 100.00 L312.20 -2.00Z" fill="url(#nbB)"/></svg></a>
+    <div class="lang" role="group" aria-label="Til / Язык / Language">
+      {% for code, url in lang_urls.items %}<button type="button" data-l="{{ code }}" aria-pressed="{% if code == lang %}true{% else %}false{% endif %}">{{ code|upper }}</button>{% endfor %}
+    </div>
+    <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mpanel" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mpanel" id="mpanel"><div class="mgrid" id="mgrid"></div></div>
+</nav>
+<div class="mshade" id="mshade"></div>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div>
+      <h1 class="in-a d1" data-t="hero.h">{% t "hero.h" %}</h1>
+      <p class="lead in-a d2" data-t="hero.lead">{% t "hero.lead" %}</p>
+      <div class="cta in-a d3">
+        {% if flags.showProducts %}<a class="btn pri" href="#mahsulotlar"><span data-t="hero.b1">{% t "hero.b1" %}</span>{% else %}<a class="btn pri" href="#ishlab-chiqish"><span data-t="hero.b1dev">{% t "hero.b1dev" %}</span>{% endif %}
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <button class="btn sec" type="button" id="heroVisit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+          <span data-t="hero.b2">{% t "hero.b2" %}</span></button>
+      </div>
+      <div class="cons in-a d4"><a class="btn lime" href="#aloqa"><span class="ring"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2Z"/></svg></span><span data-t="visit.free">{% t "visit.free" %}</span></a></div>
+    </div>
+    <div class="stage in-a d5" id="stage">
+      <div class="tabs3" role="tablist" id="tabs3"></div>
+      <div class="slides">
+        <div class="sl on" role="tabpanel"><div class="br"><div class="bar"><s></s><s></s><s></s><span data-t="mock.url">{% t "mock.url" %}</span></div><div class="nv"><b>Uyim</b><span data-t="mock.n1">{% t "mock.n1" %}</span><span data-t="mock.n2">{% t "mock.n2" %}</span><span data-t="mock.n3">{% t "mock.n3" %}</span><em data-t="mock.cart">{% t "mock.cart" %}</em></div><div class="bd"><img src="{% static 'img/mock/sofa.svg' %}" alt=""><div class="tx"><h4 class="pop" data-t="mock.sh">{% t "mock.sh" %}</h4><p data-t="mock.sp">{% t "mock.sp" %}</p><span class="go" data-t="mock.sb">{% t "mock.sb" %}</span></div></div><div class="row"><div class="it"><img src="{% static 'img/mock/chair.svg' %}" alt=""><div><b>Nord</b><span>1 350 000 <span data-t="mock.cur">{% t "mock.cur" %}</span></span></div></div><div class="it"><img src="{% static 'img/mock/table.svg' %}" alt=""><div><b>Kedr</b><span>2 900 000 <span data-t="mock.cur">{% t "mock.cur" %}</span></span></div></div><div class="it"><img src="{% static 'img/mock/lamp.svg' %}" alt=""><div><b>Luna</b><span>640 000 <span data-t="mock.cur">{% t "mock.cur" %}</span></span></div></div></div></div></div>
+        <div class="sl" role="tabpanel"><div class="pho"><div class="sc"><div class="hd"><div class="av"><img src="{% static 'img/icon.svg' %}" alt=""></div><div><b data-t="mock.bot">{% t "mock.bot" %}</b><small data-t="mock.st">{% t "mock.st" %}</small></div></div><div class="ms"><div class="m in pop" data-t="mock.b1">{% t "mock.b1" %}</div><div class="kb pop" id="kb"></div><div class="m out pop" data-t="mock.b2">{% t "mock.b2" %}</div><div class="m in pop" data-t="mock.b3">{% t "mock.b3" %}</div></div><div class="in2" data-t="mock.inp">{% t "mock.inp" %}</div></div></div></div>
+        <div class="sl" role="tabpanel"><div class="pho ai"><div class="sc"><div class="hd"><div class="av"><svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><path d="M12 2c.7 4.6 4.4 8.3 9 9-4.6.7-8.3 4.4-9 9-.7-4.6-4.4-8.3-9-9 4.6-.7 8.3-4.4 9-9Z"/></svg></div><div><b data-t="mock.ai">{% t "mock.ai" %}</b><small>online</small></div></div><div class="ms"><div class="m out pop" data-t="mock.a1">{% t "mock.a1" %}</div><div class="dots pop"><s></s><s></s><s></s></div><div class="m in pop" data-t="mock.a2">{% t "mock.a2" %}</div></div><div class="in2" data-t="mock.inp">{% t "mock.inp" %}</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band alt" id="tashrif">
+  <div class="wrap vbox">
+    <div>
+      <span class="eb" data-t="visit.eb">{% t "visit.eb" %}</span><h2 data-t="visit.h">{% t "visit.h" h2=1 %}</h2>
+      <p data-t="visit.p">{% t "visit.p" %}</p>
+      <ol class="vlist" id="vlist"></ol>
+      <button class="btn pri" type="button" id="visitBtn"><span data-t="visit.btn">{% t "visit.btn" %}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <div>
+    <div id="scene">
+      <button class="btn pri play" type="button" id="playBtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></svg><span data-t="visit.btn">{% t "visit.btn" %}</span></button>
+      <div class="hud">
+        <div class="top"><img src="{% static 'img/logo.svg' %}" alt="Saidex"><div><button class="hbtn" type="button" id="skipBtn" data-t="visit.skip">{% t "visit.skip" %}</button><button class="hbtn" type="button" id="closeBtn" data-t="visit.close">{% t "visit.close" %}</button></div></div>
+        <div class="say" id="say" aria-live="polite"><b id="sayWho"></b><p id="sayText"></p><div class="opts" id="opts"></div></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+{% if flags.showProducts %}{% include "core/_products.html" %}{% endif %}
+
+<section class="band dev" id="ishlab-chiqish">
+  <div class="wrap">
+    <div class="intro"><span class="eb" data-t="dev.eb">{% t "dev.eb" %}</span><h2 data-t="dev.h">{% t "dev.h" h2=1 %}</h2><p data-t="dev.p">{% t "dev.p" %}</p>
+      <div class="dshow" id="dshow" aria-hidden="true">
+        <div class="ds web"><div class="ed"><div class="edh"><s></s><s></s><s></s><span>index.html</span></div><pre id="dcode"></pre></div><div class="pv2"><div class="pvn"><b>Uyim</b><i></i><i></i><i></i></div><div class="pvh"><img src="{% static 'img/mock/sofa.svg' %}" alt=""><div><h5 data-t="mock.sh">{% t "mock.sh" %}</h5><span data-t="mock.sb">{% t "mock.sb" %}</span></div></div><div class="pvg"><img src="{% static 'img/mock/chair.svg' %}" alt=""><img src="{% static 'img/mock/table.svg' %}" alt=""><img src="{% static 'img/mock/lamp.svg' %}" alt=""></div></div></div>
+        <div class="ds tg"><div class="tgh"><img src="{% static 'img/icon.svg' %}" alt=""><div><b data-t="mock.bot">{% t "mock.bot" %}</b><small data-t="mock.st">{% t "mock.st" %}</small></div></div><div class="tgb"><p class="m in">/start</p><p class="m out" data-t="mock.b1">{% t "mock.b1" %}</p><div class="m kbd" id="dkb"></div><p class="m in" data-t="mock.b2">{% t "mock.b2" %}</p><p class="m out" data-t="mock.b3">{% t "mock.b3" %}</p></div></div>
+        <div class="ds ig"><svg viewBox="0 0 300 120"><g class="ln"><path id="p1" d="M62 26 C110 26 110 60 150 60"/><path id="p2" d="M62 94 C110 94 110 60 150 60"/><path id="p3" d="M150 60 C190 60 190 26 238 26"/><path id="p4" d="M150 60 C190 60 190 94 238 94"/></g><g class="dot"><circle r="3.5"><animateMotion dur="1.6s" repeatCount="indefinite"><mpath href="#p1"/></animateMotion></circle><circle r="3.5"><animateMotion dur="1.6s" begin=".8s" repeatCount="indefinite"><mpath href="#p2"/></animateMotion></circle><circle r="3.5"><animateMotion dur="1.6s" begin=".4s" repeatCount="indefinite"><mpath href="#p3"/></animateMotion></circle><circle r="3.5"><animateMotion dur="1.6s" begin="1.2s" repeatCount="indefinite"><mpath href="#p4"/></animateMotion></circle></g><g class="nd"><rect x="10" y="12" width="56" height="28" rx="8"/><circle cx="22" cy="26" r="4" fill="#f5c400"/><text x="42" y="30">1C</text><rect x="10" y="80" width="56" height="28" rx="8"/><circle cx="22" cy="94" r="4" fill="#21a366"/><text x="44" y="98">Excel</text><rect x="234" y="12" width="56" height="28" rx="8"/><circle cx="246" cy="26" r="4" fill="#8DB4FF"/><text x="266" y="30">CRM</text><rect x="234" y="80" width="56" height="28" rx="8"/><circle cx="246" cy="94" r="4" fill="#00a3ff"/><text x="267" y="98">Click</text></g><circle class="hub" cx="150" cy="60" r="19"/><image href="{% static 'img/icon.svg' %}" x="138" y="48" width="24" height="24"/></svg><ul class="log" id="dlog"></ul></div>
+        <div class="ds aiq"><div class="aq"><span>✦</span><b id="dq"></b><em></em></div><div class="res" id="dres"></div></div>
+      </div>
+    </div>
+    <div class="dlist" id="devs"></div>
+  </div>
+</section>
+
+
+<section class="band" id="jarayon">
+  <div class="wrap">
+    <div class="head"><div><span class="eb" data-t="proc.eb">{% t "proc.eb" %}</span><h2 data-t="proc.h">{% t "proc.h" h2=1 %}</h2></div><p data-t="proc.p">{% t "proc.p" %}</p></div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+{% if flags.hasProjects %}<section class="band alt" id="loyihalar">
+  <div class="wrap">
+    <div class="head"><div><span class="eb" data-t="work.eb">{% t "work.eb" %}</span><h2 data-t="work.h">{% t "work.h" h2=1 %}</h2></div><p data-t="work.p">{% t "work.p" %}</p></div>
+    <div class="wgrid" id="works"></div>
+  </div>
+</section>{% endif %}
+
+{% if flags.hasReviews %}<section class="band" id="fikrlar">
+  <div class="wrap">
+    <div class="head"><div><span class="eb" data-t="rev.eb">{% t "rev.eb" %}</span><h2 data-t="rev.h">{% t "rev.h" h2=1 %}</h2></div><p data-t="rev.p">{% t "rev.p" %}</p></div>
+    <div class="rgrid" id="reviews"></div>
+  </div>
+</section>{% endif %}
+
+<section class="band alt contact" id="aloqa">
+  <div class="wrap">
+    <div>
+      <span class="eb" data-t="contact.eb">{% t "contact.eb" %}</span><h2 data-t="contact.h">{% t "contact.h" h2=1 %}</h2>
+      <p class="lead" data-t="contact.lead">{% t "contact.lead" %}</p>
+      <div class="ways">
+        {% for c in contacts %}<a class="way" href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}><div class="ic">{% include "core/_icon.html" with p=c.platform %}</div><div>{% if c.label %}<span>{{ c.label }}</span>{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}<b>{{ c.value }}</b></div></a>
+        {% endfor %}{% if site.work_hours %}<div class="way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8DB4FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span data-t="contact.hours">{% t "contact.hours" %}</span><b data-t="contact.hoursV">{% t "contact.hoursV" %}</b></div></div>{% endif %}
+      </div>
+      
+    </div>
+    <form id="f" method="post" action="{% url 'api_lead' %}">{% csrf_token %}
+      <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+      <h3 data-t="contact.ft">{% t "contact.ft" %}</h3>
+      <div class="row2">
+        <label for="nm"><span data-t="contact.name">{% t "contact.name" %}</span><input id="nm" name="name" required autocomplete="name"></label>
+        <label for="ph"><span data-t="contact.cont">{% t "contact.cont" %}</span><input id="ph" name="contact" required></label>
+      </div>
+      <label for="co"><span data-t="contact.co">{% t "contact.co" %}</span><input id="co" name="company" data-tp="contact.coP" placeholder="{% t "contact.coP" %}"></label>
+      <label for="sv"><span data-t="contact.sv">{% t "contact.sv" %}</span><select id="sv" name="service"></select></label>
+      <label for="ms"><span data-t="contact.ms">{% t "contact.ms" %}</span><textarea id="ms" name="message" data-tp="contact.msP" placeholder="{% t "contact.msP" %}"></textarea></label>
+      <button class="btn pri" type="submit" data-t="contact.send">{% t "contact.send" %}</button>
+      <div id="ok" role="status" data-t="contact.ok">{% t "contact.ok" %}</div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><img class="logo" src="{% static 'img/logo.svg' %}" alt="Saidex"><p data-t="foot.about">{% t "foot.about" %}</p></div>
+    <div>{% if flags.showProducts %}<h4 data-t="foot.hs">{% t "foot.hs" %}</h4>{% else %}<h4 data-t="foot.hsDev">{% t "foot.hsDev" %}</h4>{% endif %}<ul id="fs"></ul></div>
+    <div><h4 data-t="foot.hc">{% t "foot.hc" %}</h4><ul><li><a href="#ishlab-chiqish" data-t="nav.dev">{% t "nav.dev" %}</a></li><li><a href="#tashrif" data-t="nav.visit">{% t "nav.visit" %}</a></li>{% if flags.hasProjects %}<li><a href="#loyihalar" data-t="nav.work">{% t "nav.work" %}</a></li>{% endif %}{% if flags.hasReviews %}<li><a href="#fikrlar" data-t="nav.rev">{% t "nav.rev" %}</a></li>{% endif %}</ul></div>
+    <div><h4 data-t="foot.hk">{% t "foot.hk" %}</h4><ul>{% for c in footer_contacts %}<li><a href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{% if c.label %}{{ c.label }}{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}</a></li>{% endfor %}<li><a href="#aloqa" data-t="nav.cta">{% t "nav.cta" %}</a></li><li data-t="foot.city">{% t "foot.city" %}</li></ul></div>
+  </div>
+  <div class="bigmark" aria-hidden="true"><svg viewBox="-2 -5 317.2 108.5"><defs><linearGradient id="bmL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF0FF"/><stop offset="1" stop-color="#EAF0FF" stop-opacity=".18"/></linearGradient><linearGradient id="bmB" gradientUnits="userSpaceOnUse" x1="242.2" y1="100" x2="312.2" y2="-2"><stop offset="0" stop-color="#3D6BFF"/><stop offset=".5" stop-color="#8DB4FF"/><stop offset="1" stop-color="#ffffff"/></linearGradient><filter id="bmG" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter></defs><path class="bm-l" d="M26.1 100.7Q22.400000000000002 100.7 18.5 99.9Q14.600000000000001 99.1 11.3 97.15Q8.0 95.2 5.7 91.85Q3.4000000000000004 88.5 2.7 83.5H16.900000000000002Q17.5 85.3 19.05 86.6Q20.6 87.9 22.650000000000002 88.5Q24.700000000000003 89.1 26.8 89.1Q28.200000000000003 89.1 29.6 88.9Q31.0 88.7 32.2 88.1Q33.4 87.5 34.1 86.55Q34.800000000000004 85.6 34.800000000000004 84.1Q34.800000000000004 82.6 33.95 81.69999999999999Q33.1 80.8 31.6 80.25Q30.1 79.7 28.0 79.3Q25.900000000000002 78.8 23.6 78.4Q21.3 78.0 19.1 77.5Q15.3 76.5 11.9 74.85Q8.5 73.2 6.35 70.19999999999999Q4.2 67.19999999999999 4.2 62.3Q4.2 58.0 6.050000000000001 54.95Q7.9 51.9 11.0 50.0Q14.100000000000001 48.099999999999994 17.900000000000002 47.25Q21.700000000000003 46.4 25.700000000000003 46.4Q31.1 46.4 35.7 48.15Q40.300000000000004 49.9 43.300000000000004 53.55Q46.300000000000004 57.199999999999996 47.0 63.0H33.6Q33.2 60.8 30.900000000000002 59.4Q28.6 58.0 25.200000000000003 58.0Q24.0 58.0 22.65 58.25Q21.3 58.5 20.200000000000003 59.0Q19.1 59.5 18.4 60.349999999999994Q17.7 61.199999999999996 17.7 62.6Q17.7 63.699999999999996 18.35 64.6Q19.0 65.5 20.3 66.15Q21.6 66.8 23.400000000000002 67.19999999999999Q26.6 67.9 30.1 68.55000000000001Q33.6 69.2 36.300000000000004 70.0Q39.6 70.8 42.35 72.35Q45.1 73.9 46.85 76.65Q48.6 79.4 48.6 83.8Q48.6 88.8 46.6 92.05Q44.6 95.3 41.25 97.19999999999999Q37.9 99.1 33.95 99.9Q30.0 100.7 26.1 100.7ZM70.5 100.7Q66.9 100.7 63.550000000000004 99.75Q60.2 98.8 57.60000000000001 96.8Q55.00000000000001 94.8 53.50000000000001 91.8Q52.00000000000001 88.8 52.00000000000001 84.8Q52.00000000000001 79.4 54.2 76.15Q56.400000000000006 72.9 60.10000000000001 71.2Q63.800000000000004 69.5 68.65 68.9Q73.5 68.3 78.7 68.3H86.30000000000001Q86.30000000000001 65.4 85.25 63.150000000000006Q84.2 60.9 82.1 59.65Q80.0 58.4 76.7 58.4Q74.60000000000001 58.4 72.70000000000002 58.95Q70.80000000000001 59.5 69.5 60.5Q68.2 61.5 67.80000000000001 63.1H53.60000000000001Q54.2 58.699999999999996 56.400000000000006 55.55Q58.60000000000001 52.4 61.85000000000001 50.4Q65.10000000000001 48.4 69.05000000000001 47.45Q73.0 46.5 77.2 46.5Q84.9 46.5 89.85000000000001 49.4Q94.80000000000001 52.3 97.25000000000001 57.9Q99.70000000000002 63.5 99.70000000000002 71.6V100.0H87.10000000000001L86.9 93.2Q84.4 96.7 81.25 98.30000000000001Q78.10000000000001 99.9 75.20000000000002 100.30000000000001Q72.30000000000001 100.7 70.5 100.7ZM73.7 89.6Q77.2 89.6 80.1 88.19999999999999Q83.0 86.8 84.7 84.4Q86.4 82.0 86.4 79.0V77.7H74.7Q73.2 77.7 71.65 77.95Q70.10000000000001 78.2 68.80000000000001 78.80000000000001Q67.5 79.4 66.7 80.5Q65.9 81.6 65.9 83.6Q65.9 85.6 66.95 86.94999999999999Q68.0 88.3 69.80000000000001 88.94999999999999Q71.60000000000001 89.6 73.7 89.6ZM107.60000000000001 100.0V47.3H121.60000000000001V100.0ZM114.60000000000001 42.0Q110.7 42.0 108.30000000000001 39.65Q105.9 37.3 105.9 33.599999999999994Q105.9 29.700000000000003 108.4 27.299999999999997Q110.9 24.89999999999999 114.7 24.89999999999999Q118.2 24.89999999999999 120.75 27.249999999999993Q123.30000000000001 29.599999999999994 123.30000000000001 33.5Q123.30000000000001 37.3 120.85000000000001 39.65Q118.4 42.0 114.60000000000001 42.0ZM151.4 100.7Q143.4 100.7 138.15 97.05000000000001Q132.9 93.4 130.3 87.25Q127.7 81.1 127.7 73.6Q127.7 65.69999999999999 130.5 59.55Q133.3 53.4 138.8 49.9Q144.3 46.4 152.5 46.4Q155.3 46.4 158.05 47.05Q160.8 47.699999999999996 163.15 48.949999999999996Q165.5 50.199999999999996 167.2 52.199999999999996V29.200000000000003H181.2V100.0H167.60000000000002L167.4 94.1Q165.60000000000002 96.4 163.05 97.85Q160.5 99.3 157.6 100.0Q154.7 100.7 151.4 100.7ZM154.2 88.1Q158.7 88.1 161.55 86.0Q164.4 83.9 165.8 80.6Q167.2 77.3 167.2 73.5Q167.2 69.6 165.85 66.35Q164.5 63.1 161.65 61.15Q158.8 59.199999999999996 154.2 59.199999999999996Q149.6 59.199999999999996 146.8 61.3Q144.0 63.4 142.85 66.75Q141.7 70.1 141.7 73.9Q141.7 76.7 142.35 79.25Q143.0 81.8 144.5 83.8Q146.0 85.8 148.4 86.94999999999999Q150.8 88.1 154.2 88.1ZM213.3 100.7Q205.00000000000003 100.7 199.20000000000002 97.4Q193.4 94.1 190.3 88.05Q187.20000000000002 82.0 187.20000000000002 73.9Q187.20000000000002 65.69999999999999 190.40000000000003 59.55Q193.60000000000002 53.4 199.45000000000002 49.9Q205.3 46.4 213.3 46.4Q219.3 46.4 223.85000000000002 48.4Q228.40000000000003 50.4 231.55 54.0Q234.70000000000002 57.599999999999994 236.25 62.349999999999994Q237.8 67.1 237.70000000000002 72.6Q237.70000000000002 74.0 237.60000000000002 75.3Q237.50000000000003 76.6 237.20000000000002 77.9H201.10000000000002Q201.4 80.9 202.8 83.4Q204.20000000000002 85.9 206.75 87.35Q209.3 88.8 213.10000000000002 88.8Q215.60000000000002 88.8 217.70000000000002 88.25Q219.8 87.7 221.3 86.5Q222.8 85.3 223.40000000000003 83.7H237.20000000000002Q235.90000000000003 89.6 232.35000000000002 93.4Q228.8 97.2 223.8 98.95Q218.8 100.7 213.3 100.7ZM224.3 68.1Q224.20000000000002 65.4 222.95000000000002 63.05Q221.70000000000002 60.699999999999996 219.25 59.25Q216.8 57.8 213.00000000000003 57.8Q209.20000000000002 57.8 206.65000000000003 59.3Q204.10000000000002 60.8 202.85000000000002 63.15Q201.60000000000002 65.5 201.4 68.1ZM255.20 47.30 L242.20 47.30 L258.34 70.29 L264.77 60.93ZM279.20 100.00 L292.20 100.00 L274.09 74.21 L268.37 84.57Z" fill="url(#bmL)"/><g class="bm-b"><path d="M242.20 100.00 L255.85 100.00 L312.20 -2.00Z" fill="#3D6BFF" filter="url(#bmG)" class="bm-glow"/><path d="M242.20 100.00 L255.85 100.00 L312.20 -2.00Z" fill="url(#bmB)"/></g></svg></div>
+</footer>
+
+<div class="cb" id="cb">
+  <div class="cb-hi" id="cbHi"><span data-t="bot.hi">{% t "bot.hi" %}</span><button type="button" id="cbHiX" aria-label="close">×</button></div>
+  <section class="cb-win" id="cbWin" aria-label="Chat" hidden>
+    <header><span class="cb-av"><svg viewBox="0 0 64 64" class="rbt" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="#8DB4FF" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#4ade80"/><rect x="10" y="14" width="44" height="36" rx="14" fill="#EAF0FF"/><rect x="16" y="21" width="32" height="20" rx="9" fill="#0A1430"/><g class="eyes"><rect x="22" y="27" width="6" height="8" rx="3" fill="#8DB4FF"/><rect x="36" y="27" width="6" height="8" rx="3" fill="#8DB4FF"/></g><rect x="5" y="26" width="5" height="12" rx="2.5" fill="#3D6BFF"/><rect x="54" y="26" width="5" height="12" rx="2.5" fill="#3D6BFF"/><path d="M24 50h16v4a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#3D6BFF"/></svg></span><div><b data-t="bot.name">{% t "bot.name" %}</b><small><i></i><span data-t="bot.st">{% t "bot.st" %}</span></small></div><button type="button" id="cbX" aria-label="close">×</button></header>
+    <div class="cb-msgs" id="cbMsgs" aria-live="polite"></div>
+    <div class="cb-q" id="cbQ"></div>
+    <form id="cbF"><input id="cbIn" autocomplete="off" data-tp="bot.ph" placeholder="{% t "bot.ph" %}"><button type="submit" aria-label="send"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 20.5 21 12 3 3.5 3 10l12 2-12 2z"/></svg></button></form>
+  </section>
+  <button class="cb-btn" id="cbBtn" type="button" aria-label="Chat" aria-expanded="false"><svg viewBox="0 0 64 64" class="rbt" aria-hidden="true"><line x1="32" y1="6" x2="32" y2="14" stroke="#8DB4FF" stroke-width="3" stroke-linecap="round"/><circle class="ant" cx="32" cy="6" r="4" fill="#4ade80"/><rect x="10" y="14" width="44" height="36" rx="14" fill="#EAF0FF"/><rect x="16" y="21" width="32" height="20" rx="9" fill="#0A1430"/><g class="eyes"><rect x="22" y="27" width="6" height="8" rx="3" fill="#8DB4FF"/><rect x="36" y="27" width="6" height="8" rx="3" fill="#8DB4FF"/></g><rect x="5" y="26" width="5" height="12" rx="2.5" fill="#3D6BFF"/><rect x="54" y="26" width="5" height="12" rx="2.5" fill="#3D6BFF"/><path d="M24 50h16v4a4 4 0 0 1-4 4h-8a4 4 0 0 1-4-4z" fill="#3D6BFF"/></svg></button>
+</div>
+{{ T|json_script:"saidex-texts" }}
+{{ bootstrap|json_script:"saidex-data" }}
+<script>window.T=JSON.parse(document.getElementById('saidex-texts').textContent);window.SAIDEX=JSON.parse(document.getElementById('saidex-data').textContent);</script>
+<script src="{% static 'js/site.js' %}"></script>
+<script src="{% static 'lib/three.min.js' %}"></script>
+<script src="{% static 'js/visit.js' %}"></script>
+</body>
+</html>

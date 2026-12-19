@@ -1,0 +1,196 @@
+from django.contrib import admin
+from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
+from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
+from django.contrib.auth.models import Group, User
+from django.utils.html import format_html
+from modeltranslation.admin import TabbedTranslationAdmin
+from unfold.admin import ModelAdmin
+from unfold.decorators import display
+from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
+
+from .models import ChatLog, ContactLink, Lead, ProcessStep, Product, Project, Service, SiteSettings, SiteText, Testimonial
+
+admin.site.site_header = "Saidex boshqaruv paneli"
+admin.site.site_title = "Saidex admin"
+admin.site.index_title = "Sayt boshqaruvi"
+
+
+class TrAdmin(ModelAdmin, TabbedTranslationAdmin):
+    """Unfold dizayni + UZ/RU/EN tablari."""
+
+    warn_unsaved_form = True
+
+
+class OrderedAdmin(TrAdmin):
+    list_editable = ("order", "is_active")
+    list_filter = ("is_active",)
+    list_filter_submit = True
+
+
+# ---------- foydalanuvchilar (Unfold ko'rinishida) ----------
+admin.site.unregister(User)
+admin.site.unregister(Group)
+
+
+@admin.register(User)
+class UserAdmin(BaseUserAdmin, ModelAdmin):
+    form = UserChangeForm
+    add_form = UserCreationForm
+    change_password_form = AdminPasswordChangeForm
+
+
+@admin.register(Group)
+class GroupAdmin(BaseGroupAdmin, ModelAdmin):
+    pass
+
+
+# ---------- sozlamalar ----------
+@admin.register(SiteSettings)
+class SiteSettingsAdmin(TrAdmin):
+    fieldsets = (
+        ("Bo'limlar", {"fields": ("show_products",), "description": "\"Tayyor mahsulotlar\" hali tayyor emas, shuning uchun o'chiq."}),
+        ("Futer va aloqa", {"fields": ("address", "work_hours"), "description": "Telefon, Telegram, Instagram: chapdagi \"Aloqa kanallari\" bo'limida."}),
+    )
+
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ContactLink)
+class ContactLinkAdmin(OrderedAdmin):
+    list_display = ("platform_badge", "value", "link", "show_in_contact", "show_in_footer", "order", "is_active")
+    list_editable = ("show_in_contact", "show_in_footer", "order", "is_active")
+    list_display_links = ("platform_badge", "value")
+    fields = ("platform", "value", "label", "url", "show_in_contact", "show_in_footer", "order", "is_active")
+
+    @display(description="Turi", label=True)
+    def platform_badge(self, obj):
+        return obj.get_platform_display()
+
+    @admin.display(description="Havola")
+    def link(self, obj):
+        return format_html('<a href="{}" target="_blank" class="text-primary-600">{}</a>', obj.href, obj.href)
+
+
+# ---------- matnlar ----------
+@admin.register(SiteText)
+class SiteTextAdmin(TrAdmin):
+    list_display = ("label", "section_badge", "preview")
+    list_filter = ("section",)
+    list_filter_submit = True
+    search_fields = ("label", "key", "value_uz", "value_ru", "value_en")
+    readonly_fields = ("section", "label", "key", "hint")
+    fields = ("section", "label", "hint", "value")
+    list_per_page = 50
+
+    @display(description="Bo'lim", label=True)
+    def section_badge(self, obj):
+        return obj.section
+
+    @admin.display(description="Matn (UZ)")
+    def preview(self, obj):
+        v = (obj.value_uz or "").replace("\n", " · ")
+        return v[:90] + ("…" if len(v) > 90 else "")
+
+    @admin.display(description="Yo'riqnoma")
+    def hint(self, obj):
+        if obj.is_list:
+            return "Ro'yxat: har bir qatorga bittadan yozing."
+        return "Bo'sh qoldirsangiz, standart matn chiqadi."
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(Service)
+class ServiceAdmin(OrderedAdmin):
+    list_display = ("title", "kind", "order", "is_active")
+    fields = ("title", "description", "kind", "order", "is_active")
+
+
+@admin.register(ProcessStep)
+class ProcessStepAdmin(OrderedAdmin):
+    list_display = ("title", "badge", "order", "is_active")
+    fields = ("title", "text", "badge", "order", "is_active")
+
+
+@admin.register(Project)
+class ProjectAdmin(OrderedAdmin):
+    list_display = ("thumb", "title", "category", "order", "is_active")
+    list_display_links = ("thumb", "title")
+    search_fields = ("title", "category", "description")
+    fields = ("category", "title", "description", "image", "illustration", "url", "order", "is_active")
+
+    @admin.display(description="Rasm")
+    def thumb(self, obj):
+        if obj.image:
+            return format_html('<img src="{}" style="height:44px;width:70px;object-fit:cover;border-radius:8px">', obj.image.url)
+        return format_html('<span style="opacity:.6">{}</span>', obj.get_illustration_display())
+
+
+@admin.register(Testimonial)
+class TestimonialAdmin(OrderedAdmin):
+    list_display = ("author", "role", "order", "is_active")
+    search_fields = ("author", "role", "quote")
+    fields = ("quote", "author", "role", "avatar", "order", "is_active")
+
+
+@admin.register(Product)
+class ProductAdmin(OrderedAdmin):
+    list_display = ("name", "description", "order", "is_active")
+    fields = ("name", "description", "features", "order", "is_active")
+
+
+# ---------- arizalar ----------
+@admin.register(Lead)
+class LeadAdmin(ModelAdmin):
+    list_display = ("created_at", "name", "contact", "service", "status_badge", "telegram_sent", "lang")
+    list_filter = ("status", "lang", "telegram_sent", "created_at")
+    list_filter_submit = True
+    search_fields = ("name", "contact", "company", "message")
+    readonly_fields = ("name", "contact", "company", "service", "message", "lang", "ip", "telegram_sent", "created_at")
+    fieldsets = (
+        ("Ariza", {"fields": ("created_at", "name", "contact", "company", "service", "message")}),
+        ("Ishlov", {"fields": ("status", "note")}),
+        ("Texnik", {"fields": ("lang", "ip", "telegram_sent"), "classes": ["collapse"]}),
+    )
+    date_hierarchy = "created_at"
+    actions = ["mark_work", "mark_done", "mark_spam"]
+
+    @display(description="Holat", label={"Yangi": "info", "Jarayonda": "warning", "Yakunlangan": "success", "Spam": "danger"})
+    def status_badge(self, obj):
+        return obj.get_status_display()
+
+    def has_add_permission(self, request):
+        return False
+
+    @admin.action(description="Jarayonda deb belgilash")
+    def mark_work(self, request, qs):
+        qs.update(status="work")
+
+    @admin.action(description="Yakunlangan deb belgilash")
+    def mark_done(self, request, qs):
+        qs.update(status="done")
+
+    @admin.action(description="Spam deb belgilash")
+    def mark_spam(self, request, qs):
+        qs.update(status="spam")
+
+
+@admin.register(ChatLog)
+class ChatLogAdmin(ModelAdmin):
+    list_display = ("created_at", "question", "intent", "lang")
+    list_filter = ("intent", "lang")
+    search_fields = ("question",)
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
+        return False
