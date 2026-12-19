@@ -71,12 +71,12 @@ for f in ("manager-back.png", "manager.png", "recep.png"):  # ishlatilmaydi
 EXTRA_CSS = """
 /* reviews: auto-scrolling marquee (Django) */
 .rmq{display:block;overflow:hidden;margin:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
-.rtrack{display:flex;gap:16px;width:max-content;animation:rmq var(--rdur,40s) linear infinite}
-.rmq:hover .rtrack,.rmq:focus-within .rtrack{animation-play-state:paused}
+.rtrack{display:flex;gap:16px;width:max-content;will-change:transform}
+.rmq{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.rmq.drag{cursor:grabbing}
+.rmq img{-webkit-user-drag:none}
 .rtrack .q{width:min(390px,82vw);flex:none;transition:transform .35s ease,border-color .35s ease}
 .rtrack .q:hover{transform:translateY(-4px);border-color:rgba(141,180,255,.6)}
-@keyframes rmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
-@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rmq{overflow-x:auto}}
 
 /* chatbot AI javoblari: qatorlar saqlansin */
 .cb-m.b{white-space:pre-line}
@@ -230,6 +230,22 @@ j = R(j, "f.addEventListener('submit',e=>{e.preventDefault();ok.style.display='b
   .finally(()=>{btn.disabled=false;btn.textContent=T[lang].contact.send})});""")
 j = R(j, "$('devs').innerHTML=L.dev.items.map((d,i)=>`<div class=\"dl\">${ic[i]}", " $('devs').innerHTML=L.dev.items.map((d,i)=>`<div class=\"dl\">${ic[kindOf(i)]}")
 j = R(j, "dss.forEach((d,k)=>d.classList.toggle('on',k===dI));dEl=0;runScene(dI)}", "const sc=kindOf(dI);dss.forEach((d,k)=>d.classList.toggle('on',k===sc));dEl=0;runScene(sc)}")
+MQ_JS = r"""
+// marquee: auto-scroll + drag/swipe sideways (reviews, projects)
+(()=>{if(window.__rmqLoop)return;window.__rmqLoop=1;const SP=42,RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now(),drag=null;
+const st=t=>t._s||(t._s={x:0,h:0,d:0,r:0});
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;document.querySelectorAll('.rmq .rtrack').forEach(t=>{const s=st(t),half=(t.scrollWidth+16)/2;if(!half||half<20)return;const m=t.parentElement,stop=s.h||s.d||RMQ||now<s.r||(m&&m.contains(document.activeElement)&&document.activeElement!==document.body)||document.querySelector('.wkm:not([hidden])');if(!stop)s.x-=SP*dt;while(s.x<=-half)s.x+=half;while(s.x>0)s.x-=half;t.style.transform='translate3d('+s.x.toFixed(2)+'px,0,0)'});requestAnimationFrame(tick)};requestAnimationFrame(tick);
+document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const m=e.target.closest&&e.target.closest('.rmq');if(m)m.querySelectorAll('.rtrack').forEach(t=>st(t).h=1)});
+document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const m=e.target.closest&&e.target.closest('.rmq');if(m&&!(e.relatedTarget&&m.contains(e.relatedTarget)))m.querySelectorAll('.rtrack').forEach(t=>st(t).h=0)});
+document.addEventListener('pointerdown',e=>{const m=e.target.closest&&e.target.closest('.rmq');if(!m||e.button>0)return;const t=m.querySelector('.rtrack');if(!t)return;drag={m,t,s:st(t),x0:e.clientX,y0:e.clientY,sx:st(t).x,mv:0,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.mv){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.mv=1;drag.s.d=1;drag.m.classList.add('drag');try{drag.m.setPointerCapture(e.pointerId)}catch(_){}}drag.s.x=drag.sx+dx;e.preventDefault()},{passive:false});
+const end=()=>{if(!drag)return;if(drag.mv){drag.s.d=0;drag.s.r=performance.now()+1200;drag.m.classList.remove('drag');drag.m._nc=Date.now()}drag=null};
+document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.rmq');if(m&&m._nc&&Date.now()-m._nc<350){e.stopPropagation();e.preventDefault()}},true);
+document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.rmq'))e.preventDefault()});
+})();
+"""
+j += MQ_JS
 (P / "static/js/site.js").write_text(j, encoding="utf-8")
 
 # ---------- visit.js ----------
