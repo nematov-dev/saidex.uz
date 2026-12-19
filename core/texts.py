@@ -52,7 +52,7 @@ def build():
         if steps:
             L["proc"]["steps"] = [[_tr(s, "title", lang), _tr(s, "text", lang), _tr(s, "badge", lang)] for s in steps]
         if projects:
-            L["work"]["items"] = [[_tr(p, "category", lang), _tr(p, "title", lang), _tr(p, "description", lang)] for p in projects]
+            L["work"]["items"] = [[_tr(p, "category", lang), _tr(p, "title", lang), _tr(p, "description", lang), _tr(p, "details", lang)] for p in projects]
         L["rev"]["items"] = [[_tr(r, "quote", lang), r.author, _tr(r, "role", lang)] for r in reviews]
         if products:
             L["prod"]["items"] = [
@@ -69,7 +69,7 @@ def build():
         "site": site,
         "contacts": contacts,
         "media": {
-            "projects": [{"img": p.image.url if p.image else "", "ill": p.illustration, "url": p.url} for p in projects],
+            "projects": [{"img": p.image.url if p.image else "", "ill": p.illustration, "url": p.url, "gh": p.github, "tech": [t.strip() for t in p.tech.split(",") if t.strip()]} for p in projects],
             "reviews": [{"img": r.avatar.url if r.avatar else ""} for r in reviews],
             "services": [{"kind": s.kind} for s in services],
         },

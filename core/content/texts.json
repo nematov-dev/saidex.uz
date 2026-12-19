@@ -268,7 +268,12 @@
      "Do'konlar tarmog'i uchun kassa",
      "Sotuv, qaytarish, smenalar va filiallar bo'yicha hisobot."
     ]
-   ]
+   ],
+   "more": "Batafsil",
+   "gh": "GitHub'da ko'rish",
+   "site": "Ochish",
+   "tech": "Texnologiyalar",
+   "close": "Yopish"
   },
   "rev": {
    "eb": "Fikrlar",
@@ -339,8 +344,9 @@
    "hsDev": "Xizmatlar"
   },
   "meta": {
-   "title": "Saidex: biznes uchun IT mahsulotlar va dasturlar",
-   "desc": "Saidex: veb-saytlar, Telegram botlar, mobil ilovalar va biznes jarayonlarini avtomatlashtirish. Bepul konsultatsiya. Toshkent, O'zbekiston."
+   "title": "Saidex: IT xizmatlar, veb-sayt va Telegram bot yaratish, AI agentlar | Toshkent",
+   "desc": "Saidex IT kompaniyasi: veb-sayt yasash, Telegram bot yaratish, AI agent va AI operatorlar, CRM va biznesni avtomatlashtirish, tayyor IT mahsulotlar. Toshkent, butun O'zbekiston bo'ylab. Bepul konsultatsiya.",
+   "kw": "Saidex, saidex.uz, IT xizmatlar, IT kompaniya, IT kompaniya Toshkent, IT mahsulotlar, veb-sayt yasash, sayt yaratish, sayt buyurtma qilish, internet do'kon yaratish, Telegram bot yasash, bot yaratish, Telegram bot buyurtma, AI agent, AI agent yaratish, sun'iy intellekt, AI operator, chatbot, CRM tizimi, biznesni avtomatlashtirish, mobil ilova yaratish, dasturlash xizmatlari, dasturchi Toshkent, O'zbekiston"
   }
  },
  "ru": {
@@ -612,7 +618,12 @@
      "Касса для сети магазинов",
      "Продажи, возвраты, смены и отчёты по филиалам."
     ]
-   ]
+   ],
+   "more": "Подробнее",
+   "gh": "Смотреть на GitHub",
+   "site": "Открыть",
+   "tech": "Технологии",
+   "close": "Закрыть"
   },
   "rev": {
    "eb": "Отзывы",
@@ -683,8 +694,9 @@
    "hsDev": "Услуги"
   },
   "meta": {
-   "title": "Saidex: IT-продукты и программы для бизнеса",
-   "desc": "Saidex: сайты, Telegram-боты, мобильные приложения и автоматизация бизнес-процессов. Бесплатная консультация. Ташкент, Узбекистан."
+   "title": "Saidex: IT-услуги, создание сайтов и Telegram-ботов, AI-агенты | Ташкент",
+   "desc": "IT-компания Saidex: создание сайтов, разработка Telegram-ботов, AI-агенты и AI-операторы, CRM и автоматизация бизнеса, готовые IT-продукты. Ташкент, по всему Узбекистану. Бесплатная консультация.",
+   "kw": "Saidex, saidex.uz, IT-услуги, IT-компания, IT-компания Ташкент, IT-продукты, создание сайтов, разработка сайтов, заказать сайт, интернет-магазин под ключ, создание Telegram-бота, разработка ботов, заказать бота, AI-агент, разработка AI-агентов, искусственный интеллект, AI-оператор, чат-бот, CRM-система, автоматизация бизнеса, разработка мобильных приложений, разработка ПО, Ташкент, Узбекистан"
   }
  },
  "en": {
@@ -956,7 +968,12 @@
      "Checkout for a store chain",
      "Sales, returns, shifts and per-branch reports."
     ]
-   ]
+   ],
+   "more": "Details",
+   "gh": "View on GitHub",
+   "site": "Open",
+   "tech": "Tech stack",
+   "close": "Close"
   },
   "rev": {
    "eb": "Reviews",
@@ -1027,8 +1044,9 @@
    "hsDev": "Services"
   },
   "meta": {
-   "title": "Saidex: IT products and software for business",
-   "desc": "Saidex: websites, Telegram bots, mobile apps and business process automation. Free consultation. Tashkent, Uzbekistan."
+   "title": "Saidex: IT services, website and Telegram bot development, AI agents | Tashkent",
+   "desc": "Saidex is an IT company in Uzbekistan: website development, Telegram bot development, AI agents and AI operators, CRM and business automation, ready-made IT products. Based in Tashkent. Free consultation.",
+   "kw": "Saidex, saidex.uz, IT services, IT company, IT company Tashkent, IT products, website development, web design, build a website, e-commerce website, Telegram bot development, chatbot development, AI agent, AI agent development, artificial intelligence, AI operator, chatbot, CRM system, business automation, mobile app development, software development, Uzbekistan"
   }
  }
 }

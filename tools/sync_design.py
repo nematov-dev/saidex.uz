@@ -30,27 +30,30 @@ EXTRA = {
            "contact.ok": "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
            "contact.err": "Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki Telegram orqali yozing.",
            "contact.sending": "Yuborilmoqda…", "bot.qDev": "Ishlab chiqish",
-           "contact.addrL": 'Manzil', "contact.addrV": "O'zbekiston, Toshkent", "contact.hours": 'Ish vaqti', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Telefon', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Sayt', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
-           "meta.title": "Saidex: biznes uchun IT mahsulotlar va dasturlar",
-           "meta.desc": "Saidex: veb-saytlar, Telegram botlar, mobil ilovalar va biznes jarayonlarini avtomatlashtirish. Bepul konsultatsiya. Toshkent, O'zbekiston."},
+           "work.more": 'Batafsil', "work.gh": "GitHub'da ko'rish", "work.site": 'Ochish', "work.tech": 'Texnologiyalar', "work.close": 'Yopish', "contact.addrL": 'Manzil', "contact.addrV": "O'zbekiston, Toshkent", "contact.hours": 'Ish vaqti', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Telefon', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Sayt', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: IT xizmatlar, veb-sayt va Telegram bot yaratish, AI agentlar | Toshkent",
+           "meta.desc": "Saidex IT kompaniyasi: veb-sayt yasash, Telegram bot yaratish, AI agent va AI operatorlar, CRM va biznesni avtomatlashtirish, tayyor IT mahsulotlar. Toshkent, butun O'zbekiston bo'ylab. Bepul konsultatsiya.",
+           "meta.kw": "Saidex, saidex.uz, IT xizmatlar, IT kompaniya, IT kompaniya Toshkent, IT mahsulotlar, veb-sayt yasash, sayt yaratish, sayt buyurtma qilish, internet do'kon yaratish, Telegram bot yasash, bot yaratish, Telegram bot buyurtma, AI agent, AI agent yaratish, sun'iy intellekt, AI operator, chatbot, CRM tizimi, biznesni avtomatlashtirish, mobil ilova yaratish, dasturlash xizmatlari, dasturchi Toshkent, O'zbekiston"},
     "ru": {"hero.b1dev": "Смотреть услуги", "foot.hsDev": "Услуги",
            "visit.listNp": ["Встреча у двери", "Разговор на ресепшене", "Наши проекты", "Отдел разработки", "Переговорная"],
            "visit.d3np": "Разработаем программу под ваш бизнес на заказ. С чего начнём?",
            "contact.ok": "Спасибо! Заявка принята. Мы скоро свяжемся с вами.",
            "contact.err": "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
            "contact.sending": "Отправка…", "bot.qDev": "Разработка",
-           "contact.addrL": 'Адрес', "contact.addrV": 'Узбекистан, Ташкент', "contact.hours": 'Время работы', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Телефон', 'whatsapp': 'WhatsApp', 'email': 'Почта', 'website': 'Сайт', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
-           "meta.title": "Saidex: IT-продукты и программы для бизнеса",
-           "meta.desc": "Saidex: сайты, Telegram-боты, мобильные приложения и автоматизация бизнес-процессов. Бесплатная консультация. Ташкент, Узбекистан."},
+           "work.more": 'Подробнее', "work.gh": 'Смотреть на GitHub', "work.site": 'Открыть', "work.tech": 'Технологии', "work.close": 'Закрыть', "contact.addrL": 'Адрес', "contact.addrV": 'Узбекистан, Ташкент', "contact.hours": 'Время работы', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Телефон', 'whatsapp': 'WhatsApp', 'email': 'Почта', 'website': 'Сайт', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: IT-услуги, создание сайтов и Telegram-ботов, AI-агенты | Ташкент",
+           "meta.desc": "IT-компания Saidex: создание сайтов, разработка Telegram-ботов, AI-агенты и AI-операторы, CRM и автоматизация бизнеса, готовые IT-продукты. Ташкент, по всему Узбекистану. Бесплатная консультация.",
+           "meta.kw": "Saidex, saidex.uz, IT-услуги, IT-компания, IT-компания Ташкент, IT-продукты, создание сайтов, разработка сайтов, заказать сайт, интернет-магазин под ключ, создание Telegram-бота, разработка ботов, заказать бота, AI-агент, разработка AI-агентов, искусственный интеллект, AI-оператор, чат-бот, CRM-система, автоматизация бизнеса, разработка мобильных приложений, разработка ПО, Ташкент, Узбекистан"},
     "en": {"hero.b1dev": "See services", "foot.hsDev": "Services",
            "visit.listNp": ["Welcome at the door", "Talk at reception", "Our projects", "Development team", "Meeting room"],
            "visit.d3np": "We build custom software for your business. Where shall we start?",
            "contact.ok": "Thank you! Your request has been received. We will contact you soon.",
            "contact.err": "Could not send. Please try again or message us on Telegram.",
            "contact.sending": "Sending…", "bot.qDev": "Development",
-           "contact.addrL": 'Address', "contact.addrV": 'Uzbekistan, Tashkent', "contact.hours": 'Working hours', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Phone', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Website', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
-           "meta.title": "Saidex: IT products and software for business",
-           "meta.desc": "Saidex: websites, Telegram bots, mobile apps and business process automation. Free consultation. Tashkent, Uzbekistan."},
+           "work.more": 'Details', "work.gh": 'View on GitHub', "work.site": 'Open', "work.tech": 'Tech stack', "work.close": 'Close', "contact.addrL": 'Address', "contact.addrV": 'Uzbekistan, Tashkent', "contact.hours": 'Working hours', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Phone', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Website', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "meta.title": "Saidex: IT services, website and Telegram bot development, AI agents | Tashkent",
+           "meta.desc": "Saidex is an IT company in Uzbekistan: website development, Telegram bot development, AI agents and AI operators, CRM and business automation, ready-made IT products. Based in Tashkent. Free consultation.",
+           "meta.kw": "Saidex, saidex.uz, IT services, IT company, IT company Tashkent, IT products, website development, web design, build a website, e-commerce website, Telegram bot development, chatbot development, AI agent, AI agent development, artificial intelligence, AI operator, chatbot, CRM system, business automation, mobile app development, software development, Uzbekistan"},
 }
 for l, d in EXTRA.items():
     for k, v in d.items():
@@ -67,13 +70,44 @@ for f in ("manager-back.png", "manager.png", "recep.png"):  # ishlatilmaydi
 
 EXTRA_CSS = """
 /* reviews: auto-scrolling marquee (Django) */
-.rgrid.rmq{display:block;overflow:hidden;margin:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rmq{display:block;overflow:hidden;margin:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
 .rtrack{display:flex;gap:16px;width:max-content;animation:rmq var(--rdur,40s) linear infinite}
-.rgrid.rmq:hover .rtrack,.rgrid.rmq:focus-within .rtrack{animation-play-state:paused}
+.rmq:hover .rtrack,.rmq:focus-within .rtrack{animation-play-state:paused}
 .rtrack .q{width:min(390px,82vw);flex:none;transition:transform .35s ease,border-color .35s ease}
 .rtrack .q:hover{transform:translateY(-4px);border-color:rgba(141,180,255,.6)}
 @keyframes rmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
-@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rgrid.rmq{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rmq{overflow-x:auto}}
+
+/* chatbot AI javoblari: qatorlar saqlansin */
+.cb-m.b{white-space:pre-line}
+/* portfolio: marquee + detail dialog (Django) */
+.wmq .wk{width:min(380px,82vw);flex:none;cursor:pointer;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.wmq .wk:hover,.wmq .wk:focus-visible{transform:translateY(-4px);border-color:rgba(141,180,255,.55);box-shadow:0 18px 40px rgba(6,14,40,.35);outline:none}
+.wmq .wk .tx p{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wk-more{font-size:14px;font-weight:600;color:var(--sky);margin-top:4px}
+.wkm{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px}
+.wkm[hidden]{display:none}
+.wkm-bg{position:absolute;inset:0;background:rgba(6,14,40,.72);backdrop-filter:blur(6px);animation:wkmF .25s ease}
+.wkm-box{position:relative;width:min(920px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--s2);border:1px solid var(--line);border-radius:22px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);animation:wkmU .3s cubic-bezier(.2,.8,.2,1)}
+.wkm-img{background:#0f1f4d;min-height:100%;display:flex;align-items:center}
+.wkm-img img,.wkm-img svg{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:16/10}
+.wkm-tx{padding:30px 30px 28px;display:flex;flex-direction:column;gap:12px}
+.wkm-tx h3{font-size:24px;line-height:1.25}
+.wkm-d{color:var(--mute);font-size:15.5px;line-height:1.6}
+.wkm-d ul{margin:0;padding-left:18px;display:grid;gap:6px}
+.wkm-tx h4{font-size:14px;color:var(--sky);margin:6px 0 -4px}
+.wkm-tags{display:flex;flex-wrap:wrap;gap:8px}
+.wkm-tags span{font-size:13px;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(61,107,255,.16);border:1px solid rgba(141,180,255,.3)}
+.wkm-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+.wkm-btns a{display:inline-flex;align-items:center;gap:9px;padding:12px 18px;border-radius:12px;font-weight:600;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.wkm-gh{background:#EAF0FF;color:#152c66}
+.wkm-site{background:var(--blue);color:#fff}
+.wkm-btns a:hover{transform:translateY(-2px)}
+.wkm-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(6,14,40,.6);color:#fff;font-size:24px;line-height:1;cursor:pointer;z-index:2}
+@keyframes wkmF{from{opacity:0}}
+@keyframes wkmU{from{opacity:0;transform:translateY(18px) scale(.98)}}
+@media(max-width:760px){.wkm-box{grid-template-columns:minmax(0,1fr)}.wkm-tx{padding:22px}}
+@media(prefers-reduced-motion:reduce){.wkm-bg,.wkm-box{animation:none}}
 """
 
 # ---------- index.html -> template + css + js ----------
@@ -103,6 +137,17 @@ s = re.sub(r"<title>[^<]*</title>", lambda _: """<title>{% t "meta.title" %}</ti
 <meta property="og:description" content="{% t "meta.desc" %}">
 <meta property="og:url" content="{{ abs_urls|get_item:lang }}">
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<meta name="keywords" content="{% t "meta.kw" %}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Saidex">
+<meta property="og:locale" content="{{ og_locale }}">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% t "meta.title" %}">
+<meta name="twitter:description" content="{% t "meta.desc" %}">
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<script type="application/ld+json">{{ jsonld|safe }}</script>
 <meta name="theme-color" content="#13285c">""", s, count=1)
 s = R(s, "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">",
       "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">\n<link rel=\"icon\" href=\"{% static 'img/favicon.ico' %}\" sizes=\"any\">\n<link rel=\"apple-touch-icon\" href=\"{% static 'img/favicon-180.png' %}\">")
@@ -160,8 +205,10 @@ j = R(j, "['mahsulotlar','prod'],", "...(PROD?[['mahsulotlar','prod']]:[]),")
 j = R(j, " $('prods').innerHTML=L.prod.items.map(", " if($('prods'))$('prods').innerHTML=L.prod.items.map(")
 j = R(j, "['loyihalar','work'],['fikrlar','rev'],", "...(S.hasProjects?[['loyihalar','work']]:[]),...(S.hasReviews?[['fikrlar','rev']]:[]),")
 j = R(j, " $('vlist').innerHTML=L.visit.list.map(", " $('vlist').innerHTML=(PROD?L.visit.list:L.visit.listNp).map(")
+WORKS_JS = r""" if($('works')){const md=(S.media&&S.media.projects)||[],it=L.work.items||[];window.SXW={L,it,md};const cards=it.map((p,i)=>{const m=md[i]||{},pic=m.img?`<img src="${esc(m.img)}" alt="${esc(p[1])}" loading="lazy" style="width:100%;height:100%;object-fit:cover">`:shots[((m.ill||i+1)-1)%shots.length];return `<article class="wk" data-i="${i}" tabindex="0" role="button"><div class="shot">${pic}</div><div class="tx"><span class="tag">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p><span class="wk-more">${esc(L.work.more||'')} <span aria-hidden="true">→</span></span></div></article>`});let set=[];if(cards.length){while(set.length<6)set=set.concat(cards)}const el=$('works');el.classList.add('rmq','wmq');el.innerHTML=`<div class="rtrack" style="--rdur:${set.length*8}s">${set.join('')}${set.join('').replace(/<article class="wk" data-i="(\d+)" tabindex="0"/g,'<article class="wk" data-i="$1" tabindex="-1" aria-hidden="true"')}</div>`;
+ if(!window.__wkm){window.__wkm=1;const dlg=document.createElement('div');dlg.className='wkm';dlg.hidden=true;document.body.appendChild(dlg);const GH='<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>';const close=()=>{dlg.hidden=true;document.documentElement.style.overflow='';if(dlg._from)dlg._from.focus()};const open=(i,from)=>{const W=window.SXW,p=W.it[i],m=W.md[i]||{},LL=W.L.work;if(!p)return;const pic=m.img?`<img src="${esc(m.img)}" alt="${esc(p[1])}">`:shots[((m.ill||i+1)-1)%shots.length],ls=String(p[3]||p[2]||'').split(/\n+/).map(x=>x.trim()).filter(Boolean),body=ls.length>1?`<ul>${ls.map(x=>`<li>${esc(x.replace(/^[-•*]\s*/,''))}</li>`).join('')}</ul>`:`<p>${esc(ls[0]||'')}</p>`,tech=(m.tech||[]).map(t=>`<span>${esc(t)}</span>`).join('');dlg.innerHTML=`<div class="wkm-bg" data-x></div><div class="wkm-box" role="dialog" aria-modal="true" aria-label="${esc(p[1])}"><button type="button" class="wkm-x" data-x aria-label="${esc(LL.close||'Close')}">×</button><div class="wkm-img">${pic}</div><div class="wkm-tx"><span class="tag">${esc(p[0])}</span><h3>${esc(p[1])}</h3><div class="wkm-d">${body}</div>${tech?`<h4>${esc(LL.tech||'')}</h4><div class="wkm-tags">${tech}</div>`:''}<div class="wkm-btns">${m.gh?`<a class="wkm-gh" href="${esc(m.gh)}" target="_blank" rel="noopener">${GH}<span>${esc(LL.gh||'GitHub')}</span></a>`:''}${m.url?`<a class="wkm-site" href="${esc(m.url)}" target="_blank" rel="noopener">${esc(LL.site||'')} <span aria-hidden="true">↗</span></a>`:''}</div></div></div>`;dlg._from=from;dlg.hidden=false;document.documentElement.style.overflow='hidden';dlg.querySelector('.wkm-x').focus()};document.addEventListener('click',e=>{const c=e.target.closest('.wk[data-i]');if(c){open(+c.dataset.i,c);return}if(!dlg.hidden&&e.target.closest('[data-x]'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden){close();return}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.wk[data-i]')){e.preventDefault();open(+e.target.dataset.i,e.target)}})}}"""
 j = R(j, " $('works').innerHTML=L.work.items.map((p,i)=>`<article class=\"wk\"><div class=\"shot\">${shots[i]}</div><div class=\"tx\"><span class=\"tag\">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');",
-      " if($('works')){const md=(S.media&&S.media.projects)||[];$('works').innerHTML=L.work.items.map((p,i)=>{const m=md[i]||{},pic=m.img?`<img src=\"${esc(m.img)}\" alt=\"${esc(p[1])}\" loading=\"lazy\" style=\"width:100%;height:100%;object-fit:cover\">`:shots[((m.ill||i+1)-1)%shots.length],tag=m.url?'a':'article',hr=m.url?` href=\"${esc(m.url)}\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none\"`:'';return `<${tag} class=\"wk\"${hr}><div class=\"shot\">${pic}</div><div class=\"tx\"><span class=\"tag\">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div></${tag}>`}).join('')}")
+      WORKS_JS)
 j = R(j, " $('reviews').innerHTML=[1,2,3].map(()=>`<figure class=\"q\">${q}<blockquote>${L.rev.q}</blockquote><figcaption class=\"who\"><div class=\"av\"></div><div><b>${L.rev.name}</b><span>${L.rev.role}</span></div></figcaption></figure>`).join('');",
       " if($('reviews')){const rv=L.rev.items||[],ra=(S.media&&S.media.reviews)||[];const cards=rv.map((r,i)=>`<figure class=\"q\" style=\"border-style:solid\">${q}<blockquote>${esc(r[0])}</blockquote><figcaption class=\"who\">${ra[i]&&ra[i].img?`<img class=\"av\" src=\"${esc(ra[i].img)}\" alt=\"${esc(r[1])}\" style=\"object-fit:cover;border-style:solid\">`:`<div class=\"av\" style=\"border-style:solid;display:grid;place-items:center;font-weight:700;color:#8DB4FF;background:rgba(61,107,255,.18)\">${esc((r[1]||'?').trim().charAt(0).toUpperCase())}</div>`}<div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></figcaption></figure>`);let set=[];if(cards.length){while(set.length<6)set=set.concat(cards)}const el=$('reviews');el.classList.add('rmq');el.innerHTML=`<div class=\"rtrack\" style=\"--rdur:${set.length*7}s\">${set.join('')}${set.join('').replace(/<figure /g,'<figure aria-hidden=\"true\" ')}</div>`}")
 j = R(j, "sv.innerHTML=L.contact.opts.map(o=>`<option>${o}</option>`)", "sv.innerHTML=(PROD?L.contact.opts:L.contact.opts.slice(1)).map(o=>`<option>${o}</option>`)")
@@ -171,7 +218,7 @@ j = R(j, "<img src=\"img/mock/${im}.svg\" alt=\"\">", "<img src=\"${ST}img/mock/
 j = R(j, "document.getElementById(go==='cons'?'aloqa':'mahsulotlar')", "document.getElementById(go==='cons'?'aloqa':(PROD?'mahsulotlar':'ishlab-chiqish'))")
 j = R(j, "return['prod','prod'];", "return PROD?['prod','prod']:['dev','cons'];")
 j = R(j, "setTimeout(()=>{ty.remove();const [k,go]=intent(q);addM(T[lang].bot.a[k],'b',go)},900)}",
-      "const t0=Date.now(),done=(k,go)=>setTimeout(()=>{ty.remove();addM(T[lang].bot.a[k]||T[lang].bot.a.def,'b',go)},Math.max(0,900-(Date.now()-t0)));\n  if(S.api&&S.api.chat)post(S.api.chat,{q,lang}).then(r=>r.ok?r.json():Promise.reject()).then(d=>done(d.key,d.go)).catch(()=>done(...intent(q)));else done(...intent(q))}")
+      "const h=[...msgs.querySelectorAll('.cb-m:not(.cb-typing)')].slice(0,-1).slice(-8).map(e=>({r:e.classList.contains('u')?'u':'b',t:(e.firstChild&&e.firstChild.textContent)||''}));const t0=Date.now(),done=(k,go,tx)=>setTimeout(()=>{ty.remove();addM(tx||T[lang].bot.a[k]||T[lang].bot.a.def,'b',go)},Math.max(0,900-(Date.now()-t0)));\n  if(S.api&&S.api.chat)post(S.api.chat,{q,lang,h}).then(r=>r.ok?r.json():Promise.reject()).then(d=>done(d.key,d.ai&&d.key==='def'?null:d.go,d.text)).catch(()=>done(...intent(q)));else done(...intent(q))}")
 j = R(j, "const keys=['prod','price','visit','cons'];$('cbQ').innerHTML='';T[lang].bot.q.forEach((t,i)=>{",
       "const keys=[PROD?'prod':'dev','price','visit','cons'];$('cbQ').innerHTML='';T[lang].bot.q.map((t,i)=>i===0&&!PROD?T[lang].bot.qDev:t).forEach((t,i)=>{")
 j = R(j, "addM(T[lang].bot.a[k],'b',k==='price'?'cons':k)}", "addM(T[lang].bot.a[k],'b',k==='price'||k==='dev'?'cons':k)}")

@@ -58,3 +58,22 @@ class DynamicSectionsTests(TestCase):
         self.assertContains(r, 'id="loyihalar"')
         self.assertContains(r, 'id="fikrlar"')
         self.assertContains(r, "Ali Valiyev")
+
+
+class ChatAiFallbackTests(TestCase):
+    def test_chat_without_key_uses_ready_answer(self):
+        from django.test import override_settings
+        with override_settings(GEMINI_API_KEY=""):
+            r = self.client.post("/api/chat/", data='{"q":"narxi qancha","lang":"uz","h":[{"r":"b","t":"Salom"}]}', content_type="application/json")
+        d = r.json()
+        self.assertTrue(d["ok"])
+        self.assertFalse(d["ai"])
+        self.assertEqual(d["key"], "price")
+        self.assertTrue(d["text"])
+
+    def test_seo_head(self):
+        r = self.client.get("/ru/")
+        html = r.content.decode()
+        self.assertIn('application/ld+json', html)
+        self.assertIn('name="keywords"', html)
+        self.assertIn('og:locale" content="ru_RU"', html)

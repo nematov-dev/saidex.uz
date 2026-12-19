@@ -49,6 +49,7 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
 class SiteSettingsAdmin(TrAdmin):
     fieldsets = (
         ("Bo'limlar", {"fields": ("show_products",), "description": "\"Tayyor mahsulotlar\" hali tayyor emas, shuning uchun o'chiq."}),
+        ("AI chatbot (Gemini)", {"fields": ("ai_enabled", "ai_notes"), "description": "API kalit serverdagi .env faylida (GEMINI_API_KEY). Limitlar: bitta foydalanuvchi 10 daqiqada 15 ta, kuniga 60 ta savol."}),
         ("Aloqa bo'limi", {"fields": ("address", "work_hours"), "description": "Telefon, Telegram, Instagram: chapdagi \"Aloqa kanallari\" bo'limida."}),
     )
 
@@ -125,7 +126,7 @@ class ProjectAdmin(OrderedAdmin):
     list_display = ("thumb", "title", "category", "order", "is_active")
     list_display_links = ("thumb", "title")
     search_fields = ("title", "category", "description")
-    fields = ("category", "title", "description", "image", "illustration", "url", "order", "is_active")
+    fields = ("category", "title", "description", "details", "tech", "image", "illustration", "github", "url", "order", "is_active")
 
     @admin.display(description="Rasm")
     def thumb(self, obj):
@@ -185,8 +186,9 @@ class LeadAdmin(ModelAdmin):
 
 @admin.register(ChatLog)
 class ChatLogAdmin(ModelAdmin):
-    list_display = ("created_at", "question", "intent", "lang")
-    list_filter = ("intent", "lang")
+    list_display = ("created_at", "question", "intent", "ai", "lang")
+    list_filter = ("ai", "intent", "lang")
+    readonly_fields = ("question", "answer", "intent", "ai", "lang", "created_at")
     search_fields = ("question",)
 
     def has_add_permission(self, request):

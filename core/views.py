@@ -11,7 +11,7 @@ from django.utils import translation
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
-from . import texts
+from . import ai, texts
 from .models import ChatLog, Lead, SiteSettings
 from .telegram import notify_lead
 
@@ -27,6 +27,35 @@ def lang_urls():
         with translation.override(code):
             urls[code] = reverse("index")
     return urls
+
+
+OG_LOCALES = {"uz": "uz_UZ", "ru": "ru_RU", "en": "en_US"}
+
+
+def seo_jsonld(request, L, data, abs_urls, lang):
+    """Google uchun tuzilgan ma'lumot: tashkilot, xizmatlar va sayt (JSON-LD)."""
+    base = request.build_absolute_uri("/")
+    logo = request.build_absolute_uri(settings.STATIC_URL + "img/favicon-180.png")
+    same = [c.href for c in data["contacts"] if c.href.startswith("http")]
+    services = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}}
+                for t, d in (L.get("dev", {}).get("items") or [])]
+    org = {
+        "@type": ["Organization", "ProfessionalService"], "@id": base + "#org", "name": "Saidex", "alternateName": "saidex.uz",
+        "url": base, "logo": logo, "image": request.build_absolute_uri(settings.STATIC_URL + "img/og.png"),
+        "description": L["meta"]["desc"], "keywords": L["meta"].get("kw", ""),
+        "address": {"@type": "PostalAddress", "addressLocality": "Tashkent", "addressCountry": "UZ"},
+        "areaServed": {"@type": "Country", "name": "Uzbekistan"},
+        "knowsAbout": [k.strip() for k in L["meta"].get("kw", "").split(",")[2:14] if k.strip()],
+    }
+    if same:
+        org["sameAs"] = same
+    if services:
+        org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": L.get("dev", {}).get("h", "Services"), "itemListElement": services}
+    site = {"@type": "WebSite", "@id": base + "#site", "url": base, "name": "Saidex", "inLanguage": ["uz", "ru", "en"], "publisher": {"@id": base + "#org"}}
+    page = {"@type": "WebPage", "url": abs_urls[lang], "name": L["meta"]["title"], "description": L["meta"]["desc"],
+            "inLanguage": lang, "isPartOf": {"@id": base + "#site"}, "about": {"@id": base + "#org"}}
+    out = json.dumps({"@context": "https://schema.org", "@graph": [org, site, page]}, ensure_ascii=False)
+    return out.replace("<", "\\u003c")
 
 
 def index(request):
@@ -53,6 +82,8 @@ def index(request):
         },
         "T": data["T"],
     }
+    ctx["og_locale"] = OG_LOCALES.get(lang, "uz_UZ")
+    ctx["jsonld"] = seo_jsonld(request, ctx["L"], data, ctx["abs_urls"], lang)
     return render(request, "core/index.html", ctx)
 
 
@@ -132,10 +163,19 @@ def api_chat(request):
     lang = d.get("lang") if d.get("lang") in texts.LANGS else _lang()
     if not q:
         return JsonResponse({"ok": False}, status=400)
-    key, go = detect_intent(q, SiteSettings.load().show_products)
+    data = texts.build()
+    key, go = detect_intent(q, data["site"].show_products)
+    text, used_ai = "", False
+    # AI limiti: bitta foydalanuvchi 10 daqiqada 15 ta, kuniga 60 ta savol; undan keyin tayyor javoblar
+    if not _rate_limited(request, "ai10", 15, 600) and not _rate_limited(request, "aiday", 60, 86400):
+        hist = d.get("h") if isinstance(d.get("h"), list) else []
+        text = ai.ask(data, lang, q, [h for h in hist if isinstance(h, dict)]) or ""
+        used_ai = bool(text)
+    if not text:
+        text = data["T"][lang]["bot"]["a"].get(key, "") or data["T"][lang]["bot"]["a"].get("def", "")
     if not _rate_limited(request, "chat", 60, 600):
-        ChatLog.objects.create(question=q, intent=key, lang=lang)
-    return JsonResponse({"ok": True, "key": key, "go": go, "text": texts.build()["T"][lang]["bot"]["a"].get(key, "")})
+        ChatLog.objects.create(question=q, intent=key, lang=lang, answer=text, ai=used_ai)
+    return JsonResponse({"ok": True, "key": key, "go": go, "text": text, "ai": used_ai})
 
 
 @require_GET

@@ -13,6 +13,17 @@
 <meta property="og:description" content="{% t "meta.desc" %}">
 <meta property="og:url" content="{{ abs_urls|get_item:lang }}">
 <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<meta name="keywords" content="{% t "meta.kw" %}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Saidex">
+<meta property="og:locale" content="{{ og_locale }}">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{% t "meta.title" %}">
+<meta name="twitter:description" content="{% t "meta.desc" %}">
+<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<script type="application/ld+json">{{ jsonld|safe }}</script>
 <meta name="theme-color" content="#13285c">
 <link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
 <link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="any">

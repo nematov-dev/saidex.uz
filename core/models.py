@@ -6,6 +6,11 @@ class SiteSettings(models.Model):
 
     address = models.CharField("Manzil", max_length=200, blank=True, help_text="Aloqa bo'limida chiqadi. Bo'sh qolsa: O'zbekiston, Toshkent")
     work_hours = models.CharField("Ish vaqti", max_length=120, blank=True, help_text="Masalan: Du-Sha, 9:00-19:00")
+    ai_enabled = models.BooleanField("AI chatbot yoqilgan", default=True, help_text="O'chirilsa chatbot oddiy tayyor javoblar bilan ishlaydi.")
+    ai_notes = models.TextField(
+        "AI uchun qo'shimcha ma'lumot", blank=True,
+        help_text="Chatbot biladigan qo'shimcha faktlar: taxminiy narxlar, muddatlar, aksiyalar va h.k. Xizmatlar, loyihalar va kontaktlar saytdan avtomatik olinadi.",
+    )
     show_products = models.BooleanField(
         "\"Tayyor mahsulotlar\" bo'limini ko'rsatish",
         default=False,
@@ -70,7 +75,10 @@ class Project(Ordered):
     description = models.TextField("Tavsif")
     image = models.ImageField("Rasm (skrinshot)", upload_to="projects/", blank=True, help_text="Loyiha skrinshoti, 16:10 nisbat (masalan 1600x1000). Saytdagi kartada va 3D ofis devorida chiqadi.")
     illustration = models.PositiveSmallIntegerField("Chizma (rasm yuklanmasa)", choices=ILLUSTRATIONS, default=1)
-    url = models.URLField("Havola", blank=True)
+    url = models.URLField("Havola", blank=True, help_text="Jonli sayt yoki bot havolasi (ixtiyoriy)")
+    github = models.URLField("GitHub", blank=True, help_text="GitHub repozitoriy havolasi. Batafsil oynada GitHub tugmasi chiqadi.")
+    details = models.TextField("Batafsil tavsif", blank=True, help_text="Loyihani bosganda ochiladigan oynada chiqadi. Har bir xususiyat yangi qatordan.")
+    tech = models.CharField("Texnologiyalar", max_length=300, blank=True, help_text="Vergul bilan: Python, Django, PostgreSQL")
 
     class Meta(Ordered.Meta):
         verbose_name = "Loyiha"
@@ -124,6 +132,8 @@ class ChatLog(models.Model):
 
     question = models.CharField("Savol", max_length=500)
     intent = models.CharField("Aniqlangan mavzu", max_length=20)
+    answer = models.TextField("Javob", blank=True)
+    ai = models.BooleanField("AI javobi", default=False)
     lang = models.CharField("Til", max_length=5)
     created_at = models.DateTimeField("Vaqti", auto_now_add=True)
 

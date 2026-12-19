@@ -17,7 +17,7 @@ SECTIONS = {
 }
 
 LABELS = {
-    "meta.title": "Brauzer sarlavhasi (title)", "meta.desc": "Google uchun qisqa tavsif",
+    "meta.title": "Brauzer sarlavhasi (title)", "meta.desc": "Google uchun qisqa tavsif", "meta.kw": "Kalit so'zlar (vergul bilan)",
     "nav.home": "Menyu: Bosh sahifa", "nav.homeP": "Menyu: Bosh sahifa izohi", "nav.prod": "Mahsulotlar", "nav.dev": "Ishlab chiqish",
     "nav.visit": "3D ofis", "nav.work": "Loyihalar", "nav.rev": "Fikrlar", "nav.contact": "Aloqa", "nav.cta": "Bog'lanish tugmasi",
     "hero.h": "Katta sarlavha", "hero.lead": "Sarlavha ostidagi matn", "hero.b1": "Asosiy tugma (mahsulotlar yoqilganda)",
@@ -39,6 +39,7 @@ LABELS = {
     "visit.sign": "Devordagi yozuv",
     "proc.eb": "Kichik sarlavha", "proc.h": "Sarlavha", "proc.p": "Tavsif",
     "work.eb": "Kichik sarlavha", "work.h": "Sarlavha", "work.p": "Tavsif", "work.note": "Ostidagi izoh (loyiha yo'q bo'lsa)",
+    "work.more": "Kartadagi 'Batafsil' yozuvi", "work.gh": "GitHub tugmasi matni", "work.site": "Havola tugmasi matni", "work.tech": "Texnologiyalar sarlavhasi", "work.close": "Yopish tugmasi (ekran o'quvchi)",
     "rev.eb": "Kichik sarlavha", "rev.h": "Sarlavha", "rev.p": "Tavsif", "rev.q": "Namuna fikr (fikr yo'q bo'lsa)", "rev.name": "Namuna ism",
     "rev.role": "Namuna lavozim", "rev.note": "Ostidagi izoh (fikr yo'q bo'lsa)",
     "contact.eb": "Kichik sarlavha", "contact.h": "Sarlavha", "contact.lead": "Tavsif", "contact.lead2": "Qo'shimcha matn", "contact.note": "Izoh",

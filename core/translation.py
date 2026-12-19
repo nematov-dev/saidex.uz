@@ -15,7 +15,7 @@ class ProductTR(TranslationOptions):
 
 @register(Project)
 class ProjectTR(TranslationOptions):
-    fields = ("category", "title", "description")
+    fields = ("category", "title", "description", "details")
 
 
 @register(Testimonial)
