@@ -30,7 +30,7 @@ EXTRA = {
            "contact.ok": "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
            "contact.err": "Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki Telegram orqali yozing.",
            "contact.sending": "Yuborilmoqda…", "bot.qDev": "Ishlab chiqish",
-           "contact.hours": 'Ish vaqti', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Telefon', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Sayt', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "contact.addrL": 'Manzil', "contact.addrV": "O'zbekiston, Toshkent", "contact.hours": 'Ish vaqti', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Telefon', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Sayt', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
            "meta.title": "Saidex: biznes uchun IT mahsulotlar va dasturlar",
            "meta.desc": "Saidex: veb-saytlar, Telegram botlar, mobil ilovalar va biznes jarayonlarini avtomatlashtirish. Bepul konsultatsiya. Toshkent, O'zbekiston."},
     "ru": {"hero.b1dev": "Смотреть услуги", "foot.hsDev": "Услуги",
@@ -39,7 +39,7 @@ EXTRA = {
            "contact.ok": "Спасибо! Заявка принята. Мы скоро свяжемся с вами.",
            "contact.err": "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
            "contact.sending": "Отправка…", "bot.qDev": "Разработка",
-           "contact.hours": 'Время работы', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Телефон', 'whatsapp': 'WhatsApp', 'email': 'Почта', 'website': 'Сайт', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "contact.addrL": 'Адрес', "contact.addrV": 'Узбекистан, Ташкент', "contact.hours": 'Время работы', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Телефон', 'whatsapp': 'WhatsApp', 'email': 'Почта', 'website': 'Сайт', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
            "meta.title": "Saidex: IT-продукты и программы для бизнеса",
            "meta.desc": "Saidex: сайты, Telegram-боты, мобильные приложения и автоматизация бизнес-процессов. Бесплатная консультация. Ташкент, Узбекистан."},
     "en": {"hero.b1dev": "See services", "foot.hsDev": "Services",
@@ -48,7 +48,7 @@ EXTRA = {
            "contact.ok": "Thank you! Your request has been received. We will contact you soon.",
            "contact.err": "Could not send. Please try again or message us on Telegram.",
            "contact.sending": "Sending…", "bot.qDev": "Development",
-           "contact.hours": 'Working hours', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Phone', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Website', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
+           "contact.addrL": 'Address', "contact.addrV": 'Uzbekistan, Tashkent', "contact.hours": 'Working hours', "contact.pl": {'telegram': 'Telegram', 'instagram': 'Instagram', 'phone': 'Phone', 'whatsapp': 'WhatsApp', 'email': 'Email', 'website': 'Website', 'facebook': 'Facebook', 'youtube': 'YouTube', 'linkedin': 'LinkedIn', 'tiktok': 'TikTok'},
            "meta.title": "Saidex: IT products and software for business",
            "meta.desc": "Saidex: websites, Telegram bots, mobile apps and business process automation. Free consultation. Tashkent, Uzbekistan."},
 }
@@ -119,9 +119,11 @@ s = R(s, '<li><a href="#fikrlar" data-t="nav.rev">{% t "nav.rev" %}</a></li>', '
 m = re.search(r'<div class="ways">.*?\n      </div>\n', s, re.S)
 s = s.replace(m.group(0), """<div class="ways">
         {% for c in contacts %}<a class="way" href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}><div class="ic">{% include "core/_icon.html" with p=c.platform %}</div><div>{% if c.label %}<span>{{ c.label }}</span>{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}<b>{{ c.value }}</b></div></a>
-        {% endfor %}{% if site.work_hours %}<div class="way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8DB4FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span data-t="contact.hours">{% t "contact.hours" %}</span><b data-t="contact.hoursV">{% t "contact.hoursV" %}</b></div></div>{% endif %}
+        {% endfor %}<div class="way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8DB4FF" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><span data-t="contact.addrL">{% t "contact.addrL" %}</span><b data-t="contact.addrV">{% t "contact.addrV" %}</b></div></div>
+        {% if site.work_hours %}<div class="way"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#8DB4FF" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span data-t="contact.hours">{% t "contact.hours" %}</span><b data-t="contact.hoursV">{% t "contact.hoursV" %}</b></div></div>{% endif %}
       </div>
 """)
+s = R(s, '<li data-t="foot.city">{% t "foot.city" %}</li>', '')  # manzil futerda emas, aloqa bo'limida
 s = R(s, '<li><a href="https://t.me/saidex_uz">Telegram</a></li>',
       '{% for c in footer_contacts %}<li><a href="{{ c.href }}"{% if c.external %} target="_blank" rel="noopener"{% endif %}>{% if c.label %}{{ c.label }}{% else %}<span data-t="contact.pl.{{ c.platform }}">{% t "contact.pl."|add:c.platform %}</span>{% endif %}</a></li>{% endfor %}')
 s = R(s, '<h4 data-t="foot.hs">{% t "foot.hs" %}</h4>', '{% if flags.showProducts %}<h4 data-t="foot.hs">{% t "foot.hs" %}</h4>{% else %}<h4 data-t="foot.hsDev">{% t "foot.hsDev" %}</h4>{% endif %}')

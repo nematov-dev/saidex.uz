@@ -46,7 +46,7 @@ LABELS = {
     "contact.coP": "Kompaniya maydoni namunasi", "contact.sv": "Tanlov maydoni", "contact.opts": "Tanlov variantlari (1-qatori mahsulot uchun)",
     "contact.ms": "Xabar maydoni", "contact.msP": "Xabar maydoni namunasi", "contact.send": "Yuborish tugmasi", "contact.sending": "Yuborilmoqda yozuvi",
     "contact.ok": "Muvaffaqiyatli yuborilganda", "contact.err": "Xato bo'lganda", "contact.tg": "Telegram yozuvi", "contact.ph": "Telefon yozuvi", "contact.site": "Sayt yozuvi",
-    "contact.hours": "Ish vaqti yozuvi",
+    "contact.hours": "Ish vaqti yozuvi", "contact.addrL": "Manzil yozuvi",
     "contact.pl.telegram": "Kanal nomi: Telegram", "contact.pl.instagram": "Kanal nomi: Instagram", "contact.pl.phone": "Kanal nomi: Telefon",
     "contact.pl.whatsapp": "Kanal nomi: WhatsApp", "contact.pl.email": "Kanal nomi: Email", "contact.pl.website": "Kanal nomi: Sayt",
     "contact.pl.facebook": "Kanal nomi: Facebook", "contact.pl.youtube": "Kanal nomi: YouTube", "contact.pl.linkedin": "Kanal nomi: LinkedIn", "contact.pl.tiktok": "Kanal nomi: TikTok",
@@ -59,7 +59,7 @@ LABELS = {
 }
 
 # Bular alohida jadvallarda boshqariladi (Xizmatlar, Ish bosqichlari, Loyihalar, Mahsulotlar)
-SKIP = {"prod.items", "dev.items", "proc.steps", "work.items", "foot.s", "contact.tg", "contact.ph", "contact.site", "contact.note", "contact.hoursV", "work.note", "rev.note", "rev.q", "rev.name", "rev.role", "prod.note"}
+SKIP = {"prod.items", "dev.items", "proc.steps", "work.items", "foot.s", "contact.tg", "contact.ph", "contact.site", "contact.note", "contact.hoursV", "contact.addrV", "foot.city", "work.note", "rev.note", "rev.q", "rev.name", "rev.role", "prod.note"}
 ORDER = list(SECTIONS)
 
 

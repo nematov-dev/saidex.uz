@@ -4,7 +4,7 @@ from django.db import models
 class SiteSettings(models.Model):
     """Sayt sozlamalari: bitta yozuv (admin panelda tahrirlanadi)."""
 
-    address = models.CharField("Manzil", max_length=200, blank=True, help_text="Futerda chiqadi. Bo'sh qolsa: Toshkent, O'zbekiston")
+    address = models.CharField("Manzil", max_length=200, blank=True, help_text="Aloqa bo'limida chiqadi. Bo'sh qolsa: O'zbekiston, Toshkent")
     work_hours = models.CharField("Ish vaqti", max_length=120, blank=True, help_text="Masalan: Du-Sha, 9:00-19:00")
     show_products = models.BooleanField(
         "\"Tayyor mahsulotlar\" bo'limini ko'rsatish",

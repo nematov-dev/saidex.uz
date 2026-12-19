@@ -62,7 +62,7 @@ def build():
             L["foot"]["s"] = [_tr(p, "name", lang) for p in products]
         L["contact"]["hoursV"] = _tr(site, "work_hours", lang)
         if site.address:
-            L["foot"]["city"] = _tr(site, "address", lang)
+            L["contact"]["addrV"] = _tr(site, "address", lang)
 
     return {
         "T": T,

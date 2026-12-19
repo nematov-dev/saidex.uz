@@ -49,7 +49,7 @@ class GroupAdmin(BaseGroupAdmin, ModelAdmin):
 class SiteSettingsAdmin(TrAdmin):
     fieldsets = (
         ("Bo'limlar", {"fields": ("show_products",), "description": "\"Tayyor mahsulotlar\" hali tayyor emas, shuning uchun o'chiq."}),
-        ("Futer va aloqa", {"fields": ("address", "work_hours"), "description": "Telefon, Telegram, Instagram: chapdagi \"Aloqa kanallari\" bo'limida."}),
+        ("Aloqa bo'limi", {"fields": ("address", "work_hours"), "description": "Telefon, Telegram, Instagram: chapdagi \"Aloqa kanallari\" bo'limida."}),
     )
 
     def has_add_permission(self, request):

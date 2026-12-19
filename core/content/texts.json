@@ -307,6 +307,8 @@
    "ok": "Rahmat! Arizangiz qabul qilindi. Tez orada siz bilan bog'lanamiz.",
    "err": "Yuborib bo'lmadi. Iltimos, qayta urinib ko'ring yoki Telegram orqali yozing.",
    "sending": "Yuborilmoqda…",
+   "addrL": "Manzil",
+   "addrV": "O'zbekiston, Toshkent",
    "hours": "Ish vaqti",
    "pl": {
     "telegram": "Telegram",
@@ -649,6 +651,8 @@
    "ok": "Спасибо! Заявка принята. Мы скоро свяжемся с вами.",
    "err": "Не удалось отправить. Попробуйте ещё раз или напишите в Telegram.",
    "sending": "Отправка…",
+   "addrL": "Адрес",
+   "addrV": "Узбекистан, Ташкент",
    "hours": "Время работы",
    "pl": {
     "telegram": "Telegram",
@@ -991,6 +995,8 @@
    "ok": "Thank you! Your request has been received. We will contact you soon.",
    "err": "Could not send. Please try again or message us on Telegram.",
    "sending": "Sending…",
+   "addrL": "Address",
+   "addrV": "Uzbekistan, Tashkent",
    "hours": "Working hours",
    "pl": {
     "telegram": "Telegram",
