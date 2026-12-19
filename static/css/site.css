@@ -369,3 +369,12 @@ footer{overflow:hidden}
 #cbF{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}#cbF input{flex:1;min-width:0;background:#0a1430;border:1px solid var(--line);border-radius:12px;color:#fff;font:14px Onest,sans-serif;padding:10px 12px}#cbF button{width:42px;border:0;border-radius:12px;background:#3D6BFF;color:#fff;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.cb-btn{animation:none}}
 .cb{transition:opacity .3s}body:has(nav.open) .cb{opacity:0;pointer-events:none}
+
+/* reviews: auto-scrolling marquee (Django) */
+.rgrid.rmq{display:block;overflow:hidden;margin:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rtrack{display:flex;gap:16px;width:max-content;animation:rmq var(--rdur,40s) linear infinite}
+.rgrid.rmq:hover .rtrack,.rgrid.rmq:focus-within .rtrack{animation-play-state:paused}
+.rtrack .q{width:min(390px,82vw);flex:none;transition:transform .35s ease,border-color .35s ease}
+.rtrack .q:hover{transform:translateY(-4px);border-color:rgba(141,180,255,.6)}
+@keyframes rmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rgrid.rmq{overflow-x:auto}}

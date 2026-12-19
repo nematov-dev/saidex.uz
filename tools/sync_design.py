@@ -65,10 +65,21 @@ for sub in ("img", "lib"):
 for f in ("manager-back.png", "manager.png", "recep.png"):  # ishlatilmaydi
     (P / "static/img/office" / f).unlink(missing_ok=True)
 
+EXTRA_CSS = """
+/* reviews: auto-scrolling marquee (Django) */
+.rgrid.rmq{display:block;overflow:hidden;margin:0;padding:6px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.rtrack{display:flex;gap:16px;width:max-content;animation:rmq var(--rdur,40s) linear infinite}
+.rgrid.rmq:hover .rtrack,.rgrid.rmq:focus-within .rtrack{animation-play-state:paused}
+.rtrack .q{width:min(390px,82vw);flex:none;transition:transform .35s ease,border-color .35s ease}
+.rtrack .q:hover{transform:translateY(-4px);border-color:rgba(141,180,255,.6)}
+@keyframes rmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 8px))}}
+@media(prefers-reduced-motion:reduce){.rtrack{animation:none}.rgrid.rmq{overflow-x:auto}}
+"""
+
 # ---------- index.html -> template + css + js ----------
 s = (D / "index.html").read_text(encoding="utf-8")
 m = re.search(r"<style>\n?(.*?)</style>", s, re.S)
-(P / "static/css/site.css").write_text(m.group(1), encoding="utf-8")
+(P / "static/css/site.css").write_text(m.group(1) + EXTRA_CSS, encoding="utf-8")
 s = s.replace(m.group(0), "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">")
 m = re.search(r'<script src="i18n.js"></script>\n<script>\n(.*?)</script>\n', s, re.S)
 js = m.group(1)
@@ -152,7 +163,7 @@ j = R(j, " $('vlist').innerHTML=L.visit.list.map(", " $('vlist').innerHTML=(PROD
 j = R(j, " $('works').innerHTML=L.work.items.map((p,i)=>`<article class=\"wk\"><div class=\"shot\">${shots[i]}</div><div class=\"tx\"><span class=\"tag\">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p></div></article>`).join('');",
       " if($('works')){const md=(S.media&&S.media.projects)||[];$('works').innerHTML=L.work.items.map((p,i)=>{const m=md[i]||{},pic=m.img?`<img src=\"${esc(m.img)}\" alt=\"${esc(p[1])}\" loading=\"lazy\" style=\"width:100%;height:100%;object-fit:cover\">`:shots[((m.ill||i+1)-1)%shots.length],tag=m.url?'a':'article',hr=m.url?` href=\"${esc(m.url)}\" target=\"_blank\" rel=\"noopener\" style=\"text-decoration:none\"`:'';return `<${tag} class=\"wk\"${hr}><div class=\"shot\">${pic}</div><div class=\"tx\"><span class=\"tag\">${esc(p[0])}</span><h3>${esc(p[1])}</h3><p>${esc(p[2])}</p></div></${tag}>`}).join('')}")
 j = R(j, " $('reviews').innerHTML=[1,2,3].map(()=>`<figure class=\"q\">${q}<blockquote>${L.rev.q}</blockquote><figcaption class=\"who\"><div class=\"av\"></div><div><b>${L.rev.name}</b><span>${L.rev.role}</span></div></figcaption></figure>`).join('');",
-      " if($('reviews')){const rv=L.rev.items||[],ra=(S.media&&S.media.reviews)||[];$('reviews').innerHTML=rv.map((r,i)=>`<figure class=\"q\" style=\"border-style:solid\">${q}<blockquote>${esc(r[0])}</blockquote><figcaption class=\"who\">${ra[i]&&ra[i].img?`<img class=\"av\" src=\"${esc(ra[i].img)}\" alt=\"${esc(r[1])}\" style=\"object-fit:cover;border-style:solid\">`:`<div class=\"av\" style=\"border-style:solid;display:grid;place-items:center;font-weight:700;color:#8DB4FF;background:rgba(61,107,255,.18)\">${esc((r[1]||'?').trim().charAt(0).toUpperCase())}</div>`}<div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></figcaption></figure>`).join('')}")
+      " if($('reviews')){const rv=L.rev.items||[],ra=(S.media&&S.media.reviews)||[];const cards=rv.map((r,i)=>`<figure class=\"q\" style=\"border-style:solid\">${q}<blockquote>${esc(r[0])}</blockquote><figcaption class=\"who\">${ra[i]&&ra[i].img?`<img class=\"av\" src=\"${esc(ra[i].img)}\" alt=\"${esc(r[1])}\" style=\"object-fit:cover;border-style:solid\">`:`<div class=\"av\" style=\"border-style:solid;display:grid;place-items:center;font-weight:700;color:#8DB4FF;background:rgba(61,107,255,.18)\">${esc((r[1]||'?').trim().charAt(0).toUpperCase())}</div>`}<div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></figcaption></figure>`);let set=[];if(cards.length){while(set.length<6)set=set.concat(cards)}const el=$('reviews');el.classList.add('rmq');el.innerHTML=`<div class=\"rtrack\" style=\"--rdur:${set.length*7}s\">${set.join('')}${set.join('').replace(/<figure /g,'<figure aria-hidden=\"true\" ')}</div>`}")
 j = R(j, "sv.innerHTML=L.contact.opts.map(o=>`<option>${o}</option>`)", "sv.innerHTML=(PROD?L.contact.opts:L.contact.opts.slice(1)).map(o=>`<option>${o}</option>`)")
 j = R(j, " $('fs').innerHTML=L.foot.s.map(s=>`<li><a href=\"#mahsulotlar\">${s}</a></li>`).join('');",
       " $('fs').innerHTML=PROD?L.foot.s.map(s=>`<li><a href=\"#mahsulotlar\">${esc(s)}</a></li>`).join(''):L.dev.items.map(d=>`<li><a href=\"#ishlab-chiqish\">${esc(d[0])}</a></li>`).join('');")
