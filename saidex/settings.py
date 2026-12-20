@@ -21,7 +21,7 @@ def env_list(name, default=""):
 
 
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-only-insecure-key-change-me")
-DEBUG = env_bool("DEBUG", True)
+DEBUG = env_bool("DEBUG", False)  # kompyuterda .env da DEBUG=True
 if not DEBUG and SECRET_KEY.startswith("dev-only"):
     from django.core.exceptions import ImproperlyConfigured
 
@@ -45,6 +45,7 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "django.contrib.sitemaps",
+    "axes",  # admin panelga parol taxmin qilishdan himoya
     "core",
 ]
 
@@ -58,7 +59,21 @@ MIDDLEWARE = [
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
+    "core.middleware.SecurityHeadersMiddleware",
+    "axes.middleware.AxesMiddleware",  # oxirida turishi kerak
 ]
+
+AUTHENTICATION_BACKENDS = [
+    "axes.backends.AxesStandaloneBackend",  # birinchi turishi kerak
+    "django.contrib.auth.backends.ModelBackend",
+]
+# 5 marta noto'g'ri parol: shu IP 1 soatga bloklanadi
+AXES_FAILURE_LIMIT = 5
+AXES_COOLOFF_TIME = 1  # soat
+AXES_LOCKOUT_PARAMETERS = ["ip_address"]
+AXES_RESET_ON_SUCCESS = True
+AXES_CLIENT_IP_CALLABLE = "core.netutil.client_ip"
+AXES_LOCKOUT_TEMPLATE = "core/lockout.html"
 
 ROOT_URLCONF = "saidex.urls"
 
@@ -134,7 +149,9 @@ STORAGES = {
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CACHES = {"default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"}}
+# Kesh bazada: limitlar barcha gunicorn workerlari uchun bitta va qayta ishga tushganda yo'qolmaydi.
+# Jadval: python manage.py createcachetable (entrypoint.sh va run.bat o'zi bajaradi)
+CACHES = {"default": {"BACKEND": "django.core.cache.backends.db.DatabaseCache", "LOCATION": "saidex_cache"}}
 
 # Admin panel manzili: /panel/
 ADMIN_URL = os.environ.get("ADMIN_URL", "panel").strip("/")
@@ -153,6 +170,9 @@ if not DEBUG:
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
     SECURE_CONTENT_TYPE_NOSNIFF = True
+    SECURE_HSTS_SECONDS = 31536000  # brauzer saytni 1 yil faqat HTTPS orqali ochadi
+    SECURE_REFERRER_POLICY = "strict-origin-when-cross-origin"
+    SESSION_COOKIE_AGE = 60 * 60 * 12  # admin sessiyasi 12 soat
 
 LOGGING = {
     "version": 1,

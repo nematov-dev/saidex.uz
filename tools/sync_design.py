@@ -246,6 +246,23 @@ document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest(
 })();
 """
 j += MQ_JS
+# Admin kiritgan matnlar HTML sifatida emas, matn sifatida chiqsin (XSS himoyasi)
+SAFE_JS = [
+    ('e.innerHTML=w.slice(0,-n).join(\' \')+\' <em class="hl">\'+w.slice(-n).join(\' \')+\'</em>\'', 'e.innerHTML=esc(w.slice(0,-n).join(\' \'))+\' <em class="hl">\'+esc(w.slice(-n).join(\' \'))+\'</em>\'', 1),
+    ('<b>${L.nav.home}</b><span>${L.nav.homeP}</span>', '<b>${esc(L.nav.home)}</b><span>${esc(L.nav.homeP)}</span>', 1),
+    ('<b>${L[k].eb}</b><span>${L[k].h}</span>', '<b>${esc(L[k].eb)}</b><span>${esc(L[k].h)}</span>', 1),
+    ('L.mock.kb.map(c=>`<span>${c}</span>`)', 'L.mock.kb.map(c=>`<span>${esc(c)}</span>`)', 2),
+    ('data-i="${i}">${c}<i></i></button>', 'data-i="${i}">${esc(c)}<i></i></button>', 1),
+    ('<h3>${p[0]}</h3><p>${p[1]}</p><ul>${p[2].map(x=>`<li>${x}</li>`).join(\'\')}</ul><a href="#aloqa">${L.prod.demo} →</a>', '<h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join(\'\')}</ul><a href="#aloqa">${esc(L.prod.demo)} →</a>', 1),
+    ('<div><h3>${d[0]}</h3><p>${d[1]}</p></div></div>`', '<div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></div>`', 1),
+    ('`<li><b>${i+1}</b>${c}</li>`', '`<li><b>${i+1}</b>${esc(c)}</li>`', 1),
+    ('<h3>${s[0]}</h3><p>${s[1]}</p><small>${s[2]}</small>', '<h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><small>${esc(s[2])}</small>', 1),
+    ('map(o=>`<option>${o}</option>`)', 'map(o=>`<option>${esc(o)}</option>`)', 1),
+    ('<li><span>${x}</span><b>✓</b></li>', '<li><span>${esc(x)}</span><b>✓</b></li>', 1),
+    ('<small>${p} ${L.mock.cur}</small></div><span>${m}% ${L.dev.sc.match}</span>', '<small>${p} ${esc(L.mock.cur)}</small></div><span>${m}% ${esc(L.dev.sc.match)}</span>', 1),
+]
+for a, b, c in SAFE_JS:
+    j = R(j, a, b, count=c)
 (P / "static/js/site.js").write_text(j, encoding="utf-8")
 
 # ---------- visit.js ----------

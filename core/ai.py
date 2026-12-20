@@ -8,6 +8,7 @@ import datetime
 import json
 import logging
 import re
+import time
 import urllib.error
 import urllib.request
 
@@ -93,20 +94,22 @@ def _clean(text):
 
 def _daily_ok():
     key = "gemini:day:" + datetime.date.today().isoformat()
-    n = cache.get(key, 0)
-    if n >= settings.GEMINI_DAILY_LIMIT:
-        return False
-    cache.set(key, n + 1, 90000)
-    return True
+    cache.add(key, 0, 90000)
+    try:
+        n = cache.incr(key)
+    except ValueError:
+        cache.set(key, 1, 90000)
+        n = 1
+    return n <= settings.GEMINI_DAILY_LIMIT
 
 
-def _call(model, payload):
+def _call(model, payload, timeout=10):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode(),
         headers={"Content-Type": "application/json", "x-goog-api-key": settings.GEMINI_API_KEY},
     )
-    with urllib.request.urlopen(req, timeout=12) as r:
+    with urllib.request.urlopen(req, timeout=timeout) as r:
         d = json.loads(r.read())
     parts = (d.get("candidates") or [{}])[0].get("content", {}).get("parts") or []
     return "".join(p.get("text", "") for p in parts if not p.get("thought"))
@@ -135,9 +138,13 @@ def ask(data, lang, question, history):
         ],
     }
     models = [settings.GEMINI_MODEL] + [m for m in FALLBACK_MODELS if m != settings.GEMINI_MODEL]
+    deadline = time.monotonic() + 15  # bitta savolga jami 15 soniya: worker uzoq band bo'lib qolmasin
     for model in models:
+        left = deadline - time.monotonic()
+        if left < 2:
+            break
         try:
-            text = _clean(_call(model, payload))
+            text = _clean(_call(model, payload, timeout=min(10, left)))
             if text:
                 return text
         except urllib.error.HTTPError as e:

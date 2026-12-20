@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # One-shot server deploy for Saidex.
 # Usage (on the server, inside the repo folder):
-#   git pull && PASS='your-password' bash deploy/server-setup.sh
-# PASS is used for both the PostgreSQL user and the /panel admin.
+#   git pull && ADMIN_USER='login' ADMIN_PASS='admin-password' bash deploy/server-setup.sh
+# Database password, SECRET_KEY and a secret ADMIN_URL are generated into .env.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-: "${PASS:?Set PASS, e.g. PASS='secret' bash deploy/server-setup.sh}"
+: "${ADMIN_USER:?Set ADMIN_USER (admin login, do not publish it)}"
+: "${ADMIN_PASS:?Set ADMIN_PASS (strong admin password)}"
 DOMAIN="${DOMAIN:-saidex.uz}"
-ADMIN_USER="${ADMIN_USER:-saidakbarxonnematov}"
 
 echo "==> Docker"
 if ! docker compose version >/dev/null 2>&1; then
@@ -22,18 +22,20 @@ echo "==> Server IP: $IP"
 if [ ! -f .env ]; then
   echo "==> Creating .env"
   SECRET="$(openssl rand -base64 48 | tr -d '\n/+=')"
+  DBPASS="$(openssl rand -base64 32 | tr -d '\n/+=')"
+  PANEL="panel-$(openssl rand -hex 4)"
   cat > .env <<EOF
 DOMAIN=$DOMAIN
 DEBUG=False
 SECRET_KEY=$SECRET
-ALLOWED_HOSTS=$DOMAIN,www.$DOMAIN,$IP,127.0.0.1,localhost
+ALLOWED_HOSTS=$DOMAIN,www.$DOMAIN,127.0.0.1,localhost
 CSRF_TRUSTED_ORIGINS=https://$DOMAIN,https://www.$DOMAIN
 POSTGRES_DB=saidex
 POSTGRES_USER=saidex
-POSTGRES_PASSWORD=$PASS
-ADMIN_URL=panel
+POSTGRES_PASSWORD=$DBPASS
+ADMIN_URL=$PANEL
 ADMIN_USERNAME=$ADMIN_USER
-ADMIN_PASSWORD=$PASS
+ADMIN_PASSWORD=$ADMIN_PASS
 TELEGRAM_BOT_TOKEN=
 TELEGRAM_CHAT_ID=
 EOF

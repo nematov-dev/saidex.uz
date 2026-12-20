@@ -77,3 +77,87 @@ class ChatAiFallbackTests(TestCase):
         self.assertIn('application/ld+json', html)
         self.assertIn('name="keywords"', html)
         self.assertIn('og:locale" content="ru_RU"', html)
+
+
+class SecurityTests(TestCase):
+    def test_spoofed_forwarded_for_is_ignored(self):
+        from django.test import RequestFactory
+
+        from .netutil import client_ip
+
+        rf = RequestFactory()
+        r = rf.get("/", HTTP_X_FORWARDED_FOR="1.2.3.4", REMOTE_ADDR="10.0.0.9")
+        self.assertEqual(client_ip(r), "10.0.0.9")
+        r = rf.get("/", HTTP_X_REAL_IP="5.6.7.8", REMOTE_ADDR="127.0.0.1")
+        self.assertEqual(client_ip(r), "5.6.7.8")
+        r = rf.get("/", HTTP_X_REAL_IP="abc", REMOTE_ADDR="127.0.0.1")
+        self.assertEqual(client_ip(r), "127.0.0.1")
+
+    def test_lead_rate_limit_not_bypassed_by_header(self):
+        for i in range(5):
+            r = self.client.post("/api/lead/", {"name": "A", "contact": "1"}, content_type="application/json",
+                                 HTTP_X_FORWARDED_FOR=f"9.9.9.{i}")
+            self.assertEqual(r.status_code, 200)
+        r = self.client.post("/api/lead/", {"name": "A", "contact": "1"}, content_type="application/json",
+                             HTTP_X_FORWARDED_FOR="9.9.9.99")
+        self.assertEqual(r.status_code, 429)
+
+    def test_bad_ip_header_does_not_break_form(self):
+        r = self.client.post("/api/lead/", {"name": "A", "contact": "1"}, content_type="application/json",
+                             HTTP_X_REAL_IP="not-an-ip")
+        self.assertEqual(r.status_code, 200)
+
+    def test_foreign_origin_rejected(self):
+        from django.test import override_settings
+
+        with override_settings(DEBUG=False, ALLOWED_HOSTS=["saidex.uz", "testserver"]):
+            r = self.client.post("/api/chat/", {"q": "salom"}, content_type="application/json", HTTP_ORIGIN="https://evil.example")
+            self.assertEqual(r.status_code, 403)
+            r = self.client.post("/api/chat/", {"q": "salom"}, content_type="application/json", HTTP_ORIGIN="https://saidex.uz")
+            self.assertEqual(r.status_code, 200)
+
+    def test_robots_hides_admin(self):
+        from django.conf import settings
+
+        self.assertNotIn(settings.ADMIN_URL, self.client.get("/robots.txt").content.decode())
+
+    def test_headers(self):
+        r = self.client.get("/")
+        self.assertIn("frame-ancestors 'none'", r["Content-Security-Policy"])
+        self.assertIn("camera=()", r["Permissions-Policy"])
+
+    def test_admin_lockout(self):
+        from django.conf import settings
+        from django.contrib.auth.models import User
+
+        User.objects.create_superuser("boss", "", "Right-Pass-123")
+        url = f"/{settings.ADMIN_URL}/login/"
+        for _ in range(5):
+            self.client.post(url, {"username": "boss", "password": "wrong"})
+        r = self.client.post(url, {"username": "boss", "password": "Right-Pass-123"})
+        self.assertEqual(r.status_code, 429)
+        self.assertContains(r, "bloklandi", status_code=429)
+
+    def test_admin_login_works(self):
+        from django.conf import settings
+        from django.contrib.auth.models import User
+
+        User.objects.create_superuser("boss", "", "Right-Pass-123")
+        r = self.client.post(f"/{settings.ADMIN_URL}/login/", {"username": "boss", "password": "Right-Pass-123"})
+        self.assertEqual(r.status_code, 302)
+
+    def test_contact_link_rejects_javascript(self):
+        from django.core.exceptions import ValidationError
+
+        from .models import ContactLink
+
+        c = ContactLink(platform="website", value="x", url="javascript:alert(1)")
+        with self.assertRaises(ValidationError):
+            c.full_clean()
+
+    def test_upload_names_are_random(self):
+        from .models import upload_projects
+
+        name = upload_projects(None, "Mening Loyiham.PNG")
+        self.assertTrue(name.startswith("projects/") and name.endswith(".png"))
+        self.assertNotIn("Loyiham", name)

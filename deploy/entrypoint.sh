@@ -18,6 +18,8 @@ else:
 PY
 
 python manage.py migrate --noinput
+python manage.py createcachetable
+python manage.py cleanup_logs || true
 python manage.py ensure_admin
 
 exec "$@"

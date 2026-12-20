@@ -1,9 +1,11 @@
-Django>=5.2,<5.3
-django-modeltranslation>=0.19
-django-unfold>=0.60
-dj-database-url>=2.2
-python-dotenv>=1.0
-whitenoise>=6.7
-Pillow>=10.4
-psycopg[binary]>=3.2
-gunicorn>=23.0; sys_platform != "win32"
+# Aniq versiyalar: har build bir xil natija beradi. Yangilash: versiyani o'zgartirib sinab ko'ring.
+Django==5.2.20
+django-modeltranslation==0.20.6
+django-unfold==0.112.0
+django-axes==9.1.0
+dj-database-url==3.2.0
+python-dotenv==1.2.4
+whitenoise==6.12.0
+Pillow==13.0.0
+psycopg[binary]==3.3.10
+gunicorn==27.0.1; sys_platform != "win32"

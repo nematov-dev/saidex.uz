@@ -10,6 +10,7 @@ pip install -q -r requirements.txt
 if not exist .env copy .env.example .env >nul
 python manage.py ensure_db || goto :err
 python manage.py migrate || goto :err
+python manage.py createcachetable || goto :err
 python manage.py ensure_admin || goto :err
 echo.
 echo Sayt:  http://127.0.0.1:8000/

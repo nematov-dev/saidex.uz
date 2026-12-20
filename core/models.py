@@ -1,6 +1,34 @@
 from django.db import models
 
 
+def _safe_href(value):
+    """Faqat xavfsiz havolalar: https/http, tel:, mailto: (javascript: va boshqalar emas)."""
+    from django.core.exceptions import ValidationError
+
+    v = (value or "").strip().lower()
+    if v and not v.startswith(("https://", "http://", "tel:", "mailto:")):
+        raise ValidationError("Havola https://, http://, tel: yoki mailto: bilan boshlanishi kerak.")
+
+
+def _upload(folder):
+    """Yuklangan rasmga tasodifiy nom: asl fayl nomi saqlanmaydi va taxmin qilinmaydi."""
+
+    def make(instance, filename):
+        import os
+        import uuid
+
+        ext = os.path.splitext(filename)[1].lower()[:8]
+        return f"{folder}/{uuid.uuid4().hex}{ext}"
+
+    make.__name__ = f"upload_{folder}"
+    make.__qualname__ = make.__name__
+    return make
+
+
+upload_projects = _upload("projects")
+upload_testimonials = _upload("testimonials")
+
+
 class SiteSettings(models.Model):
     """Sayt sozlamalari: bitta yozuv (admin panelda tahrirlanadi)."""
 
@@ -73,7 +101,7 @@ class Project(Ordered):
     category = models.CharField("Turi", max_length=60, help_text="Masalan: Veb-sayt, Telegram bot")
     title = models.CharField("Sarlavha", max_length=160)
     description = models.TextField("Tavsif")
-    image = models.ImageField("Rasm (skrinshot)", upload_to="projects/", blank=True, help_text="Loyiha skrinshoti, 16:10 nisbat (masalan 1600x1000). Saytdagi kartada va 3D ofis devorida chiqadi.")
+    image = models.ImageField("Rasm (skrinshot)", upload_to=upload_projects, blank=True, help_text="Loyiha skrinshoti, 16:10 nisbat (masalan 1600x1000). Saytdagi kartada va 3D ofis devorida chiqadi.")
     illustration = models.PositiveSmallIntegerField("Chizma (rasm yuklanmasa)", choices=ILLUSTRATIONS, default=1)
     url = models.URLField("Havola", blank=True, help_text="Jonli sayt yoki bot havolasi (ixtiyoriy)")
     github = models.URLField("GitHub", blank=True, help_text="GitHub repozitoriy havolasi. Batafsil oynada GitHub tugmasi chiqadi.")
@@ -92,7 +120,7 @@ class Testimonial(Ordered):
     quote = models.TextField("Fikr matni")
     author = models.CharField("Ism", max_length=120)
     role = models.CharField("Lavozimi, kompaniya", max_length=160, blank=True)
-    avatar = models.ImageField("Rasm", upload_to="testimonials/", blank=True, help_text="Mijoz yoki kompaniya logosi, kvadrat. Bo'sh qolsa ismining bosh harfi chiqadi.")
+    avatar = models.ImageField("Rasm", upload_to=upload_testimonials, blank=True, help_text="Mijoz yoki kompaniya logosi, kvadrat. Bo'sh qolsa ismining bosh harfi chiqadi.")
 
     class Meta(Ordered.Meta):
         verbose_name = "Mijoz fikri"
@@ -164,7 +192,7 @@ class ContactLink(Ordered):
     platform = models.CharField("Turi", max_length=20, choices=PLATFORMS)
     label = models.CharField("Nomi (sarlavha)", max_length=60, blank=True, help_text="Bo'sh qolsa turi yoziladi, masalan: Instagram")
     value = models.CharField("Ko'rinadigan qiymat", max_length=120, help_text="Masalan: @saidex_uz, +998 90 123 45 67, saidex.uz")
-    url = models.CharField("Havola", max_length=255, blank=True, help_text="Bo'sh qolsa avtomatik: t.me/..., instagram.com/..., tel:...")
+    url = models.CharField("Havola", max_length=255, blank=True, validators=[_safe_href], help_text="Bo'sh qolsa avtomatik: t.me/..., instagram.com/..., tel:...")
     show_in_contact = models.BooleanField("Aloqa bo'limida", default=True)
     show_in_footer = models.BooleanField("Futerda", default=True)
 

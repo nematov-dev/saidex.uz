@@ -13,6 +13,7 @@ from django.views.decorators.http import require_GET, require_POST
 
 from . import ai, texts
 from .models import ChatLog, Lead, SiteSettings
+from .netutil import client_ip
 from .telegram import notify_lead
 
 
@@ -87,18 +88,33 @@ def index(request):
     return render(request, "core/index.html", ctx)
 
 
-def _client_ip(request):
-    fwd = request.META.get("HTTP_X_FORWARDED_FOR")
-    return (fwd.split(",")[0].strip() if fwd else request.META.get("REMOTE_ADDR")) or None
+_client_ip = client_ip
 
 
 def _rate_limited(request, scope, limit, seconds):
+    """Umumiy keshda (barcha workerlar uchun bitta) hisoblagich: add + incr atomar."""
     key = f"rl:{scope}:{_client_ip(request)}"
-    n = cache.get(key, 0)
-    if n >= limit:
-        return True
-    cache.set(key, n + 1, seconds)
-    return False
+    cache.add(key, 0, seconds)
+    try:
+        n = cache.incr(key)
+    except ValueError:  # shu orada muddati tugagan bo'lsa
+        cache.set(key, 1, seconds)
+        n = 1
+    return n > limit
+
+
+def _foreign_origin(request):
+    """Boshqa saytdan yuborilgan so'rov (brauzer Origin sarlavhasini o'zi qo'yadi)."""
+    origin = request.META.get("HTTP_ORIGIN")
+    if not origin:
+        return False
+    from urllib.parse import urlsplit
+
+    host = (urlsplit(origin).hostname or "").lower()
+    if settings.DEBUG:
+        return False
+    allowed = [h.lower().lstrip(".") for h in settings.ALLOWED_HOSTS]
+    return not any(host == h or host.endswith("." + h) or h == "*" for h in allowed)
 
 
 def _payload(request):
@@ -113,6 +129,8 @@ def _payload(request):
 @csrf_exempt  # ochiq forma: himoya honeypot + so'rovlar chegarasi bilan
 @require_POST
 def api_lead(request):
+    if _foreign_origin(request):
+        return JsonResponse({"ok": False, "error": "origin"}, status=403)
     d = _payload(request)
     if d.get("website"):  # honeypot: odam ko'rmaydigan maydon, botlar to'ldiradi
         return JsonResponse({"ok": True})
@@ -158,6 +176,8 @@ def detect_intent(q, show_products):
 @csrf_exempt
 @require_POST
 def api_chat(request):
+    if _foreign_origin(request):
+        return JsonResponse({"ok": False, "error": "origin"}, status=403)
     d = _payload(request)
     q = str(d.get("q", "")).strip()[:500]
     lang = d.get("lang") if d.get("lang") in texts.LANGS else _lang()
@@ -180,7 +200,8 @@ def api_chat(request):
 
 @require_GET
 def robots_txt(request):
-    lines = ["User-agent: *", f"Disallow: /{settings.ADMIN_URL}/", "Disallow: /api/", f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}"]
+    # Admin manzili bu yerda yozilmaydi: robots.txt ni hamma o'qiydi (admin sahifalari o'zi noindex)
+    lines = ["User-agent: *", "Disallow: /api/", f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
 
 
