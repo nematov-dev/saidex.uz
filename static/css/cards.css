@@ -1,16 +1,19 @@
-/* Kartochkalar: ko'k fonda och sirt, to'q matn. Ranglar faqat shu yerda belgilanadi.
+/* Kartochkalar: ko'k fonda qaymoq rang sirt, to'q matn. Ranglar faqat shu yerda belgilanadi.
    Och kartochka ichida --ink/--mute/--sky/--line qayta aniqlanadi, shuning uchun ichidagi matnlar o'zi moslashadi. */
-:root{--card:#f4f7ff;--card-2:#dfe8ff;--card-sh:0 22px 38px -22px rgba(4,10,30,.75)}
-.wk,.q,.pc,.pl:not(.main),#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#10224f;--mute:#465685;--sky:#2348cf;--line:#c9d6f5;color:var(--ink)}
+:root{--card:#f6ecd9;--card-2:#f0e3c9;--card-in:#fffaf0;--card-sh:0 22px 38px -22px rgba(4,10,30,.75)}
+.wk,.q,.pc,.pl:not(.main),#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#14224a;--mute:#4d5267;--sky:#2348cf;--line:#dccdae;color:var(--ink)}
 .wk,.q,.pc,#f,.wkm-box{background:var(--card);border:0}
 .wk,.q,.pc,.pl,#f{box-shadow:var(--card-sh)}
 
-/* tariflar: oddiysi och havorang, asosiysi yorqin kobalt */
+/* tariflar: oddiysi to'qroq qaymoq rang, asosiysi yorqin kobalt */
 .pl:not(.main){background:var(--card-2);border:0}
-.pl:not(.main) .btn.sec{background:#fff;box-shadow:none;color:#1c3da8}
+.pl:not(.main) .btn.sec{background:var(--card-in);box-shadow:none;color:#1c3da8}
 .pl:not(.main) .btn.sec:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
-.pl:not(.main) .pl-no li::before{border-color:#6b7cae}
+.pl:not(.main) .pl-no li::before{border-color:#7d7763}
 .pl.main{background:linear-gradient(155deg,#4a75ff,#2a50dc)}
+.pl-perks{background:var(--card)}
+.btn.white{background:var(--card)}
+.btn.white:hover{background:var(--card-in)}
 .pl.main .pl-tag,.pl.main .pl-price span,.pl.main .pl-price s,.pl.main .pl-no{color:#edf2ff}
 
 /* xizmatlar: tanlangani och kartochkaga aylanadi, qolganlari ham to'liq o'qiladi */
@@ -58,11 +61,11 @@
 .way .ic svg [stroke="#8DB4FF"],.way .ic svg[stroke="#8DB4FF"]{stroke:#2348cf}
 .contact p.lead,.vbox p,.dev .intro>p{color:#c7d3f0}
 #f{color-scheme:light}
-#f label{color:#2c3c6b}
-#f input,#f textarea,#f select{background:#fff;border-color:#8797c6;color:var(--ink)}
-#f input::placeholder,#f textarea::placeholder{color:#66759f}
+#f label{color:#333c5c}
+#f input,#f textarea,#f select{background:var(--card-in);border-color:#94896c;color:var(--ink)}
+#f input::placeholder,#f textarea::placeholder{color:#6f6a5b}
 #f input:focus,#f textarea:focus,#f select:focus{border-color:var(--blue)}
-#ok{background:#d9f5e4;color:#0b4a28}
+#ok{background:#d3efd6;color:#0b4a28}
 
 /* menyudagi 3D ofis kartochkasi */
 .mcard:not(.go){background:var(--card-2);border:0}
