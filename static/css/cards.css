@@ -1,6 +1,6 @@
 /* Kartochkalar: ko'k fonda och havorang sirt, to'q ko'k matn. Ranglar faqat shu yerda belgilanadi.
    Kartochka ichida --mute/--sky/--line qayta aniqlanadi, shuning uchun ichidagi matnlar o'zi moslashadi. */
-:root{--card:linear-gradient(165deg,#cfdeff,#bdd0fd);--card-2:#e3ebff;--edge:transparent;--card-sh:0 22px 38px -24px rgba(4,10,30,.7)}
+:root{--card:linear-gradient(165deg,#e4edff,#d9e5ff);--card-2:#f0f5ff;--edge:transparent;--card-sh:0 22px 38px -24px rgba(4,10,30,.7)}
 .wk,.q,.pc,.pl,#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#0f2050;--mute:#36487c;--sky:#1d3fbd;--line:rgba(29,63,189,.22);color:var(--ink)}
 .wk,.q,.pc,.pl:not(.main),#f,.wkm-box,.mcard:not(.go){background:var(--card);border:1px solid var(--edge)}
 .wk,.q,.pc,.pl,#f{box-shadow:var(--card-sh)}
@@ -12,7 +12,7 @@
 .pl:not(.main) .btn.sec:hover{background:#fff;color:#1c3da8;transform:translateY(-1px)}
 .pl:not(.main) .pl-no li::before{border-color:#5a6ca3}
 .pl.main .pl-tag,.pl.main .pl-price span,.pl.main .pl-price s,.pl.main .pl-no{color:#e6edff}
-.pl-perks{background:#d5e2ff;border:0;color:#0f2050}
+.pl-perks{background:#e6eeff;border:0;color:#0f2050}
 .pl-perks h4{color:#36487c}
 .pl.main .pl-perks li::before{border-color:#1d3fbd}
 
@@ -52,7 +52,7 @@
 .pv{background:#1f3b7a}
 
 /* loyiha oynasi: rasm kesilmasdan to'liq ko'rinadi */
-.wkm-box{background:#cddcff}
+.wkm-box{background:#e2ebff}
 .wkm-img img,.wkm-img svg{height:auto}
 .wkm-tags span{background:var(--card-2);border:1px solid var(--line);color:#1c3da8}
 .wkm-gh{background:#0f2050;color:#fff}
@@ -64,7 +64,7 @@
 .contact p.lead,.vbox p,.dev .intro>p{color:#c7d3f0}
 #f{color-scheme:light}
 #f label{color:#23356b}
-#f input,#f textarea,#f select{background:#eef3ff;border-color:#7388c4;color:#0f2050}
+#f input,#f textarea,#f select{background:#f7f9ff;border-color:#7388c4;color:#0f2050}
 #f input::placeholder,#f textarea::placeholder{color:#5a6a98}
 #f input:focus,#f textarea:focus,#f select:focus{border-color:var(--blue)}
 #ok{background:#d9f5e4;color:#0b4a28}
