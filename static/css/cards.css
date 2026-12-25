@@ -1,18 +1,20 @@
-/* Kartochkalar: ko'k fonda mayin shaffof oq (shisha) sirt, oq matn. Ranglar faqat shu yerda belgilanadi.
+/* Kartochkalar: ko'k fonda och havorang sirt, to'q ko'k matn. Ranglar faqat shu yerda belgilanadi.
    Kartochka ichida --mute/--sky/--line qayta aniqlanadi, shuning uchun ichidagi matnlar o'zi moslashadi. */
-:root{--card:linear-gradient(160deg,rgba(255,255,255,.17),rgba(255,255,255,.1));--card-2:rgba(255,255,255,.12);--edge:rgba(255,255,255,.24);--card-sh:0 20px 36px -26px rgba(4,10,30,.6)}
-.wk,.q,.pc,.pl,#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#fff;--mute:#d3def8;--sky:#b9d0ff;--line:rgba(255,255,255,.18);color:var(--ink)}
+:root{--card:linear-gradient(165deg,#cfdeff,#bdd0fd);--card-2:#e3ebff;--edge:transparent;--card-sh:0 22px 38px -24px rgba(4,10,30,.7)}
+.wk,.q,.pc,.pl,#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#0f2050;--mute:#36487c;--sky:#1d3fbd;--line:rgba(29,63,189,.22);color:var(--ink)}
 .wk,.q,.pc,.pl:not(.main),#f,.wkm-box,.mcard:not(.go){background:var(--card);border:1px solid var(--edge)}
 .wk,.q,.pc,.pl,#f{box-shadow:var(--card-sh)}
+.wk,.q,.pc,.pl,#f,.dl,.mcard,.way .ic{background-origin:border-box!important}
+.pl.main{--ink:#fff}
 
-/* tariflar: oddiysi shaffof, asosiysi kobalt */
-.pl:not(.main) .btn.sec{background:var(--card-2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.45);color:#fff}
+/* tariflar: oddiysi och havorang, asosiysi kobalt */
+.pl:not(.main) .btn.sec{background:var(--card-2);box-shadow:none;color:#1c3da8}
 .pl:not(.main) .btn.sec:hover{background:#fff;color:#1c3da8;transform:translateY(-1px)}
-.pl:not(.main) .pl-no li::before{border-color:#a9bae6}
+.pl:not(.main) .pl-no li::before{border-color:#5a6ca3}
 .pl.main .pl-tag,.pl.main .pl-price span,.pl.main .pl-price s,.pl.main .pl-no{color:#e6edff}
-.pl-perks{background:rgba(255,255,255,.14);border:1px solid var(--edge);color:#fff}
-.pl-perks h4{color:#e6edff}
-.pl.main .pl-perks li::before{border-color:#fff}
+.pl-perks{background:#d5e2ff;border:0;color:#0f2050}
+.pl-perks h4{color:#36487c}
+.pl.main .pl-perks li::before{border-color:#1d3fbd}
 
 /* xizmatlar: tanlangani kartochkaga aylanadi, qolganlari ham to'liq o'qiladi */
 .dlist{gap:6px}
@@ -20,41 +22,49 @@
 .dl{opacity:1;padding:22px 24px 22px 22px;border-radius:18px;overflow:hidden;transition:background .35s,border-color .35s,box-shadow .35s}
 .dl:not(.on):hover{background:rgba(255,255,255,.05)}
 .dl.on,.dl.on:last-child{background:var(--card);border-color:var(--edge);box-shadow:var(--card-sh);transform:none}
-.dl::before{width:4px;background:var(--sky)}
-.dshow{border-color:var(--edge)}
+.dl::before{width:5px;background:var(--blue)}
+.dl.on svg [stroke="#8DB4FF"]{stroke:#1d3fbd}
+.dl.on svg [fill="#8DB4FF"]{fill:#1d3fbd}
+.dshow{border-color:rgba(141,180,255,.35)}
 
 /* jarayon raqamlari */
-.step .n{background:var(--card);border:1px solid var(--edge);color:#fff}
+.step .n{background:var(--card);border:0;color:#1d3fbd}
 .step::before{background:rgba(255,255,255,.22)}
 .step p{color:#c7d3f0}
 
 /* portfolio va fikrlar lentasi: ekran chetigacha, soya kesilib qolmasin */
 .rmq{width:min(100vw,2200px);margin:0 0 -44px 50%;transform:translateX(-50%);padding:10px 0 44px;-webkit-mask-image:none;mask-image:none}
 @media(min-width:2201px){.rmq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
-.wmq .wk:hover,.wmq .wk:focus-visible,.rtrack .q:hover{border-color:rgba(255,255,255,.5)}
+.wmq .wk:hover,.wmq .wk:focus-visible,.rtrack .q:hover{border-color:#fff}
 .wmq .wk:hover,.wmq .wk:focus-visible{box-shadow:0 26px 40px -22px rgba(4,10,30,.8)}
 .wmq .wk:focus-visible{outline:3px solid #8DB4FF;outline-offset:-3px}
-.q svg,.q svg path{fill:#b9d0ff}
+.q svg,.q svg path{fill:var(--blue)}
 .who{width:100%;padding-top:18px;border-top:1px solid var(--line)}
 .who .av{border:0}
 .who div.av{background:var(--blue)!important;color:#fff!important}
+
+.rnav{display:none}
+@media(min-width:760px){.rnav{display:flex;justify-content:flex-end;gap:10px;margin:-20px 0 12px}}
+.rnav button{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.1);color:#fff;cursor:pointer;transition:background .2s,color .2s}
+.rnav button:hover{background:#fff;color:#1c3da8}
 
 /* tayyor mahsulotlar (yoqilganda) */
 .pv{background:#1f3b7a}
 
 /* loyiha oynasi: rasm kesilmasdan to'liq ko'rinadi */
-.wkm-box{background:#2b4279}
+.wkm-box{background:#cddcff}
 .wkm-img img,.wkm-img svg{height:auto}
-.wkm-tags span{background:var(--card-2);border:1px solid var(--line);color:#fff}
+.wkm-tags span{background:var(--card-2);border:1px solid var(--line);color:#1c3da8}
+.wkm-gh{background:#0f2050;color:#fff}
 
 /* aloqa */
 .way .ic{background:var(--card);border:1px solid var(--edge)}
-.way .ic svg [fill="#8DB4FF"],.way .ic svg[fill="#8DB4FF"]{fill:#d5e2ff}
-.way .ic svg [stroke="#8DB4FF"],.way .ic svg[stroke="#8DB4FF"]{stroke:#d5e2ff}
+.way .ic svg [fill="#8DB4FF"],.way .ic svg[fill="#8DB4FF"]{fill:#1d3fbd}
+.way .ic svg [stroke="#8DB4FF"],.way .ic svg[stroke="#8DB4FF"]{stroke:#1d3fbd}
 .contact p.lead,.vbox p,.dev .intro>p{color:#c7d3f0}
-#f label{color:#e6edff}
-#f input,#f textarea,#f select{background:rgba(10,20,48,.32);border-color:rgba(255,255,255,.42);color:#fff}
-#f input::placeholder,#f textarea::placeholder{color:#b4c3ea}
-#f input:focus,#f textarea:focus,#f select:focus{border-color:#fff}
-#f option{background:#1f3b7a;color:#fff}
+#f{color-scheme:light}
+#f label{color:#23356b}
+#f input,#f textarea,#f select{background:#eef3ff;border-color:#7388c4;color:#0f2050}
+#f input::placeholder,#f textarea::placeholder{color:#5a6a98}
+#f input:focus,#f textarea:focus,#f select:focus{border-color:var(--blue)}
 #ok{background:#d9f5e4;color:#0b4a28}

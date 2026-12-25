@@ -259,16 +259,24 @@ j = R(j, "dss.forEach((d,k)=>d.classList.toggle('on',k===dI));dEl=0;runScene(dI)
 MQ_JS = r"""
 // marquee: auto-scroll + drag/swipe sideways (reviews, projects)
 (()=>{if(window.__rmqLoop)return;window.__rmqLoop=1;const SP=42,RMQ=matchMedia('(prefers-reduced-motion: reduce)').matches;let last=performance.now(),drag=null;
-const st=t=>t._s||(t._s={x:0,h:0,d:0,r:0});
-const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;document.querySelectorAll('.rmq .rtrack').forEach(t=>{const s=st(t),half=(t.scrollWidth+16)/2;if(!half||half<20)return;const m=t.parentElement,stop=s.h||s.d||RMQ||now<s.r||(m&&m.contains(document.activeElement)&&document.activeElement!==document.body)||document.querySelector('.wkm:not([hidden])');if(!stop)s.x-=SP*dt;while(s.x<=-half)s.x+=half;while(s.x>0)s.x-=half;t.style.transform='translate3d('+s.x.toFixed(2)+'px,0,0)'});requestAnimationFrame(tick)};requestAnimationFrame(tick);
+const clamp=(v,m)=>Math.max(-m,Math.min(m,v));
+const st=t=>t._s||(t._s={x:0,h:0,d:0,r:0,g:0});
+const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;document.querySelectorAll('.rmq .rtrack').forEach(t=>{const s=st(t),half=(t.scrollWidth+16)/2;if(!half||half<20)return;const m=t.parentElement,stop=s.h||s.d||RMQ||now<s.r||!!(m&&m.querySelector(':focus-visible'))||document.querySelector('.wkm:not([hidden])');if(s.g){const k=RMQ||Math.abs(s.g)<.5?s.g:s.g*(1-Math.exp(-dt*8));s.x+=k;s.g-=k}else if(!stop)s.x-=SP*dt;while(s.x<=-half)s.x+=half;while(s.x>0)s.x-=half;t.style.transform='translate3d('+s.x.toFixed(2)+'px,0,0)'});requestAnimationFrame(tick)};requestAnimationFrame(tick);
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const m=e.target.closest&&e.target.closest('.rmq');if(m)m.querySelectorAll('.rtrack').forEach(t=>st(t).h=1)});
 document.addEventListener('pointerout',e=>{if(e.pointerType!=='mouse')return;const m=e.target.closest&&e.target.closest('.rmq');if(m&&!(e.relatedTarget&&m.contains(e.relatedTarget)))m.querySelectorAll('.rtrack').forEach(t=>st(t).h=0)});
-document.addEventListener('pointerdown',e=>{const m=e.target.closest&&e.target.closest('.rmq');if(!m||e.button>0)return;const t=m.querySelector('.rtrack');if(!t)return;drag={m,t,s:st(t),x0:e.clientX,y0:e.clientY,sx:st(t).x,mv:0,id:e.pointerId}});
-document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.mv){if(Math.abs(dx)<6)return;if(Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.mv=1;drag.s.d=1;drag.m.classList.add('drag');try{drag.m.setPointerCapture(e.pointerId)}catch(_){}}drag.s.x=drag.sx+dx;e.preventDefault()},{passive:false});
-const end=()=>{if(!drag)return;if(drag.mv){drag.s.d=0;drag.s.r=performance.now()+1200;drag.m.classList.remove('drag');drag.m._nc=Date.now()}drag=null};
+document.addEventListener('pointerdown',e=>{const m=e.target.closest&&e.target.closest('.rmq');if(!m||e.button>0)return;const t=m.querySelector('.rtrack');if(!t)return;drag={m,t,s:st(t),x0:e.clientX,y0:e.clientY,sx:st(t).x,mv:0,id:e.pointerId,v:0,px:e.clientX,pt:e.timeStamp}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;if(!drag.mv){if(Math.abs(dx)<6)return;if(e.pointerType!=='mouse'&&Math.abs(dy)>Math.abs(dx)){drag=null;return}drag.mv=1;drag.s.d=1;drag.s.g=0;drag.m.classList.add('drag');try{drag.m.setPointerCapture(e.pointerId)}catch(_){}}const ms=e.timeStamp-drag.pt;if(ms>0){drag.v=.6*drag.v+.4*(e.clientX-drag.px)/ms;drag.px=e.clientX;drag.pt=e.timeStamp}drag.s.x=drag.sx+dx;e.preventDefault()},{passive:false});
+const end=e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.mv){drag.s.d=0;if(e.timeStamp-drag.pt<60)drag.s.g=clamp(drag.v*180,420);drag.s.r=performance.now()+1200;drag.m.classList.remove('drag');drag.m._nc=Date.now()}drag=null};
 document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
 document.addEventListener('click',e=>{const m=e.target.closest&&e.target.closest('.rmq');if(m&&m._nc&&Date.now()-m._nc<350){e.stopPropagation();e.preventDefault()}},true);
 document.addEventListener('dragstart',e=>{if(e.target.closest&&e.target.closest('.rmq'))e.preventDefault()});
+// sensorli panel (yon tomonga yoki Shift bilan) va oldinga/orqaga tugmalari
+['works','reviews'].forEach(id=>{const m=document.getElementById(id);if(!m)return;const track=()=>m.querySelector('.rtrack');
+ m.addEventListener('wheel',e=>{const t=track(),dx=e.deltaX||(e.shiftKey?e.deltaY:0);if(!t||!dx||Math.abs(dx)<Math.abs(e.shiftKey?0:e.deltaY))return;e.preventDefault();const s=st(t);s.g=0;s.x-=dx*(e.deltaMode===1?16:1);s.r=performance.now()+1500},{passive:false});
+ const nav=document.createElement('div');nav.className='rnav';nav.innerHTML=[[1,'M15 5l-7 7 7 7'],[-1,'M9 5l7 7-7 7']].map(([d,p])=>`<button type="button" data-d="${d}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${p}"/></svg></button>`).join('');
+ const L={uz:['Oldingisi','Keyingisi'],ru:['Назад','Вперёд'],en:['Previous','Next']},label=()=>nav.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-label',(L[document.documentElement.lang]||L.uz)[i]));label();window.addEventListener('saidex:lang',label);
+ nav.addEventListener('click',e=>{const b=e.target.closest('button'),t=track();if(!b||!t||!t.firstElementChild)return;const s=st(t);s.g+=b.dataset.d*(t.firstElementChild.offsetWidth+16);s.r=performance.now()+5000});
+ m.before(nav)});
 })();
 """
 j += MQ_JS
