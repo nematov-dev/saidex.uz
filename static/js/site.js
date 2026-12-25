@@ -27,8 +27,7 @@ const $=id=>document.getElementById(id);
 const csrf=()=>(document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)||[])[1]||(document.querySelector('[name=csrfmiddlewaretoken]')||{}).value||'';
 const post=(url,data)=>fetch(url,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-CSRFToken':csrf()},body:JSON.stringify(data)});
 const get=(o,k)=>k.split('.').reduce((a,b)=>a&&a[b],o);
-let lang=T[S.lang]?S.lang:'uz',slide=0,PR=!!(S.hasPlans&&S.promo&&S.promo.hero);
-const promoTab=L=>{const p=L.plans.items.find(p=>p.main)||L.plans.items[L.plans.items.length-1];return `${L.plans.sale} ${p.now}`};
+let lang=T[S.lang]?S.lang:'uz',slide=0;
 function apply(l){
  lang=l;const L=T[l];document.documentElement.lang=l;
  try{localStorage.setItem('saidex-lang',l)}catch(e){}
@@ -41,7 +40,7 @@ function apply(l){
   <div class="mside"><a class="mcard" href="#tashrif"><small>3D</small><h5>${L.visit.h}</h5><p>${L.visit.btn} →</p><svg class="cube" viewBox="0 0 100 100" fill="none" stroke="#8DB4FF" stroke-width="2"><path d="M50 8 88 30v40L50 92 12 70V30z"/><path d="M12 30l38 22 38-22M50 52v40"/></svg></a>
   <a class="mcard go" href="#aloqa"><small>${L.contact.eb}</small><h5>${L.visit.free}</h5><p>${L.contact.h}</p></a></div>`}
  $('kb').innerHTML=L.mock.kb.map(c=>`<span>${esc(c)}</span>`).join('');
- $('tabs3').innerHTML=(PR?[promoTab(L)]:[]).concat(L.mock.tabs).map((c,i)=>`<button type="button" role="tab" aria-selected="${i===slide}" data-i="${i}">${esc(c)}<i></i></button>`).join('');
+ $('tabs3').innerHTML=L.mock.tabs.map((c,i)=>`<button type="button" role="tab" aria-selected="${i===slide}" data-i="${i}">${esc(c)}<i></i></button>`).join('');
  if($('prods'))$('prods').innerHTML=L.prod.items.map((p,i)=>`<article class="pc"><div class="pv">${pv[i]}</div><div class="tx"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p><ul>${p[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><a href="#aloqa">${esc(L.prod.demo)} →</a></div></article>`).join('');
   $('devs').innerHTML=L.dev.items.map((d,i)=>`<div class="dl">${ic[kindOf(i)]}<div><h3>${esc(d[0])}</h3><p>${esc(d[1])}</p></div></div>`).join('');
  $('vlist').innerHTML=(PROD?L.visit.list:L.visit.listNp).map((c,i)=>`<li><b>${i+1}</b>${esc(c)}</li>`).join('');
@@ -62,8 +61,7 @@ document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',
  $('mgrid').addEventListener('click',e=>{if(e.target.closest('a'))set(false)});addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})}
 apply(lang);
 // rotating hero slides
-const sls=[...document.querySelectorAll('.sl')],stage=$('stage');let timer=null,el=0;const D=[...(PR?[8000]:[]),3000,5000,5000];
-addEventListener('saidex:promo-end',()=>{if(!PR)return;PR=false;sls.shift().remove();D.shift();slide=0;apply(lang);show(0)});
+const sls=[...document.querySelectorAll('.sl')],stage=$('stage');let timer=null,el=0;const D=[3000,5000,5000];
 function show(i){slide=(i+sls.length)%sls.length;sls.forEach((e,k)=>e.classList.toggle('on',k===slide));document.querySelectorAll('#tabs3 button').forEach((b,k)=>{b.setAttribute('aria-selected',k===slide);const bar=b.querySelector('i');bar.style.animation='none';bar.offsetWidth;bar.style.animation='';bar.style.animationDuration=D[k]/1000+'s'});el=0}
 function start(){clearInterval(timer);if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>{if(stage.classList.contains('paused'))return;el+=100;if(el>=D[slide])show(slide+1)},100)}
 $('tabs3').addEventListener('click',e=>{const b=e.target.closest('button');if(b){show(+b.dataset.i);start()}});

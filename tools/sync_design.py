@@ -198,7 +198,6 @@ s = R(s, "<script src=\"{% static 'js/site.js' %}\"></script>", "<script src=\"{
 s = R(s, '<section class="band alt" id="tashrif">', '{% if flags.hasPlans %}{% include "core/_plans.html" %}{% endif %}\n<section class="band{% if not flags.hasPlans %} alt{% endif %}" id="tashrif">')
 s = R(s, '<section class="band dev" id="ishlab-chiqish">', '<section class="band{% if flags.hasPlans %} alt{% endif %} dev" id="ishlab-chiqish">')
 s = R(s, '      <h1 class="in-a d1"', '      {% include "core/_promo_hero.html" %}\n      <h1 class="in-a d1"')
-s = R(s, '<div class="slides">\n', '<div class="slides">\n        {% include "core/_promo_slide.html" %}\n')
 s = R(s, '<li><a href="#tashrif" data-t="nav.visit">', '{% if flags.hasPlans %}<li><a href="#tariflar" data-t="plans.eb">{% t "plans.eb" %}</a></li>{% endif %}<li><a href="#tashrif" data-t="nav.visit">')
 left = [l for l in re.findall(r'data-t="[^"]+"[^>]*>(?!\{%)[^<]+<', s)]
 (P / "templates/core/index.html").write_text("{% load static saidex %}" + s, encoding="utf-8")
@@ -274,10 +273,6 @@ SAFE_JS = [
 for a, b, c in SAFE_JS:
     j = R(j, a, b, count=c)
 j = R(j, "secs=[['tashrif','visit'],", "secs=[...(S.hasPlans?[['tariflar','plans']]:[]),['tashrif','visit'],")
-# chegirma davomida bosh ekrandagi birinchi slayd: chegirma soati
-j = R(j, "let lang=T[S.lang]?S.lang:'uz',slide=0;", "let lang=T[S.lang]?S.lang:'uz',slide=0,PR=!!(S.hasPlans&&S.promo&&S.promo.hero);\nconst promoTab=L=>{const p=L.plans.items.find(p=>p.main)||L.plans.items[L.plans.items.length-1];return `${L.plans.sale} ${p.now}`};")
-j = R(j, "L.mock.tabs.map((c,i)=>", "(PR?[promoTab(L)]:[]).concat(L.mock.tabs).map((c,i)=>")
-j = R(j, "const D=[3000,5000,5000];", "const D=[...(PR?[8000]:[]),3000,5000,5000];\naddEventListener('saidex:promo-end',()=>{if(!PR)return;PR=false;sls.shift().remove();D.shift();slide=0;apply(lang);show(0)});")
 j = R(j, "L.contact.opts.slice(1)).map(o=>", "L.contact.opts.slice(1)).concat(L.plans.items.map(p=>`${p.name} (${p.now})`)).map(o=>")
 (P / "static/js/site.js").write_text(j, encoding="utf-8")
 

@@ -20,15 +20,11 @@ function cards(){
  <button type="button" class="btn ${p.main?'white':'sec'}" data-plan="${i}">${esc(l.btn)}</button></article>`).join('');
  const m=main();
  if($('cpn')){$('cpn').hidden=!on;$('cpnPrice').textContent=priceOf(m);$('cpnName').textContent=m.name}
- if($('hpr')){$('hprPrice').textContent=priceOf(m);$('hprName').textContent=m.name;$('hprPerks').innerHTML=m.perks.slice(0,2).map(x=>`<li>${esc(x)}</li>`).join('')}
  if(side){side.setAttribute('aria-label',`${l.sale}: ${m.name} ${priceOf(m)}`);side.querySelector('b').textContent=`${m.name} ${priceOf(m)}`;$('psideX').setAttribute('aria-label',l.close)}
 }
 
 // siferblat: 60 ta chiziq, logodagi "x" tig'i esa soat millari yo'nalishiga TESKARI yuradi
 const dial=()=>`<svg class="dial" viewBox="0 0 120 120" aria-hidden="true"><circle class="d-bg" cx="60" cy="60" r="57"/><circle class="d-left" cx="60" cy="60" r="55" pathLength="1" transform="rotate(-90 60 60)"/>${Array.from({length:60},(_,i)=>`<path class="d-t${i%5?'':' b'}" d="M60 ${i%5?14:12}V20" transform="rotate(${i*6} 60 60)"/>`).join('')}<g class="d-hand"><path class="d-trail" d="M60 60 60 23A37 37 0 0 1 92 41.5Z"/><path class="d-blade" d="M56.5 72 63.5 72 60 21Z"/></g><circle class="d-pin" cx="60" cy="60" r="4"/></svg>`;
-
-// bosh ekrandagi katta soat: tig' halqa bo'ylab teskari yuradi, o'rtada narx turadi
-const bigDial=()=>`<svg class="dial big" viewBox="0 0 400 400" aria-hidden="true"><circle class="d-bg" cx="200" cy="200" r="196"/><circle class="d-left" cx="200" cy="200" r="194" pathLength="1" transform="rotate(-90 200 200)"/><circle class="d-orb" cx="200" cy="200" r="132"/>${Array.from({length:60},(_,i)=>`<path class="d-t${i%5?'':' b'}" d="M200 ${i%5?28:20}V44" transform="rotate(${i*6} 200 200)"/>`).join('')}<g class="d-hand"><path class="d-trail" d="M200 16A184 184 0 0 1 330.1 69.9L298.3 101.7A139 139 0 0 0 200 61Z"/><path class="d-blade" d="M191 74 209 74 200 8Z"/></g></svg>`;
 
 let side=null;
 if(P&&P.side&&on){
@@ -52,7 +48,7 @@ function cell(e,v){ // raqam yuqoridan tushib almashadi
 }
 function build(){
  const l=L();
- document.querySelectorAll('[data-dial]:empty').forEach(e=>e.innerHTML=e.dataset.dial==='big'?bigDial():dial());
+ document.querySelectorAll('[data-dial]:empty').forEach(e=>e.innerHTML=dial());
  document.querySelectorAll('[data-clock=full]').forEach(e=>e.innerHTML=['d','hr','m','s'].map(k=>`<div><span class="cells" data-u="${k}"></span><small>${esc(l[k])}</small></div>`).join(''));
 }
 let turn0=null;
@@ -68,7 +64,6 @@ function finish(){
  on=false;side=null;document.querySelectorAll('.pside,.pclock').forEach(e=>e.remove());
  Object.values(T).forEach(l=>l.plans.items.forEach(p=>{p.now=p.old||p.price}));cards();
  const o=$('sv').options,it=L().items;it.forEach((p,i)=>{o[o.length-it.length+i].textContent=`${p.name} (${p.now})`});
- window.dispatchEvent(new CustomEvent('saidex:promo-end'));
 }
 function tick(){const ms=left();if(!ms)return finish();draw(ms);setTimeout(tick,ms%1000||1000)}
 function render(){cards();build();if(on)draw(left())}
