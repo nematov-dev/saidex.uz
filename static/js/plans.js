@@ -20,7 +20,7 @@ function cards(){
  <button type="button" class="btn ${p.main?'white':'sec'}" data-plan="${i}">${esc(l.btn)}</button></article>`).join('');
  const m=main();
  if($('cpn')){$('cpn').hidden=!on;$('cpnPrice').textContent=priceOf(m);$('cpnName').textContent=m.name}
- if(side){side.setAttribute('aria-label',`${l.sale}: ${m.name} ${priceOf(m)}`);side.querySelector('b').textContent=`${m.name} ${priceOf(m)}`;$('psideX').setAttribute('aria-label',l.close)}
+ if(side){side.setAttribute('aria-label',`${l.sale}: ${m.name} ${priceOf(m)}`);side.querySelector('b').textContent=`${priceOf(m)} ${m.name}`;$('psideX').setAttribute('aria-label',l.close)}
 }
 
 // siferblat: 60 ta chiziq, logodagi "x" tig'i esa soat millari yo'nalishiga TESKARI yuradi

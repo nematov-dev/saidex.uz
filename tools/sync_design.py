@@ -19,6 +19,22 @@ def R(s, a, b, count=1):
     return s.replace(a, b)
 
 
+# Telefon sozlamasida shrift kattalashtirilgan bo'lsa (Instagram, Telegram ichki brauzeri) matn qutisidan chiqib ketmasin:
+# --tz = o'sha kattalashtirish (index.html dagi kichik skript o'lchaydi). Sarlavha va namuna oynalar dizayn o'lchamida qoladi,
+# o'qiladigan matn ko'pi bilan 15% kattalashadi (--tr).
+SIZE = r"(?:clamp\((?:[^()]|\([^()]*\))*\)|[\d.]+px)"
+MOCK = re.compile(r"\.(?:tabs3|br|pho|m|kb|ed|edh|pv2|pvn|pvh|pvg|tg|tgh|tgb|ig|log|aiq|res|lang|cb-hi)\b|#dcode")
+
+
+def fit_fonts(css):
+    def rule(m):
+        def size(d):
+            big = MOCK.search(m[1]) or float(re.search(r"[\d.]+", d[2])[0]) >= 20
+            return f"{d[1]}calc({d[2]}/var(--{'tz' if big else 'tr'},1))"
+        return m[1] + "{" + re.sub(rf"(font(?:-size)?:\s*(?:\d+ )?)({SIZE})", size, m[2]) + "}"
+    return re.sub(r"([^{}]+)\{([^{}]*)\}", rule, css)
+
+
 # ---------- texts.json ----------
 raw = subprocess.run(["node", "-e", f"global.window={{}};require({json.dumps(str(D / 'i18n.js'))});process.stdout.write(JSON.stringify(window.T))"],
                      capture_output=True, text=True, check=True, encoding="utf-8").stdout
@@ -115,7 +131,7 @@ EXTRA_CSS = """
 # ---------- index.html -> template + css + js ----------
 s = (D / "index.html").read_text(encoding="utf-8")
 m = re.search(r"<style>\n?(.*?)</style>", s, re.S)
-(P / "static/css/site.css").write_text(m.group(1) + EXTRA_CSS, encoding="utf-8")
+(P / "static/css/site.css").write_text(fit_fonts(m.group(1) + EXTRA_CSS), encoding="utf-8")
 s = s.replace(m.group(0), "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">")
 m = re.search(r'<script src="i18n.js"></script>\n<script>\n(.*?)</script>\n', s, re.S)
 js = m.group(1)
@@ -193,7 +209,8 @@ s = R(s, "@@SCRIPTS@@", """{{ T|json_script:"saidex-texts" }}
 <script src="{% static 'lib/three.min.js' %}"></script>
 <script src="{% static 'js/visit.js' %}"></script>""")
 # Tariflar va chegirma: templates/core/_plans.html, _promo_hero.html, static/css/plans.css, static/js/plans.js (qo'lda yoziladi)
-s = R(s, "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">", "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/plans.css' %}\">")
+s = R(s, "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">", "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/plans.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/mobile.css' %}\">")
+s = R(s, "<body>\n", "<body>\n{% include \"core/_text_zoom.html\" %}\n")
 s = R(s, "<script src=\"{% static 'js/site.js' %}\"></script>", "<script src=\"{% static 'js/site.js' %}\"></script>\n<script src=\"{% static 'js/plans.js' %}\"></script>")
 s = R(s, '<section class="band alt" id="tashrif">', '{% if flags.hasPlans %}{% include "core/_plans.html" %}{% endif %}\n<section class="band{% if not flags.hasPlans %} alt{% endif %}" id="tashrif">')
 s = R(s, '<section class="band dev" id="ishlab-chiqish">', '<section class="band{% if flags.hasPlans %} alt{% endif %} dev" id="ishlab-chiqish">')

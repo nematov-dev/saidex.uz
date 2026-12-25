@@ -1,0 +1,40 @@
+/* Telefon uchun moslash. Shrift kattalashtirilishini o'lchash: templates/core/_text_zoom.html */
+.tzp{position:absolute;visibility:hidden;font-size:100px;line-height:1}
+body{overflow-wrap:break-word}
+.kb{display:flex;flex-wrap:wrap}
+.kb span{flex:1 1 auto;padding:7px 6px;white-space:nowrap}
+.pho .hd,.pho .in2{flex:none}
+.pho .ms{overflow:hidden}
+/* yozishmalar: bot chapda, mijoz o'ngda */
+.pho .m.in{align-self:flex-start;background:#24397a;border-radius:14px 14px 14px 4px}
+.pho .m.out{align-self:flex-end;background:var(--blue);color:#fff;border-radius:14px 14px 4px 14px}
+.pho.ai .m.in{background:#fff}
+.dev .intro .dshow p{margin:0}
+.cons .btn{padding-block:7px;line-height:1.25}
+
+@media(max-width:900px){.stage{height:auto}.slides{flex:none;height:440px}}
+@media(max-width:560px){
+.tabs3{flex-wrap:nowrap}
+.tabs3 button{flex:1 1 auto;padding:0 6px;font-size:calc(13px/var(--tz,1));white-space:nowrap}
+.slides{height:430px}
+.pho{height:430px;max-height:none;width:min(272px,100%);aspect-ratio:auto}
+.br .bd{aspect-ratio:auto;min-height:150px}
+.br .row{gap:8px;padding:10px 12px 14px}
+.br .it div{flex-direction:column;gap:0}
+.dshow{aspect-ratio:auto;height:250px}
+.pl{padding:22px 20px}
+.pl.main h3{font-size:calc(clamp(22px,7vw,26px)/var(--tz,1))}
+.pl-perks{padding:16px}
+.step{padding-left:64px}
+footer li{hyphens:auto}
+.cpn-body b{font-size:calc(16px/var(--tz,1))}
+.cpn-body{font-size:calc(13.5px/var(--tz,1))}
+.wkm{padding:12px}
+.wkm-box{max-height:calc(100dvh - 24px)}
+.cb-win{height:min(520px,calc(100dvh - 120px))}
+}
+@media(max-width:350px){
+nav .wrap{gap:8px}.lang button{min-width:34px}
+.cpn-stub,.cpn-body{padding:11px}
+.pside-tx b{max-width:120px}
+}
