@@ -68,3 +68,8 @@
 #f input::placeholder,#f textarea::placeholder{color:#5a6a98}
 #f input:focus,#f textarea:focus,#f select:focus{border-color:var(--blue)}
 #ok{background:#d9f5e4;color:#0b4a28}
+
+/* fonga qo'shilib ketmasin: sarlavhadagi ajratilgan so'zlar va tanlanmagan xizmat ikonkalari */
+h2 .hl{background-image:linear-gradient(90deg,#b4ccff,#93b6ff 45%,#dce8ff 70%,#b4ccff)}
+.dl:not(.on) svg [stroke="#8DB4FF"]{stroke:#bcd2ff}
+.dl:not(.on) svg [fill="#3D6BFF"]{fill:#8DB4FF}
