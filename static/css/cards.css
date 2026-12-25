@@ -1,0 +1,69 @@
+/* Kartochkalar: ko'k fonda och sirt, to'q matn. Ranglar faqat shu yerda belgilanadi.
+   Och kartochka ichida --ink/--mute/--sky/--line qayta aniqlanadi, shuning uchun ichidagi matnlar o'zi moslashadi. */
+:root{--card:#f4f7ff;--card-2:#dfe8ff;--card-sh:0 22px 38px -22px rgba(4,10,30,.75)}
+.wk,.q,.pc,.pl:not(.main),#f,.wkm-box,.dl.on,.mcard:not(.go){--ink:#10224f;--mute:#465685;--sky:#2348cf;--line:#c9d6f5;color:var(--ink)}
+.wk,.q,.pc,#f,.wkm-box{background:var(--card);border:0}
+.wk,.q,.pc,.pl,#f{box-shadow:var(--card-sh)}
+
+/* tariflar: oddiysi och havorang, asosiysi yorqin kobalt */
+.pl:not(.main){background:var(--card-2);border:0}
+.pl:not(.main) .btn.sec{background:#fff;box-shadow:none;color:#1c3da8}
+.pl:not(.main) .btn.sec:hover{background:var(--blue);color:#fff;transform:translateY(-1px)}
+.pl:not(.main) .pl-no li::before{border-color:#6b7cae}
+.pl.main{background:linear-gradient(155deg,#4a75ff,#2a50dc)}
+.pl.main .pl-tag,.pl.main .pl-price span,.pl.main .pl-price s,.pl.main .pl-no{color:#edf2ff}
+
+/* xizmatlar: tanlangani och kartochkaga aylanadi, qolganlari ham to'liq o'qiladi */
+.dlist{gap:6px}
+.dl,.dl:last-child{border:0}
+.dl{opacity:1;padding:22px 24px 22px 22px;border-radius:18px;overflow:hidden;transition:background .35s,color .35s,box-shadow .35s}
+.dl:not(.on):hover{background:rgba(141,180,255,.1)}
+.dl.on{background:var(--card);box-shadow:var(--card-sh);transform:none}
+.dl::before{width:5px}
+.dl p{transition:color .35s}
+.dl.on svg [stroke="#8DB4FF"]{stroke:#2348cf}
+.dl.on svg [fill="#8DB4FF"]{fill:#2348cf}
+.dl.on svg [stroke="#fff"]{stroke:#10224f}
+.dshow{border-color:rgba(141,180,255,.4)}
+
+/* jarayon raqamlari */
+.step .n{background:var(--card);border:0;color:#2348cf;box-shadow:0 0 0 6px rgba(141,180,255,.16)}
+.step::before{background:rgba(141,180,255,.4)}
+.step p{color:#c7d3f0}
+
+/* portfolio va fikrlar lentasi: soya kesilib qolmasin */
+.rmq{width:min(100vw,2200px);margin:0 0 -44px 50%;transform:translateX(-50%);padding:10px 0 44px;-webkit-mask-image:none;mask-image:none}
+@media(min-width:2201px){.rmq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}}
+.wmq .wk:hover,.wmq .wk:focus-visible{box-shadow:0 28px 40px -20px rgba(4,10,30,.9)}
+.wmq .wk:focus-visible{outline:3px solid #8DB4FF;outline-offset:-3px}
+.q svg{fill:var(--blue)}
+.q svg path{fill:var(--blue)}
+.q blockquote{color:var(--ink)}
+.who{width:100%;padding-top:18px;border-top:1px solid var(--line)}
+.who .av{border:0}
+.who div.av{background:var(--blue)!important;color:#fff!important}
+
+/* tayyor mahsulotlar (yoqilganda) */
+.pc a:hover{color:#10224f}
+.pv{background:#1f3b7a}
+
+/* loyiha oynasi: rasm kesilmasdan to'liq ko'rinadi */
+.wkm-img img,.wkm-img svg{height:auto}
+.wkm-tags span{background:var(--card-2);border:0;color:#1c3da8}
+.wkm-gh{background:#10224f;color:#fff}
+
+/* aloqa */
+.way .ic{background:var(--card)}
+.way .ic svg [fill="#8DB4FF"],.way .ic svg[fill="#8DB4FF"]{fill:#2348cf}
+.way .ic svg [stroke="#8DB4FF"],.way .ic svg[stroke="#8DB4FF"]{stroke:#2348cf}
+.contact p.lead,.vbox p,.dev .intro>p{color:#c7d3f0}
+#f{color-scheme:light}
+#f label{color:#2c3c6b}
+#f input,#f textarea,#f select{background:#fff;border-color:#8797c6;color:var(--ink)}
+#f input::placeholder,#f textarea::placeholder{color:#66759f}
+#f input:focus,#f textarea:focus,#f select:focus{border-color:var(--blue)}
+#ok{background:#d9f5e4;color:#0b4a28}
+
+/* menyudagi 3D ofis kartochkasi */
+.mcard:not(.go){background:var(--card-2);border:0}
+.mcard:not(.go) p{color:var(--mute)}

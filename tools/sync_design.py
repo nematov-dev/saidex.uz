@@ -209,7 +209,7 @@ s = R(s, "@@SCRIPTS@@", """{{ T|json_script:"saidex-texts" }}
 <script src="{% static 'lib/three.min.js' %}"></script>
 <script src="{% static 'js/visit.js' %}"></script>""")
 # Tariflar va chegirma: templates/core/_plans.html, _promo_hero.html, static/css/plans.css, static/js/plans.js (qo'lda yoziladi)
-s = R(s, "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">", "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/plans.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/mobile.css' %}\">")
+s = R(s, "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">", "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/plans.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/mobile.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/cards.css' %}\">")
 s = R(s, "<body>\n", "<body>\n{% include \"core/_text_zoom.html\" %}\n")
 s = R(s, "<script src=\"{% static 'js/site.js' %}\"></script>", "<script src=\"{% static 'js/site.js' %}\"></script>\n<script src=\"{% static 'js/plans.js' %}\"></script>")
 s = R(s, '<section class="band alt" id="tashrif">', '{% if flags.hasPlans %}{% include "core/_plans.html" %}{% endif %}\n<section class="band{% if not flags.hasPlans %} alt{% endif %}" id="tashrif">')
