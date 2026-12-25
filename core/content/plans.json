@@ -1,0 +1,11 @@
+{
+ "uz": {"eb": "Tariflar", "h": "Sayt yasash narxlari aniq", "p": "Ikkita tarif bor: ma'lumot beradigan oddiy sayt va o'zingiz boshqaradigan professional sayt.",
+  "sale": "Chegirma", "timer": "Chegirma tugashiga qoldi", "d": "kun", "hr": "soat", "m": "daqiqa", "s": "soniya",
+  "perks": "Chegirma davomida qo'shib beramiz", "btn": "Shu tarifni tanlash", "bot": "Sayt tariflari:", "close": "Yopish"},
+ "ru": {"eb": "Тарифы", "h": "Понятные цены на сайты", "p": "Два тарифа: простой информационный сайт и профессиональный, которым вы управляете сами.",
+  "sale": "Скидка", "timer": "До конца скидки осталось", "d": "дн.", "hr": "час.", "m": "мин.", "s": "сек.",
+  "perks": "По скидке добавляем", "btn": "Выбрать этот тариф", "bot": "Тарифы на сайты:", "close": "Закрыть"},
+ "en": {"eb": "Pricing", "h": "Clear prices for websites", "p": "Two plans: a simple information site, and a professional one you manage yourself.",
+  "sale": "Discount", "timer": "Discount ends in", "d": "days", "hr": "hours", "m": "min", "s": "sec",
+  "perks": "Included while the discount lasts", "btn": "Choose this plan", "bot": "Website plans:", "close": "Close"}
+}

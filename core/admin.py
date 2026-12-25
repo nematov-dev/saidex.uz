@@ -2,13 +2,14 @@ from django.contrib import admin
 from django.contrib.auth.admin import GroupAdmin as BaseGroupAdmin
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.contrib.auth.models import Group, User
+from django.utils import timezone
 from django.utils.html import format_html
 from modeltranslation.admin import TabbedTranslationAdmin
 from unfold.admin import ModelAdmin
 from unfold.decorators import display
 from unfold.forms import AdminPasswordChangeForm, UserChangeForm, UserCreationForm
 
-from .models import ChatLog, ContactLink, Lead, ProcessStep, Product, Project, Service, SiteSettings, SiteText, Testimonial
+from .models import ChatLog, ContactLink, Lead, ProcessStep, Product, Project, Promo, Service, SiteSettings, SiteText, Tariff, Testimonial
 
 admin.site.site_header = "Saidex boshqaruv paneli"
 admin.site.site_title = "Saidex admin"
@@ -146,6 +147,42 @@ class TestimonialAdmin(OrderedAdmin):
 class ProductAdmin(OrderedAdmin):
     list_display = ("name", "description", "order", "is_active")
     fields = ("name", "description", "features", "order", "is_active")
+
+
+# ---------- tariflar va chegirma ----------
+@admin.register(Tariff)
+class TariffAdmin(OrderedAdmin):
+    list_display = ("name", "price", "old_price", "is_featured", "order", "is_active")
+    list_editable = ("price", "old_price", "order", "is_active")
+    fields = ("name", "tagline", ("price", "old_price"), "price_note", "features", "limits", "perks", "is_featured", "order", "is_active")
+
+
+@admin.register(Promo)
+class PromoAdmin(TrAdmin):
+    readonly_fields = ("state",)
+    fieldsets = (
+        ("Muddat", {"fields": ("enabled", "starts_at", "days", "state")}),
+        ("Saytda ko'rinishi", {"fields": ("hero_text", "show_hero", "show_side"), "description": "Narxlar va bonuslar \"Tariflar\" bo'limida."}),
+    )
+
+    @admin.display(description="Holati")
+    def state(self, obj):
+        if not obj or not obj.pk:
+            return "-"
+        end = timezone.localtime(obj.ends_at).strftime("%d.%m.%Y %H:%M")
+        if not obj.enabled:
+            return "O'chirilgan"
+        if obj.active:
+            return f"Ishlayapti, {end} da tugaydi"
+        if obj.starts_at > timezone.now():
+            return f"Hali boshlanmagan, {end} da tugaydi"
+        return f"Tugagan ({end})"
+
+    def has_add_permission(self, request):
+        return not Promo.objects.exists()
+
+    def has_delete_permission(self, request, obj=None):
+        return False
 
 
 # ---------- arizalar ----------

@@ -14,6 +14,7 @@ import urllib.request
 
 from django.conf import settings
 from django.core.cache import cache
+from django.utils import timezone
 
 log = logging.getLogger(__name__)
 
@@ -45,6 +46,18 @@ def build_prompt(data, lang):
     if data["flags"].get("showProducts"):
         products = "\nTAYYOR MAHSULOTLAR:\n" + "\n".join(f"- {p[0]}: {p[1]}" for p in (L.get("prod", {}).get("items") or []))
     reviews = "\n".join(f"- {r[1]} ({r[2]}): \"{r[0]}\"" for r in (L.get("rev", {}).get("items") or []))
+    tariffs = []
+    for p in L["plans"]["items"]:
+        line = f"- {p['name']}: {p['now']}" + (f" ({p['note']})" if p["note"] else "") + f". {p['tag']}. Kiradi: {'; '.join(p['features'])}."
+        if p["limits"]:
+            line += f" Cheklovlar: {'; '.join(p['limits'])}."
+        if p["perks"]:
+            line += f" Chegirma bonusi: {'; '.join(p['perks'])}."
+        tariffs.append(line)
+    if tariffs and data["promo"]:
+        end = timezone.localtime(data["promo"].ends_at).strftime("%d.%m.%Y %H:%M")
+        tariffs.append(f"Chegirma va bonuslar {end} gacha (Toshkent vaqti).")
+    tariffs_txt = "\n".join(tariffs) or "-"
     hours = L["contact"].get("hoursV") or ""
     addr = L["contact"].get("addrV") or U["contact"].get("addrV", "")
 
@@ -67,6 +80,9 @@ Manzil: {addr}. {('Ish vaqti: ' + hours) if hours else ''}
 
 XIZMATLAR:
 {services}
+
+SAYT YASASH TARIFLARI:
+{tariffs_txt}
 {products}
 ISH JARAYONI:
 {steps}

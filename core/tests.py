@@ -161,3 +161,65 @@ class SecurityTests(TestCase):
         name = upload_projects(None, "Mening Loyiham.PNG")
         self.assertTrue(name.startswith("projects/") and name.endswith(".png"))
         self.assertNotIn("Loyiham", name)
+
+
+class TariffTests(TestCase):
+    def test_seeded_in_three_languages(self):
+        for url, name, price in [("/", "Professional sayt", "199$"), ("/ru/", "Профессиональный сайт", "199$"), ("/en/", "Professional site", "$199")]:
+            r = self.client.get(url)
+            self.assertContains(r, 'id="tariflar"')
+            p = r.context["L"]["plans"]["items"][1]
+            self.assertEqual((p["name"], p["price"]), (name, price))
+            self.assertIn(price, r.context["L"]["bot"]["a"]["price"])
+
+    def test_countdown_follows_days_from_admin(self):
+        from datetime import timedelta
+
+        from .models import Promo
+
+        promo = Promo.objects.get()
+        promo.days = 10
+        promo.save()
+        b = self.client.get("/").context["bootstrap"]["promo"]
+        self.assertAlmostEqual((b["end"] - b["now"]) / 86400000, 10, places=1)
+        self.assertEqual(promo.ends_at, promo.starts_at + timedelta(days=10))
+
+    def test_ended_promo_restores_price_and_hides_bonus(self):
+        from datetime import timedelta
+
+        from django.utils import timezone
+
+        from .models import Promo, Tariff
+
+        Tariff.objects.filter(price=199).update(old_price=350)
+        Promo.objects.update(starts_at=timezone.now() - timedelta(days=31))
+        r = self.client.get("/")
+        self.assertIsNone(r.context["bootstrap"]["promo"])
+        self.assertNotContains(r, 'id="cpn"')
+        self.assertNotContains(r, 'id="pclock"')
+        p = r.context["L"]["plans"]["items"][1]
+        self.assertEqual((p["now"], p["perks"]), ("350$", []))
+
+    def test_section_hidden_without_tariffs(self):
+        from .models import Tariff
+
+        Tariff.objects.update(is_active=False)
+        r = self.client.get("/")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotContains(r, 'id="tariflar"')
+        self.assertIsNone(r.context["bootstrap"]["promo"])
+
+    def test_ai_knows_prices(self):
+        from . import ai, texts
+
+        self.assertIn("Professional sayt: 199$", ai.build_prompt(texts.build(), "uz"))
+
+    def test_admin_pages(self):
+        from django.conf import settings
+        from django.contrib.auth.models import User
+
+        from .models import Tariff
+
+        self.client.force_login(User.objects.create_superuser("boss", "", "Right-Pass-123"), backend="django.contrib.auth.backends.ModelBackend")
+        for path in ("tariff/", f"tariff/{Tariff.objects.first().pk}/change/", "promo/1/change/"):
+            self.assertEqual(self.client.get(f"/{settings.ADMIN_URL}/core/{path}").status_code, 200)

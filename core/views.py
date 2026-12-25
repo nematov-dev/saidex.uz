@@ -1,5 +1,6 @@
 import json
 import re
+import time
 
 from django.conf import settings
 from django.contrib.sitemaps import Sitemap
@@ -40,6 +41,8 @@ def seo_jsonld(request, L, data, abs_urls, lang):
     same = [c.href for c in data["contacts"] if c.href.startswith("http")]
     services = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}}
                 for t, d in (L.get("dev", {}).get("items") or [])]
+    services += [{"@type": "Offer", "price": p["amount"], "priceCurrency": "USD",
+                  "itemOffered": {"@type": "Service", "name": p["name"], "description": p["tag"]}} for p in L["plans"]["items"]]
     org = {
         "@type": ["Organization", "ProfessionalService"], "@id": base + "#org", "name": "Saidex", "alternateName": "saidex.uz",
         "url": base, "logo": logo, "image": request.build_absolute_uri(settings.STATIC_URL + "img/og.png"),
@@ -62,7 +65,7 @@ def seo_jsonld(request, L, data, abs_urls, lang):
 def index(request):
     lang = _lang()
     data = texts.build()
-    site = data["site"]
+    site, promo = data["site"], data["promo"]
     urls = lang_urls()
     ctx = {
         "lang": lang,
@@ -79,6 +82,11 @@ def index(request):
             "static": settings.STATIC_URL,
             "api": {"lead": reverse("api_lead"), "chat": reverse("api_chat")},
             "media": data["media"],
+            # tugash vaqti serverdan: soat foydalanuvchi kompyuteridagi noto'g'ri vaqtga bog'liq bo'lmaydi
+            "promo": promo and {
+                "end": int(promo.ends_at.timestamp() * 1000), "now": int(time.time() * 1000), "total": promo.days * 86400000,
+                "hero": promo.show_hero, "side": promo.show_side,
+            },
             **data["flags"],
         },
         "T": data["T"],

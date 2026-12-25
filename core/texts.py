@@ -9,7 +9,7 @@ from pathlib import Path
 
 from django.conf import settings
 
-from .models import ContactLink, ProcessStep, Product, Project, Service, SiteSettings, SiteText, Testimonial
+from .models import ContactLink, ProcessStep, Product, Project, Promo, Service, SiteSettings, SiteText, Tariff, Testimonial
 from .text_catalog import set_path
 
 LANGS = [code for code, _ in settings.LANGUAGES]
@@ -25,6 +25,14 @@ def _tr(obj, field, lang):
     return getattr(obj, f"{field}_{lang}", None) or getattr(obj, f"{field}_uz", None) or ""
 
 
+def _lines(obj, field, lang):
+    return [x.strip() for x in _tr(obj, field, lang).splitlines() if x.strip()]
+
+
+def money(n, lang):
+    return f"${n}" if lang == "en" else f"{n}$"
+
+
 def build():
     """{"T": {uz, ru, en}, "media": {...}, "flags": {...}, "contacts": [...], "site": SiteSettings}.
 
@@ -38,6 +46,9 @@ def build():
     projects = list(Project.objects.filter(is_active=True))
     reviews = list(Testimonial.objects.filter(is_active=True))
     products = list(Product.objects.filter(is_active=True))
+    tariffs = list(Tariff.objects.filter(is_active=True))
+    promo = Promo.objects.first()
+    on = bool(tariffs and promo and promo.active)
     contacts = list(ContactLink.objects.filter(is_active=True))
 
     for lang in LANGS:
@@ -60,6 +71,19 @@ def build():
                 for p in products
             ]
             L["foot"]["s"] = [_tr(p, "name", lang) for p in products]
+        L["plans"]["items"] = [
+            {
+                "name": _tr(t, "name", lang), "tag": _tr(t, "tagline", lang), "note": _tr(t, "price_note", lang),
+                "price": money(t.price, lang), "old": money(t.old_price, lang) if t.old_price else "",
+                "now": money(t.current_price(on), lang), "amount": t.current_price(on),
+                "features": _lines(t, "features", lang), "limits": _lines(t, "limits", lang),
+                "perks": _lines(t, "perks", lang) if on else [], "main": t.is_featured,
+            }
+            for t in tariffs
+        ]
+        L["plans"]["hero"] = _tr(promo, "hero_text", lang) if on else ""
+        if tariffs:
+            L["bot"]["a"]["price"] += f" {L['plans']['bot']} " + ", ".join(f"{i['name']} {i['now']}" for i in L["plans"]["items"]) + "."
         L["contact"]["hoursV"] = _tr(site, "work_hours", lang)
         if site.address:
             L["contact"]["addrV"] = _tr(site, "address", lang)
@@ -67,6 +91,7 @@ def build():
     return {
         "T": T,
         "site": site,
+        "promo": promo if on else None,
         "contacts": contacts,
         "media": {
             "projects": [{"img": p.image.url if p.image else "", "ill": p.illustration, "url": p.url, "gh": p.github, "tech": [t.strip() for t in p.tech.split(",") if t.strip()]} for p in projects],
@@ -77,6 +102,7 @@ def build():
             "showProducts": site.show_products,
             "hasProjects": bool(projects),
             "hasReviews": bool(reviews),
+            "hasPlans": bool(tariffs),
             "hasContacts": bool(contacts),
         },
     }

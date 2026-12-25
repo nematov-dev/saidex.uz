@@ -1,0 +1,8 @@
+{% load saidex %}{# Tariflar: admin > Tariflar, chegirma soati: admin > Chegirma muddati. Kartalarni static/js/plans.js chizadi. #}
+<section class="band alt plans" id="tariflar">
+  <div class="wrap">
+    <div class="head"><div><span class="eb" data-t="plans.eb">{% t "plans.eb" %}</span><h2 data-t="plans.h">{% t "plans.h" h2=1 %}</h2></div><p data-t="plans.p">{% t "plans.p" %}</p></div>
+    {% if bootstrap.promo %}<div class="pclock" id="pclock"><div data-dial></div><p data-t="plans.timer">{% t "plans.timer" %}</p><div class="pdig" data-clock="full" role="timer"></div></div>{% endif %}
+    <div class="plgrid" id="plgrid"></div>
+  </div>
+</section>

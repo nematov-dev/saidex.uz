@@ -1,4 +1,8 @@
+from datetime import timedelta
+
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.utils import timezone
 
 
 def _safe_href(value):
@@ -60,7 +64,6 @@ class SiteSettings(models.Model):
     def load(cls):
         obj, _ = cls.objects.get_or_create(pk=1)
         return obj
-
 
 
 class Ordered(models.Model):
@@ -128,6 +131,69 @@ class Testimonial(Ordered):
 
     def __str__(self):
         return self.author
+
+
+class Tariff(Ordered):
+    """Sayt yasash tarifi (narx AQSH dollarida)."""
+
+    name = models.CharField("Nomi", max_length=80)
+    tagline = models.CharField("Qisqa tavsif", max_length=200, blank=True)
+    price = models.PositiveIntegerField("Narxi, $", help_text="Chegirma davomidagi narx. Faqat raqam: 199")
+    old_price = models.PositiveIntegerField(
+        "Chegirmasiz narxi, $", null=True, blank=True,
+        help_text="Ixtiyoriy. To'ldirilsa chegirma davomida ustidan chizilgan holda chiqadi, chegirma tugagach shu narx amal qiladi.",
+    )
+    price_note = models.CharField("Narx yonidagi izoh", max_length=80, blank=True, help_text="Masalan: bir martalik to'lov")
+    features = models.TextField("Nimalar kiradi", blank=True, help_text="Har bir qatorga bittadan")
+    limits = models.TextField("Nimalar kirmaydi", blank=True, help_text="Har bir qatorga bittadan")
+    perks = models.TextField("Chegirma bonuslari", blank=True, help_text="Har bir qatorga bittadan. Faqat chegirma davomida ko'rinadi.")
+    is_featured = models.BooleanField(
+        "Asosiy tarif", default=False,
+        help_text="Katta kartada chiqadi, bosh ekrandagi kupon va yon tomondagi soat ham shu tarif narxini ko'rsatadi.",
+    )
+
+    class Meta(Ordered.Meta):
+        verbose_name = "Tarif"
+        verbose_name_plural = "Tariflar"
+
+    def __str__(self):
+        return f"{self.name}: {self.price}$"
+
+    def current_price(self, promo_active):
+        return self.price if promo_active else (self.old_price or self.price)
+
+
+class Promo(models.Model):
+    """Chegirma muddati: bitta yozuv. Tugash vaqti barcha tashrif buyuruvchilar uchun bir xil."""
+
+    enabled = models.BooleanField("Chegirma yoqilgan", default=True)
+    starts_at = models.DateTimeField("Boshlanishi", default=timezone.now, help_text="Chegirmani qaytadan boshlash uchun bugungi sana va vaqtni qo'ying.")
+    days = models.PositiveSmallIntegerField(
+        "Necha kun davom etadi", default=30, validators=[MinValueValidator(1), MaxValueValidator(365)],
+        help_text="Masalan 30 yozsangiz, soat boshlanish vaqtidan 30 kunni orqaga sanaydi.",
+    )
+    hero_text = models.CharField("Kupondagi matn", max_length=90, blank=True, help_text="Bosh ekrandagi kuponda tarif nomi ostida chiqadi.")
+    show_hero = models.BooleanField("Bosh ekrandagi kupon", default=True)
+    show_side = models.BooleanField("Yon tomondagi soat", default=True)
+
+    class Meta:
+        verbose_name = "Chegirma"
+        verbose_name_plural = "Chegirma"
+
+    def __str__(self):
+        return "Chegirma"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @property
+    def ends_at(self):
+        return self.starts_at + timedelta(days=self.days)
+
+    @property
+    def active(self):
+        return self.enabled and self.starts_at <= timezone.now() < self.ends_at
 
 
 class Lead(models.Model):

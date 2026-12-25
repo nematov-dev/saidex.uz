@@ -60,6 +60,8 @@ for l, d in EXTRA.items():
         a, b = k.split(".")
         T[l].setdefault(a, {})[b] = v
     T[l]["contact"].setdefault("hoursV", "")
+for l, d in json.loads((P / "core/content/plans.json").read_text(encoding="utf-8")).items():
+    T[l]["plans"] = d  # tariflar bo'limi faqat Django versiyada bor
 (P / "core/content/texts.json").write_text(json.dumps(T, ensure_ascii=False, indent=1), encoding="utf-8")
 
 # ---------- assets ----------
@@ -190,6 +192,13 @@ s = R(s, "@@SCRIPTS@@", """{{ T|json_script:"saidex-texts" }}
 <script src="{% static 'js/site.js' %}"></script>
 <script src="{% static 'lib/three.min.js' %}"></script>
 <script src="{% static 'js/visit.js' %}"></script>""")
+# Tariflar va chegirma: templates/core/_plans.html, _promo_hero.html, static/css/plans.css, static/js/plans.js (qo'lda yoziladi)
+s = R(s, "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">", "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">\n<link rel=\"stylesheet\" href=\"{% static 'css/plans.css' %}\">")
+s = R(s, "<script src=\"{% static 'js/site.js' %}\"></script>", "<script src=\"{% static 'js/site.js' %}\"></script>\n<script src=\"{% static 'js/plans.js' %}\"></script>")
+s = R(s, '<section class="band" id="jarayon">', '{% if flags.hasPlans %}{% include "core/_plans.html" %}{% endif %}\n<section class="band" id="jarayon">')
+m = re.search(r'      <div class="cons in-a d4">.*?</a></div>\n', s, re.S)
+s = s.replace(m.group(0), m.group(0) + '      {% include "core/_promo_hero.html" %}\n')
+s = R(s, '<li><a href="#tashrif" data-t="nav.visit">', '{% if flags.hasPlans %}<li><a href="#tariflar" data-t="plans.eb">{% t "plans.eb" %}</a></li>{% endif %}<li><a href="#tashrif" data-t="nav.visit">')
 left = [l for l in re.findall(r'data-t="[^"]+"[^>]*>(?!\{%)[^<]+<', s)]
 (P / "templates/core/index.html").write_text("{% load static saidex %}" + s, encoding="utf-8")
 
@@ -263,6 +272,8 @@ SAFE_JS = [
 ]
 for a, b, c in SAFE_JS:
     j = R(j, a, b, count=c)
+j = R(j, "['ishlab-chiqish','dev'],", "['ishlab-chiqish','dev'],...(S.hasPlans?[['tariflar','plans']]:[]),")
+j = R(j, "L.contact.opts.slice(1)).map(o=>", "L.contact.opts.slice(1)).concat(L.plans.items.map(p=>`${p.name} (${p.now})`)).map(o=>")
 (P / "static/js/site.js").write_text(j, encoding="utf-8")
 
 # ---------- visit.js ----------

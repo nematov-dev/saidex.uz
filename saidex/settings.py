@@ -216,6 +216,8 @@ UNFOLD = {
             ]},
             {"title": "Sayt mazmuni", "items": [
                 {"title": "Sayt matnlari", "icon": "translate", "link": reverse_lazy("admin:core_sitetext_changelist")},
+                {"title": "Tariflar", "icon": "sell", "link": reverse_lazy("admin:core_tariff_changelist")},
+                {"title": "Chegirma muddati", "icon": "timer", "link": reverse_lazy("admin:core_promo_change", args=[1])},
                 {"title": "Xizmatlar", "icon": "design_services", "link": reverse_lazy("admin:core_service_changelist")},
                 {"title": "Ish jarayoni", "icon": "timeline", "link": reverse_lazy("admin:core_processstep_changelist")},
                 {"title": "Loyihalar", "icon": "work", "link": reverse_lazy("admin:core_project_changelist")},

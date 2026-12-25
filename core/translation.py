@@ -1,6 +1,6 @@
 from modeltranslation.translator import TranslationOptions, register
 
-from .models import ContactLink, ProcessStep, Product, Project, Service, SiteSettings, SiteText, Testimonial
+from .models import ContactLink, ProcessStep, Product, Project, Promo, Service, SiteSettings, SiteText, Tariff, Testimonial
 
 
 @register(SiteSettings)
@@ -36,6 +36,16 @@ class ServiceTR(TranslationOptions):
 @register(ProcessStep)
 class ProcessStepTR(TranslationOptions):
     fields = ("title", "text", "badge")
+
+
+@register(Tariff)
+class TariffTR(TranslationOptions):
+    fields = ("name", "tagline", "price_note", "features", "limits", "perks")
+
+
+@register(Promo)
+class PromoTR(TranslationOptions):
+    fields = ("hero_text",)
 
 
 @register(SiteText)
