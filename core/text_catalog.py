@@ -15,6 +15,7 @@ SECTIONS = {
     "contact": "Aloqa va forma",
     "foot": "Futer (sahifa osti)",
     "bot": "Chat yordamchi",
+    "nf": "404 sahifa",
 }
 
 LABELS = {
@@ -61,6 +62,8 @@ LABELS = {
     "bot.q": "Tez savollar (mahsulotlar yoqilganda)", "bot.qDev": "1-tez savol (mahsulotlar o'chiq)", "bot.a.prod": "Javob: mahsulotlar",
     "bot.a.price": "Javob: narx", "bot.a.visit": "Javob: 3D ofis", "bot.a.cons": "Javob: konsultatsiya", "bot.a.dev": "Javob: ishlab chiqish",
     "bot.a.def": "Javob: boshqa savollar", "bot.go.visit": "Tugma: 3D ofis", "bot.go.cons": "Tugma: ariza", "bot.go.prod": "Tugma: mahsulotlar",
+    "nf.title": "Brauzer sarlavhasi (title)", "nf.h": "Sarlavha", "nf.p": "Tavsif", "nf.sign": "Eshikdagi yozuv (qisqa)",
+    "nf.home": "Bosh sahifa tugmasi", "nf.contact": "Aloqa tugmasi",
 }
 
 # Bular alohida jadvallarda boshqariladi (Xizmatlar, Ish bosqichlari, Loyihalar, Mahsulotlar)

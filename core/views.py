@@ -5,6 +5,7 @@ import time
 from django.conf import settings
 from django.contrib.sitemaps import Sitemap
 from django.core.cache import cache
+from django.db import DatabaseError
 from django.http import HttpResponse, JsonResponse
 from django.shortcuts import render
 from django.urls import reverse
@@ -13,7 +14,7 @@ from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
 from . import ai, texts
-from .models import ChatLog, Lead, SiteSettings
+from .models import ChatLog, Lead, SiteSettings, SiteText
 from .netutil import client_ip
 from .telegram import notify_lead
 
@@ -230,3 +231,18 @@ class HomeSitemap(Sitemap):
 def csrf_failure(request, reason=""):
     """CSRF xatosi bo'lsa tushunarli sahifa (odatda eski sahifa yoki boshqa manzil sababli)."""
     return render(request, "core/csrf_failure.html", {"reason": reason, "debug": settings.DEBUG}, status=403)
+
+
+def not_found(request, exception=None):
+    """404 sahifa (faqat DEBUG=False da ko'rinadi). So'ralgan manzil sahifada takrorlanmaydi."""
+    if request.path.startswith(("/api/", settings.MEDIA_URL, settings.STATIC_URL)):
+        return HttpResponse("404", status=404, content_type="text/plain")
+    lang = _lang()
+    nf = dict(texts.base_texts()[lang]["nf"])
+    try:
+        for t in SiteText.objects.filter(key__startswith="nf."):
+            nf[t.key[3:]] = getattr(t, f"value_{lang}") or nf.get(t.key[3:], "")
+    except DatabaseError:  # baza ishlamasa ham sahifa ochiladi
+        pass
+    urls = lang_urls()
+    return render(request, "core/404.html", {"lang": lang, "L": {"nf": nf}, "lang_urls": urls, "home": urls[lang]}, status=404)

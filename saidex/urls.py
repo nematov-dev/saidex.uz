@@ -8,6 +8,8 @@ from django.views.static import serve
 
 from core import views
 
+handler404 = "core.views.not_found"
+
 urlpatterns = [
     path(f"{settings.ADMIN_URL}/", admin.site.urls),  # admin panel: /panel/
     path("api/lead/", views.api_lead, name="api_lead"),

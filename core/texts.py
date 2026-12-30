@@ -17,8 +17,11 @@ LANGS = [code for code, _ in settings.LANGUAGES]
 
 @lru_cache(maxsize=1)
 def base_texts():
-    path = Path(__file__).parent / "content" / "texts.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    content = Path(__file__).parent / "content"
+    T = json.loads((content / "texts.json").read_text(encoding="utf-8"))
+    for lang, d in json.loads((content / "notfound.json").read_text(encoding="utf-8")).items():
+        T[lang]["nf"] = d  # 404 sahifa matnlari (texts.json dizayndan qayta yaratiladi, shuning uchun alohida)
+    return T
 
 
 def _tr(obj, field, lang):

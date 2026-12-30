@@ -1,0 +1,35 @@
+{% load static saidex %}<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{% t "nf.title" %} | Saidex</title>
+<meta name="theme-color" content="#13285c">
+<link rel="icon" href="{% static 'img/favicon.ico' %}" sizes="32x32">
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<link rel="stylesheet" href="{% static 'css/mobile.css' %}">
+<link rel="stylesheet" href="{% static 'css/notfound.css' %}">
+</head>
+<body class="nf">
+{% include "core/_text_zoom.html" %}
+<header class="nf-top">
+  <a href="{{ home }}"><img src="{% static 'img/logo.svg' %}" alt="Saidex" height="30"></a>
+  <div class="nf-lang">{% for code, url in lang_urls.items %}<a href="{{ url }}" lang="{{ code }}" hreflang="{{ code }}"{% if code == lang %} aria-current="true"{% endif %}>{{ code|upper }}</a>{% endfor %}</div>
+</header>
+<main class="nf-main">
+  <div class="nf-num" role="img" aria-label="404">
+    <span>4</span>
+    <div class="nf-door"><div class="nf-leaf"><i class="nf-sign">{% t "nf.sign" %}</i><i class="nf-knob"></i></div></div>
+    <span>4</span>
+  </div>
+  <h1>{% t "nf.h" %}</h1>
+  <p>{% t "nf.p" %}</p>
+  <div class="nf-btns"><a class="btn pri" href="{{ home }}">{% t "nf.home" %}</a><a class="btn sec" href="{{ home }}#aloqa">{% t "nf.contact" %}</a></div>
+</main>
+</body>
+</html>

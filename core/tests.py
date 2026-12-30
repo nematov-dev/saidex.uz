@@ -223,3 +223,28 @@ class TariffTests(TestCase):
         self.client.force_login(User.objects.create_superuser("boss", "", "Right-Pass-123"), backend="django.contrib.auth.backends.ModelBackend")
         for path in ("tariff/", f"tariff/{Tariff.objects.first().pk}/change/", "promo/1/change/"):
             self.assertEqual(self.client.get(f"/{settings.ADMIN_URL}/core/{path}").status_code, 200)
+
+
+class NotFoundTests(TestCase):
+    def test_page_in_three_languages(self):
+        for url, text, home in [("/yoq/", "Bunday sahifa topilmadi", 'href="/"'), ("/ru/net/", "Такой страницы нет", 'href="/ru/"'),
+                                ("/en/a/b", "Back to the home page", 'href="/en/"')]:
+            r = self.client.get(url)
+            self.assertContains(r, text, status_code=404)
+            self.assertContains(r, home, status_code=404)
+
+    def test_text_editable_in_admin_and_admin_url_hidden(self):
+        from django.conf import settings
+
+        from .models import SiteText
+
+        t = SiteText.objects.get(key="nf.h")
+        t.value_uz = "Adashdingiz"
+        t.save()
+        r = self.client.get("/yoq-sahifa")
+        self.assertContains(r, "Adashdingiz", status_code=404)
+        self.assertNotContains(r, f"/{settings.ADMIN_URL}", status_code=404)
+
+    def test_api_and_files_get_short_answer(self):
+        r = self.client.get("/api/yoq/")
+        self.assertEqual((r.status_code, r.content), (404, b"404"))

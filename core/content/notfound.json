@@ -1,0 +1,26 @@
+{
+ "uz": {
+  "title": "Sahifa topilmadi",
+  "h": "Bunday sahifa topilmadi",
+  "p": "Manzil noto'g'ri yozilgan yoki sahifa olib tashlangan bo'lishi mumkin.",
+  "sign": "Hech kim yo'q",
+  "home": "Bosh sahifaga qaytish",
+  "contact": "Biz bilan bog'lanish"
+ },
+ "ru": {
+  "title": "Страница не найдена",
+  "h": "Такой страницы нет",
+  "p": "Возможно, в адресе опечатка или страницу удалили.",
+  "sign": "Никого нет",
+  "home": "Вернуться на главную",
+  "contact": "Связаться с нами"
+ },
+ "en": {
+  "title": "Page not found",
+  "h": "This page doesn't exist",
+  "p": "The address may be mistyped, or the page may have been removed.",
+  "sign": "Nobody here",
+  "home": "Back to the home page",
+  "contact": "Contact us"
+ }
+}
