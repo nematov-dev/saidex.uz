@@ -34,7 +34,7 @@ function apply(l){
  if(S.langUrls&&S.langUrls[l]&&location.pathname!==S.langUrls[l])history.replaceState(null,'',S.langUrls[l]+location.hash);
  document.querySelectorAll('[data-t]').forEach(e=>{const v=get(L,e.dataset.t);if(typeof v!=='string')return;if(e.tagName==='H2'){const w=v.split(' ');const n=w.length>3?2:1;e.innerHTML=esc(w.slice(0,-n).join(' '))+' <em class="hl">'+esc(w.slice(-n).join(' '))+'</em>'}else e.textContent=v});
  document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=get(L,e.dataset.tp)||'');
- document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ document.title=L.meta.title;document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
  {const secs=[...(S.hasPlans?[['tariflar','plans']]:[]),['tashrif','visit'],...(PROD?[['mahsulotlar','prod']]:[]),['ishlab-chiqish','dev'],['jarayon','proc'],...(S.hasProjects?[['loyihalar','work']]:[]),...(S.hasReviews?[['fikrlar','rev']]:[]),['aloqa','contact']];
   $('mgrid').innerHTML=`<ol class="mlist"><li><a class="mi" href="#top" style="transition-delay:.04s"><small>01</small><b>${esc(L.nav.home)}</b><span>${esc(L.nav.homeP)}</span><i>→</i></a></li>${secs.map(([id,k],i)=>`<li><a class="mi" href="#${id}" style="transition-delay:${.09+i*.05}s"><small>${String(i+2).padStart(2,'0')}</small><b>${esc(L[k].eb)}</b><span>${esc(L[k].h)}</span><i>→</i></a></li>`).join('')}</ol>
   <div class="mside"><a class="mcard" href="#tashrif"><small>3D</small><h5>${L.visit.h}</h5><p>${L.visit.btn} →</p><svg class="cube" viewBox="0 0 100 100" fill="none" stroke="#8DB4FF" stroke-width="2"><path d="M50 8 88 30v40L50 92 12 70V30z"/><path d="M12 30l38 22 38-22M50 52v40"/></svg></a>
@@ -53,7 +53,7 @@ function apply(l){
  window.dispatchEvent(new CustomEvent('saidex:lang',{detail:l}));
 }
 window.saidexLang=()=>lang;
-document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));
+document.querySelectorAll('.lang [data-l]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apply(b.dataset.l)}));
 {const nav=document.querySelector('nav'),mb=$('mbtn'),sh=$('mshade');const set=o=>{nav.classList.toggle('open',o);sh.classList.toggle('on',o);mb.setAttribute('aria-expanded',o)};
  mb.addEventListener('click',()=>set(!nav.classList.contains('open')));
  document.querySelector('.brand').addEventListener('click',e=>{e.preventDefault();set(false);scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'',location.pathname+location.search)});

@@ -7,7 +7,8 @@ from django.contrib.sitemaps import Sitemap
 from django.core.cache import cache
 from django.db import DatabaseError
 from django.http import HttpResponse, JsonResponse
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import translation
 from django.views.decorators.csrf import csrf_exempt
@@ -24,6 +25,11 @@ def _lang():
     return lang if lang in texts.LANGS else "uz"
 
 
+def absolute(request, path="/"):
+    """Rasmiy manzil: serverda doim SITE_URL, sayt qaysi host bilan ochilganidan qat'i nazar."""
+    return settings.SITE_URL + path if settings.SITE_URL else request.build_absolute_uri(path)
+
+
 def lang_urls():
     urls = {}
     for code in texts.LANGS:
@@ -32,31 +38,36 @@ def lang_urls():
     return urls
 
 
+# Odamlar qidiradigan yozilishlar; oxirgisi domen (Google sayt nomi uchun shuni tavsiya qiladi)
+BRAND_NAMES = ["Saidex IT", "Сайдекс", "saidex.uz"]
 OG_LOCALES = {"uz": "uz_UZ", "ru": "ru_RU", "en": "en_US"}
 
 
 def seo_jsonld(request, L, data, abs_urls, lang):
     """Google uchun tuzilgan ma'lumot: tashkilot, xizmatlar va sayt (JSON-LD)."""
-    base = request.build_absolute_uri("/")
-    logo = request.build_absolute_uri(settings.STATIC_URL + "img/favicon-180.png")
+    base = absolute(request)
+    logo = absolute(request, settings.STATIC_URL + "img/favicon-180.png")
     same = [c.href for c in data["contacts"] if c.href.startswith("http")]
     services = [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": t, "description": d}}
                 for t, d in (L.get("dev", {}).get("items") or [])]
     services += [{"@type": "Offer", "price": p["amount"], "priceCurrency": "USD",
                   "itemOffered": {"@type": "Service", "name": p["name"], "description": p["tag"]}} for p in L["plans"]["items"]]
     org = {
-        "@type": ["Organization", "ProfessionalService"], "@id": base + "#org", "name": "Saidex", "alternateName": "saidex.uz",
-        "url": base, "logo": logo, "image": request.build_absolute_uri(settings.STATIC_URL + "img/og.png"),
+        "@type": ["Organization", "ProfessionalService"], "@id": base + "#org", "name": "Saidex", "alternateName": BRAND_NAMES,
+        "url": base, "logo": logo, "image": absolute(request, settings.STATIC_URL + "img/og.png"),
         "description": L["meta"]["desc"], "keywords": L["meta"].get("kw", ""),
         "address": {"@type": "PostalAddress", "addressLocality": "Tashkent", "addressCountry": "UZ"},
         "areaServed": {"@type": "Country", "name": "Uzbekistan"},
         "knowsAbout": [k.strip() for k in L["meta"].get("kw", "").split(",")[2:14] if k.strip()],
     }
+    phone = next((c.href[4:] for c in data["contacts"] if c.href.startswith("tel:")), "")
+    if phone:
+        org["telephone"] = phone
     if same:
         org["sameAs"] = same
     if services:
         org["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": L.get("dev", {}).get("h", "Services"), "itemListElement": services}
-    site = {"@type": "WebSite", "@id": base + "#site", "url": base, "name": "Saidex", "inLanguage": ["uz", "ru", "en"], "publisher": {"@id": base + "#org"}}
+    site = {"@type": "WebSite", "@id": base + "#site", "url": base, "name": "Saidex", "alternateName": BRAND_NAMES, "inLanguage": ["uz", "ru", "en"], "publisher": {"@id": base + "#org"}}
     page = {"@type": "WebPage", "url": abs_urls[lang], "name": L["meta"]["title"], "description": L["meta"]["desc"],
             "inLanguage": lang, "isPartOf": {"@id": base + "#site"}, "about": {"@id": base + "#org"}}
     out = json.dumps({"@context": "https://schema.org", "@graph": [org, site, page]}, ensure_ascii=False)
@@ -76,7 +87,9 @@ def index(request):
         "footer_contacts": [c for c in data["contacts"] if c.show_in_footer],
         "flags": data["flags"],
         "lang_urls": urls,
-        "abs_urls": {k: request.build_absolute_uri(v) for k, v in urls.items()},
+        "abs_urls": {k: absolute(request, v) for k, v in urls.items()},
+        "site_url": absolute(request, ""),
+        "works": [{"cat": p[0], "title": p[1], "desc": p[2], "img": m["img"]} for p, m in zip(data["T"][lang]["work"].get("items") or [], data["media"]["projects"])],
         "bootstrap": {
             "lang": lang,
             "langUrls": urls,
@@ -227,8 +240,13 @@ def api_chat(request):
 @require_GET
 def robots_txt(request):
     # Admin manzili bu yerda yozilmaydi: robots.txt ni hamma o'qiydi (admin sahifalari o'zi noindex)
-    lines = ["User-agent: *", "Disallow: /api/", f"Sitemap: {request.build_absolute_uri('/sitemap.xml')}"]
+    lines = ["User-agent: *", "Disallow: /api/", f"Sitemap: {absolute(request, '/sitemap.xml')}"]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain")
+
+
+@require_GET
+def favicon(request):
+    return redirect(static("img/favicon.ico"))
 
 
 class HomeSitemap(Sitemap):

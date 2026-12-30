@@ -78,8 +78,8 @@ nav .brand{margin-right:auto}
 nav ul a{text-decoration:none;color:var(--mute);font-weight:500;font-size:calc(15px/var(--tr,1))}
 nav ul a:hover{color:var(--ink)}
 .lang{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
-.lang button{font:600 calc(13px/var(--tz,1)) Onest,sans-serif;color:var(--mute);background:none;border:0;border-radius:7px;min-width:40px;min-height:36px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--s2);color:var(--ink)}
+.lang [data-l]{font:600 calc(13px/var(--tz,1)) Onest,sans-serif;color:var(--mute);background:none;border:0;border-radius:7px;min-width:40px;min-height:36px;cursor:pointer}
+.lang [data-l][aria-pressed=true]{background:var(--s2);color:var(--ink)}
 nav .btn{min-height:42px;padding:0 18px;font-size:calc(15px/var(--tr,1))}
 @media(max-width:1060px){nav ul{display:none}nav .wrap{gap:12px}.brand{margin-right:auto}}
 

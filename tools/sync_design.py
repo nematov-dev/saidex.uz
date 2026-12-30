@@ -131,7 +131,7 @@ EXTRA_CSS = """
 # ---------- index.html -> template + css + js ----------
 s = (D / "index.html").read_text(encoding="utf-8")
 m = re.search(r"<style>\n?(.*?)</style>", s, re.S)
-(P / "static/css/site.css").write_text(fit_fonts(m.group(1) + EXTRA_CSS), encoding="utf-8")
+(P / "static/css/site.css").write_text(fit_fonts(m.group(1) + EXTRA_CSS).replace(".lang button", ".lang [data-l]"), encoding="utf-8")
 s = s.replace(m.group(0), "<link rel=\"stylesheet\" href=\"{% static 'css/site.css' %}\">")
 m = re.search(r'<script src="i18n.js"></script>\n<script>\n(.*?)</script>\n', s, re.S)
 js = m.group(1)
@@ -154,7 +154,7 @@ s = re.sub(r"<title>[^<]*</title>", lambda _: """<title>{% t "meta.title" %}</ti
 <meta property="og:title" content="{% t "meta.title" %}">
 <meta property="og:description" content="{% t "meta.desc" %}">
 <meta property="og:url" content="{{ abs_urls|get_item:lang }}">
-<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
+<meta property="og:image" content="{{ site_url }}{% static 'img/og.png' %}">
 <meta name="keywords" content="{% t "meta.kw" %}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta property="og:site_name" content="Saidex">
@@ -164,8 +164,10 @@ s = re.sub(r"<title>[^<]*</title>", lambda _: """<title>{% t "meta.title" %}</ti
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{% t "meta.title" %}">
 <meta name="twitter:description" content="{% t "meta.desc" %}">
-<meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/og.png' %}">
-<script type="application/ld+json">{{ jsonld|safe }}</script>
+<meta name="twitter:image" content="{{ site_url }}{% static 'img/og.png' %}">
+{% if site.google_verify %}<meta name="google-site-verification" content="{{ site.google_verify }}">
+{% endif %}{% if site.yandex_verify %}<meta name="yandex-verification" content="{{ site.yandex_verify }}">
+{% endif %}<script type="application/ld+json">{{ jsonld|safe }}</script>
 <meta name="theme-color" content="#13285c">""", s, count=1)
 s = R(s, "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">",
       "<link rel=\"icon\" href=\"{% static 'img/favicon.svg' %}\" type=\"image/svg+xml\">\n<link rel=\"icon\" href=\"{% static 'img/favicon.ico' %}\" sizes=\"any\">\n<link rel=\"apple-touch-icon\" href=\"{% static 'img/favicon-180.png' %}\">")
@@ -173,7 +175,7 @@ if '<li><a href="#mahsulotlar" data-t="nav.prod">' in s:  # tepadagi menyu havol
     s = R(s, '<li><a href="#mahsulotlar" data-t="nav.prod">{% t "nav.prod" %}</a></li>',
           '{% if flags.showProducts %}<li><a href="#mahsulotlar" data-t="nav.prod">{% t "nav.prod" %}</a></li>{% endif %}')
 s = R(s, '<button type="button" data-l="uz" aria-pressed="true">UZ</button><button type="button" data-l="ru" aria-pressed="false">RU</button><button type="button" data-l="en" aria-pressed="false">EN</button>',
-      '{% for code, url in lang_urls.items %}<button type="button" data-l="{{ code }}" aria-pressed="{% if code == lang %}true{% else %}false{% endif %}">{{ code|upper }}</button>{% endfor %}')
+      '{% for code, url in lang_urls.items %}<a href="{{ url }}" hreflang="{{ code }}" role="button" data-l="{{ code }}" aria-pressed="{% if code == lang %}true{% else %}false{% endif %}">{{ code|upper }}</a>{% endfor %}')
 s = R(s, '<a class="btn pri" href="#mahsulotlar"><span data-t="hero.b1">{% t "hero.b1" %}</span>',
       '{% if flags.showProducts %}<a class="btn pri" href="#mahsulotlar"><span data-t="hero.b1">{% t "hero.b1" %}</span>{% else %}<a class="btn pri" href="#ishlab-chiqish"><span data-t="hero.b1dev">{% t "hero.b1dev" %}</span>{% endif %}')
 m = re.search(r'<section class="band alt" id="mahsulotlar">.*?</section>\n', s, re.S)
@@ -218,11 +220,30 @@ s = R(s, '<section class="band alt" id="tashrif">', '{% if flags.hasPlans %}{% i
 s = R(s, '<section class="band dev" id="ishlab-chiqish">', '<section class="band{% if flags.hasPlans %} alt{% endif %} dev" id="ishlab-chiqish">')
 s = R(s, '      <h1 class="in-a d1"', '      {% include "core/_promo_hero.html" %}\n      <h1 class="in-a d1"')
 s = R(s, '<li><a href="#tashrif" data-t="nav.visit">', '{% if flags.hasPlans %}<li><a href="#tariflar" data-t="plans.eb">{% t "plans.eb" %}</a></li>{% endif %}<li><a href="#tashrif" data-t="nav.visit">')
+# SEO: ro'yxatlar serverda ham chiqadi (Google JS ishlamasdan o'qiydi), keyin site.js o'rniga to'liq kartalarni qo'yadi
+for a, b in (
+    ('<div class="dlist" id="devs"></div>',
+     '<div class="dlist" id="devs">{% for d in L.dev.items %}<div class="dl"><div><h3>{{ d.0 }}</h3><p>{{ d.1 }}</p></div></div>{% endfor %}</div>'),
+    ('<div class="steps" id="steps"></div>',
+     '<div class="steps" id="steps">{% for s in L.proc.steps %}<div class="step"><div class="n">{{ forloop.counter }}</div><h3>{{ s.0 }}</h3><p>{{ s.1 }}</p><small>{{ s.2 }}</small></div>{% endfor %}</div>'),
+    ('<div class="wgrid" id="works"></div>',
+     '<div class="wgrid" id="works">{% for w in works %}<article class="wk"><div class="shot">{% if w.img %}<img src="{{ w.img }}" alt="{{ w.title }}" loading="lazy" style="width:100%;height:100%;object-fit:cover">{% endif %}</div><div class="tx"><span class="tag">{{ w.cat }}</span><h3>{{ w.title }}</h3><p>{{ w.desc }}</p></div></article>{% endfor %}</div>'),
+    ('<div class="rgrid" id="reviews"></div>',
+     '<div class="rgrid" id="reviews">{% for r in L.rev.items %}<figure class="q"><blockquote>{{ r.0 }}</blockquote><figcaption class="who"><div><b>{{ r.1 }}</b><span>{{ r.2 }}</span></div></figcaption></figure>{% endfor %}</div>'),
+    ('<ul id="fs"></ul>',
+     '<ul id="fs">{% if not flags.showProducts %}{% for d in L.dev.items %}<li><a href="#ishlab-chiqish">{{ d.0 }}</a></li>{% endfor %}{% endif %}</ul>'),
+):
+    s = R(s, a, b)
 left = [l for l in re.findall(r'data-t="[^"]+"[^>]*>(?!\{%)[^<]+<', s)]
 (P / "templates/core/index.html").write_text("{% load static saidex %}" + s, encoding="utf-8")
 
 # ---------- site.js ----------
 j = js
+# til tugmalari haqiqiy havola: Google /ru/ va /en/ ni topadi, odam uchun esa sahifa yangilanmasdan almashadi
+j = R(j, "document.querySelectorAll('.lang button').forEach(b=>b.setAttribute(",
+      "document.title=L.meta.title;document.querySelectorAll('.lang [data-l]').forEach(b=>b.setAttribute(")
+j = R(j, "document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>apply(b.dataset.l)));",
+      "document.querySelectorAll('.lang [data-l]').forEach(b=>b.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();apply(b.dataset.l)}));")
 j = R(j, "const ic=[", "// Saidex sayti: window.T (matnlar) va window.SAIDEX (sozlamalar) shablondan keladi.\nconst S=window.SAIDEX||{},ST=S.static||'/static/',PROD=!!S.showProducts;\nconst svc=(S.media&&S.media.services)||[],kindOf=i=>((svc[i]&&svc[i].kind)||i%4+1)-1;\nconst esc=v=>String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\nconst ic=[")
 j = R(j, "const $=id=>document.getElementById(id);", """const $=id=>document.getElementById(id);
 const csrf=()=>(document.cookie.match(/(?:^|; )csrftoken=([^;]+)/)||[])[1]||(document.querySelector('[name=csrfmiddlewaretoken]')||{}).value||'';

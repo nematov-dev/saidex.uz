@@ -1,3 +1,4 @@
+import re
 from datetime import timedelta
 
 from django.core.validators import MaxValueValidator, MinValueValidator
@@ -48,6 +49,8 @@ class SiteSettings(models.Model):
         default=False,
         help_text="Yoqilsa saytda va 3D ofisda mahsulotlar bo'limi chiqadi.",
     )
+    google_verify = models.CharField("Google Search Console kodi", max_length=300, blank=True, help_text="\"HTML teg\" usulidagi kod yoki tegning o'zi. Saqlangach Search Console'da \"Tasdiqlash\" bosiladi.")
+    yandex_verify = models.CharField("Yandex Webmaster kodi", max_length=300, blank=True, help_text="\"Meta teg\" usulidagi kod yoki tegning o'zi.")
 
     class Meta:
         verbose_name = "Sayt sozlamalari"
@@ -58,6 +61,9 @@ class SiteSettings(models.Model):
 
     def save(self, *args, **kwargs):
         self.pk = 1
+        for f in ("google_verify", "yandex_verify"):  # butun <meta ...> teg qo'yilsa, ichidan faqat kod olinadi
+            m = re.search(r"""content=["']([^"']+)""", getattr(self, f))
+            setattr(self, f, (m.group(1) if m else getattr(self, f)).strip())
         super().save(*args, **kwargs)
 
     @classmethod

@@ -33,6 +33,9 @@ if DEBUG:
     ALLOWED_HOSTS = ["*"]
     CSRF_TRUSTED_ORIGINS += [f"{s}://{h}:{p}" for s in ("http", "https") for h in ("localhost", "127.0.0.1", "0.0.0.0") for p in (8000, 8001, 8080, 3000, 5000)]
     CSRF_TRUSTED_ORIGINS += ["http://localhost", "http://127.0.0.1"]
+# Saytning yagona rasmiy manzili: canonical, sitemap va robots.txt shundan yasaladi, www. ham shunga yo'naltiriladi.
+# DEBUG da bo'sh: kompyuterda ochilgan manzil ishlatiladi.
+SITE_URL = "" if DEBUG else f"https://{os.environ.get('DOMAIN') or 'saidex.uz'}"
 CSRF_FAILURE_VIEW = "core.views.csrf_failure"
 
 INSTALLED_APPS = [
@@ -50,6 +53,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "core.middleware.CanonicalHostMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",

@@ -1,3 +1,23 @@
+from urllib.parse import urlsplit
+
+from django.conf import settings
+from django.http import HttpResponsePermanentRedirect
+
+
+class CanonicalHostMiddleware:
+    """www.saidex.uz -> saidex.uz (301): Google bitta saytni ikkita nusxa deb hisoblamasligi uchun."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if settings.SITE_URL and request.method in ("GET", "HEAD"):
+            host = request.META.get("HTTP_HOST", "").split(":")[0].lower()
+            if host == "www." + urlsplit(settings.SITE_URL).hostname:
+                return HttpResponsePermanentRedirect(settings.SITE_URL + request.get_full_path())
+        return self.get_response(request)
+
+
 class SecurityHeadersMiddleware:
     """Qo'shimcha xavfsizlik sarlavhalari.
 

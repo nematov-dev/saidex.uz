@@ -57,6 +57,7 @@ class SiteSettingsAdmin(TrAdmin):
         ("Bo'limlar", {"fields": ("show_products",), "description": "\"Tayyor mahsulotlar\" hali tayyor emas, shuning uchun o'chiq."}),
         ("AI chatbot (Gemini)", {"fields": ("ai_enabled", "ai_notes"), "description": "API kalit serverdagi .env faylida (GEMINI_API_KEY). Limitlar: bitta foydalanuvchi 10 daqiqada 15 ta, kuniga 60 ta savol."}),
         ("Aloqa bo'limi", {"fields": ("address", "work_hours"), "description": "Telefon, Telegram, Instagram: chapdagi \"Aloqa kanallari\" bo'limida."}),
+        ("Google va Yandex qidiruvi", {"fields": ("google_verify", "yandex_verify"), "description": "Sayt egasi ekaningizni tasdiqlash uchun."}),
     )
 
     def has_add_permission(self, request):

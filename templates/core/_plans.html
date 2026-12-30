@@ -3,6 +3,6 @@
   <div class="wrap">
     <div class="head"><div><span class="eb" data-t="plans.eb">{% t "plans.eb" %}</span><h2 data-t="plans.h">{% t "plans.h" h2=1 %}</h2></div><p data-t="plans.p">{% t "plans.p" %}</p></div>
     {% if bootstrap.promo %}<div class="pclock" id="pclock"><div data-dial></div><p data-t="plans.timer">{% t "plans.timer" %}</p><div class="pdig" data-clock="full" role="timer"></div></div>{% endif %}
-    <div class="plgrid" id="plgrid"></div>
+    <div class="plgrid" id="plgrid">{% for p in L.plans.items %}<article class="pl{% if p.main %} main{% endif %}"><h3>{{ p.name }}</h3><p class="pl-tag">{{ p.tag }}</p><div class="pl-price"><b>{{ p.now }}</b>{% if p.note %}<span>{{ p.note }}</span>{% endif %}</div><ul class="pl-yes">{% for f in p.features %}<li>{{ f }}</li>{% endfor %}</ul></article>{% endfor %}</div>
   </div>
 </section>

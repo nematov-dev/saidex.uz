@@ -327,3 +327,41 @@ class AnalyticsTests(TestCase):
         self.assertContains(self.client.get(reverse("admin:core_lead_change", args=[lead.pk])), "Instagram reklama, kampaniya: yangi-yil")
         self.assertEqual(self.client.get(reverse("admin:core_visit_changelist")).status_code, 200)
         self.assertEqual(self.client.get(reverse("admin:core_visit_change", args=[Visit.objects.get().pk])).status_code, 200)
+
+
+class SeoTests(TestCase):
+    def test_lists_rendered_without_js(self):
+        from .models import Project, Testimonial
+
+        Project.objects.create(category="Veb-sayt", title="Test loyiha", description="Loyiha tavsifi")
+        Testimonial.objects.create(quote="Zo'r", author="Ali Valiyev", role="Direktor")
+        html = self.client.get("/").content.decode().split('id="saidex-texts"')[0].split("<body>")[1]
+        for text in ("Test loyiha", "Loyiha tavsifi", "Ali Valiyev", "Telegram botlar", 'class="step"', 'class="pl main"', 'href="/ru/" hreflang="ru"', 'href="/en/" hreflang="en"'):
+            self.assertIn(text, html)
+
+    def test_canonical_is_fixed_and_www_redirects(self):
+        with self.settings(ALLOWED_HOSTS=["*"]):
+            r = self.client.get("/ru/", headers={"host": "boshqa.uz"})
+            self.assertContains(r, '<link rel="canonical" href="https://saidex.uz/ru/">')
+            r = self.client.get("/ru/?utm_source=ig", headers={"host": "www.saidex.uz"})
+            self.assertEqual((r.status_code, r["Location"]), (301, "https://saidex.uz/ru/?utm_source=ig"))
+        self.assertContains(self.client.get("/robots.txt"), "Sitemap: https://saidex.uz/sitemap.xml")
+
+    def test_favicon(self):
+        self.assertEqual(self.client.get("/favicon.ico").status_code, 302)
+
+    def test_verification_codes(self):
+        self.assertNotContains(self.client.get("/"), "site-verification")
+        s = SiteSettings.load()
+        s.google_verify = '<meta name="google-site-verification" content="AbC_123" />'
+        s.save()
+        self.assertContains(self.client.get("/"), '<meta name="google-site-verification" content="AbC_123">')
+
+    def test_jsonld(self):
+        import json as j
+        import re
+
+        raw = re.search(r'ld\+json">(.*?)</script>', self.client.get("/").content.decode(), re.S).group(1)
+        org, site, _ = j.loads(raw)["@graph"]
+        self.assertEqual((site["name"], site["alternateName"][-1], site["url"]), ("Saidex", "saidex.uz", "https://saidex.uz/"))
+        self.assertEqual(org["url"], "https://saidex.uz/")

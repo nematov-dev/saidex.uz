@@ -1,3 +1,5 @@
+/* til havolalari (oldin <button> edi) */
+.lang a{display:grid;place-items:center;text-decoration:none}
 /* Telefon uchun moslash. Shrift kattalashtirilishini o'lchash: templates/core/_text_zoom.html */
 .tzp{position:absolute;visibility:hidden;font-size:100px;line-height:1}
 body{overflow-wrap:break-word}
@@ -34,7 +36,7 @@ footer li{hyphens:auto}
 .cb-win{height:min(520px,calc(100dvh - 120px))}
 }
 @media(max-width:350px){
-nav .wrap{gap:8px}.lang button{min-width:34px}
+nav .wrap{gap:8px}.lang [data-l]{min-width:34px}
 .cpn-stub,.cpn-body{padding:11px}
 .pside-tx b{max-width:120px}
 }
