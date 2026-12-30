@@ -248,3 +248,82 @@ class NotFoundTests(TestCase):
     def test_api_and_files_get_short_answer(self):
         r = self.client.get("/api/yoq/")
         self.assertEqual((r.status_code, r.content), (404, b"404"))
+
+
+UA_IG = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/22B83 Instagram 380.0.0.28.104"
+UA_PC = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+
+
+class AnalyticsTests(TestCase):
+    KEY = "a" * 32
+
+    def stat(self, ua=UA_IG, **kw):
+        d = {"k": self.KEY, "v": "b" * 32, "q": "", "r": "", "t": 5, "s": {"top": 5}, "a": {}, "l": "uz", **{k: v for k, v in kw.items() if not k.startswith("HTTP_")}}
+        return self.client.post("/api/stat/", d, content_type="application/json", HTTP_USER_AGENT=ua, **{k: v for k, v in kw.items() if k.startswith("HTTP_")})
+
+    def test_sources(self):
+        from .analytics import detect_source
+
+        cases = [
+            (("?utm_source=instagram&utm_medium=target&utm_campaign=r1", "https://l.instagram.com/", UA_IG), ("instagram", "ad", "r1", "")),
+            (("?utm_source=ig&utm_medium=paid", "", UA_PC), ("instagram", "ad", "", "")),
+            (("?utm_source=instagram&utm_medium=profil", "", UA_IG), ("instagram", "bio", "", "")),
+            (("?utm_source=ig&utm_medium=social&utm_content=link_in_bio", "", UA_IG), ("instagram", "bio", "", "link_in_bio")),
+            (("?fbclid=x", "", UA_IG), ("instagram", "", "", "")),
+            (("?fbclid=x", "", UA_PC), ("meta", "", "", "")),
+            (("", "https://www.google.com/", UA_PC), ("google", "", "", "")),
+            (("", "android-app://org.telegram.messenger/", UA_PC), ("telegram", "", "", "")),
+            (("", "https://kun.uz/news", UA_PC), ("kun.uz", "", "", "")),
+            (("", "https://saidex.uz/ru/", UA_PC), ("direct", "", "", "")),
+            (("", "", UA_PC), ("direct", "", "", "")),
+        ]
+        for args, want in cases:
+            self.assertEqual(detect_source(*args, "www.saidex.uz"), want, args)
+
+    def test_record_and_merge(self):
+        from .models import Visit
+
+        self.stat(q="?utm_source=instagram&utm_medium=target", HTTP_CF_IPCOUNTRY="UZ")
+        self.stat(t=40, s={"top": 10, "tariflar": 30, "begona": 9}, a={"visit3d": 1, "<b>": 1, "plan:Start": 1})
+        self.stat(t=7, s={"top": 6})  # kechikkan so'rov kamaytirmaydi
+        v = Visit.objects.get()
+        self.assertEqual((v.source, v.kind, v.country, v.device, v.seconds), ("instagram", "ad", "UZ", "mobile", 40))
+        self.assertEqual(v.sections, {"top": 10, "tariflar": 30})
+        self.assertEqual(v.actions, {"visit3d": 1, "plan:Start": 1})
+
+    def test_ignored(self):
+        from django.contrib.auth.models import User
+
+        from .models import Visit
+
+        self.stat(ua="Mozilla/5.0 (compatible; Googlebot/2.1)")
+        self.stat(k="yomon kalit")
+        with self.settings(ALLOWED_HOSTS=["saidex.uz", "testserver"]):
+            self.stat(HTTP_ORIGIN="https://boshqa.uz")
+        self.client.post("/api/stat/", "[1]", content_type="application/json", HTTP_USER_AGENT=UA_PC)
+        self.client.force_login(User.objects.create_superuser("adm", password="x"))
+        self.stat()
+        self.assertEqual(Visit.objects.count(), 0)
+
+    def test_lead_link_and_page(self):
+        from django.contrib.auth.models import User
+        from django.urls import reverse
+
+        from .models import Visit
+
+        self.stat(q="?utm_source=instagram&utm_medium=target&utm_campaign=yangi-yil")
+        self.client.cookies["sx_v"] = self.KEY
+        self.client.post("/api/lead/", {"name": "Ali", "contact": "+998901234567"}, content_type="application/json")
+        lead = Lead.objects.get()
+        self.assertEqual(Visit.objects.get().lead, lead)
+        url = reverse("admin:core_visit_analytics")
+        self.assertEqual(self.client.get(url).status_code, 302)  # kirmaganlarga yopiq
+        self.client.force_login(User.objects.create_superuser("adm", password="x"))
+        for q in ("", "?davr=bugun", "?davr=30&manba=instagram|ad", "?davr=kecha", "?davr=xato&manba=x"):
+            self.assertEqual(self.client.get(url + q).status_code, 200, q)
+        r = self.client.get(url)
+        self.assertContains(r, "Instagram reklama")
+        self.assertContains(r, "yangi-yil")
+        self.assertContains(self.client.get(reverse("admin:core_lead_change", args=[lead.pk])), "Instagram reklama, kampaniya: yangi-yil")
+        self.assertEqual(self.client.get(reverse("admin:core_visit_changelist")).status_code, 200)
+        self.assertEqual(self.client.get(reverse("admin:core_visit_change", args=[Visit.objects.get().pk])).status_code, 200)

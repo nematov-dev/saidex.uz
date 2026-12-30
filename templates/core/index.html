@@ -188,6 +188,7 @@
 {{ T|json_script:"saidex-texts" }}
 {{ bootstrap|json_script:"saidex-data" }}
 <script>window.T=JSON.parse(document.getElementById('saidex-texts').textContent);window.SAIDEX=JSON.parse(document.getElementById('saidex-data').textContent);</script>
+<script src="{% static 'js/stats.js' %}"></script>
 <script src="{% static 'js/site.js' %}"></script>
 <script src="{% static 'js/plans.js' %}"></script>
 <script src="{% static 'lib/three.min.js' %}"></script>

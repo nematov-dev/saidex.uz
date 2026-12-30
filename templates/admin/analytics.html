@@ -1,0 +1,123 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block title %}Analitika | Saidex admin{% endblock %}
+{% block content %}
+<style>
+.an{--c:#fff;--b:#e3e7f0;--t:#13203f;--m:#5d6885;--bar:#3d6bff;--soft:#e4ebff;--grid:#eceff6;display:flex;flex-direction:column;gap:16px;color:var(--t);font-size:14px;line-height:1.45}
+.dark .an{--c:#10182c;--b:#26314d;--t:#eef2fc;--m:#9aa6c4;--bar:#5a82ff;--soft:#1e2c55;--grid:#1d2740}
+.an *{box-sizing:border-box}
+.an .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.an .chip{padding:7px 14px;border:1px solid var(--b);border-radius:9px;background:var(--c);color:var(--t);font-weight:500;text-decoration:none}
+.an .chip:hover{border-color:var(--bar)}
+.an .chip.on{background:#2753e8;border-color:#2753e8;color:#fff}
+.an .online{margin-left:auto;color:var(--m)}.an .online b{color:var(--t)}
+.an .card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:20px;min-width:0}
+.an h2{font-size:15px;font-weight:600;margin:0 0 4px}.an .note{color:var(--m);font-size:13px;margin:0 0 14px}
+.an .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.an .stats .card{padding:16px 18px}.an .stats span{color:var(--m);font-size:13px;display:block}.an .stats b{display:block;font-size:25px;font-weight:600;line-height:1.25;margin:4px 0 2px}
+.an .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.an .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:1000px){.an .two,.an .three{grid-template-columns:minmax(0,1fr)}.an .online{margin-left:0;width:100%}}
+.an .plot{display:flex;align-items:flex-end;gap:2px;height:180px;border-bottom:1px solid var(--b);margin-top:26px}
+.an .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;min-width:0}
+.an .col i{display:block;width:100%;max-width:44px;background:var(--bar);border-radius:4px 4px 0 0}
+.an .col:hover{background:var(--grid)}
+.an .col em{font-style:normal;font-size:12px;font-weight:600;margin-bottom:4px}
+.an .col span{display:none;position:absolute;top:-24px;left:50%;transform:translateX(-50%);background:var(--t);color:var(--c);font-size:12px;padding:3px 9px;border-radius:6px;white-space:nowrap;z-index:3}
+.an .col:first-child span{left:0;transform:none}.an .col:last-child span{left:auto;right:0;transform:none}
+.an .col:hover span{display:block}
+.an .axis{display:flex;gap:2px;margin-top:6px;color:var(--m);font-size:12px}.an .axis div{flex:1;min-width:0;text-align:center;white-space:nowrap;overflow:visible;display:flex;justify-content:center}
+.an .scroll{overflow-x:auto}
+.an table{width:100%;border-collapse:collapse}.an th{color:var(--m);font-weight:500;font-size:13px;text-align:left;padding:8px 12px 8px 0;white-space:nowrap}
+.an td{border-top:1px solid var(--b);padding:10px 12px 10px 0;vertical-align:top}.an .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.an td a{color:inherit;font-weight:600;text-decoration:none}.an td a:hover{text-decoration:underline}.an tr.on td{background:var(--soft)}
+.an .meter{height:6px;border-radius:3px;background:var(--soft);margin-top:6px;overflow:hidden}.an .meter i{display:block;height:100%;background:var(--bar);border-radius:3px}
+.an .row{padding:8px 0}.an .row>div:first-child{display:flex;justify-content:space-between;gap:12px}.an .row small{color:var(--m);font-size:13px;white-space:nowrap}
+.an .sub{color:var(--m);font-size:13px}.an .nw{white-space:nowrap}
+.an .links{display:grid;gap:10px}.an .lk{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.an .lk label{width:150px;font-weight:500}
+.an .lk input{flex:1;min-width:220px;border:1px solid var(--b);border-radius:8px;background:transparent;color:var(--t);padding:8px 11px;font-size:13px}
+.an .lk button{padding:8px 14px;border-radius:8px;background:#2753e8;color:#fff;font-weight:500;cursor:pointer}
+.an .more{display:inline-block;margin-top:12px;color:var(--bar);font-weight:500}
+</style>
+<div class="an">
+  <div class="top">
+    {% for p in periods %}<a class="chip{% if p.on %} on{% endif %}" href="{{ p.url }}">{{ p.label }}</a>{% endfor %}
+    {% if chosen %}<a class="chip on" href="{{ clear_url }}" title="Filtrni olib tashlash">{{ chosen }} ×</a>{% endif %}
+    <div class="online">Hozir saytda: <b>{{ online }}</b></div>
+  </div>
+
+  <div class="stats">
+    {% for s in stats %}<div class="card"><span>{{ s.title }}</span><b>{{ s.value }}</b><span>{{ s.hint }}</span></div>{% endfor %}
+  </div>
+
+  <div class="card">
+    <h2>{{ chart_title }}</h2>
+    {% if peak %}
+    <div class="plot">{% for c in chart %}<div class="col">{% if c.show and c.n %}<em>{{ c.n }}</em>{% endif %}<i style="height:{{ c.h|stringformat:'s' }}%"></i><span>{{ c.label }}: {{ c.n }} kishi</span></div>{% endfor %}</div>
+    <div class="axis">{% for c in chart %}<div>{% if c.tick %}{{ c.label }}{% endif %}</div>{% endfor %}</div>
+    {% else %}<p class="note">Bu davrda hali tashrif yo'q.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Qayerdan kelishgan</h2><p class="note">Qatorni bossangiz, butun sahifa faqat shu manba bo'yicha chiqadi.</p>
+    {% if sources %}
+    <div class="scroll"><table>
+      <thead><tr><th style="width:44%">Manba</th><th class="num">Odamlar</th><th class="num">Tashriflar</th><th class="num">O'rtacha vaqt</th><th class="num">Arizalar</th></tr></thead>
+      <tbody>{% for s in sources %}<tr{% if s.on %} class="on"{% endif %}><td><a href="{{ s.url }}">{{ s.label }}</a><div class="meter"><i style="width:{{ s.w }}%"></i></div></td><td class="num">{{ s.people }}</td><td class="num">{{ s.visits }}</td><td class="num">{{ s.avg }}</td><td class="num">{{ s.leads }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="note">Hali ma'lumot yo'q.</p>{% endif %}
+  </div>
+
+  {% if campaigns %}
+  <div class="card">
+    <h2>Reklama kampaniyalari</h2>
+    <div class="scroll"><table>
+      <thead><tr><th>Kampaniya</th><th>E'lon</th><th>Manba</th><th class="num">Odamlar</th><th class="num">Arizalar</th></tr></thead>
+      <tbody>{% for c in campaigns %}<tr><td>{{ c.name }}</td><td>{{ c.ad|default:"-" }}</td><td>{{ c.source }}</td><td class="num">{{ c.people }}</td><td class="num">{{ c.leads }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </div>
+  {% endif %}
+
+  <div class="two">
+    <div class="card">
+      <h2>Qayerlarni ko'rishgan</h2><p class="note">Bo'limgacha yetib borganlar ulushi va u yerda o'rtacha turgan vaqti.</p>
+      {% for s in sections %}<div class="row"><div><span>{{ s.label }}</span><small>{{ s.pct }}% · {{ s.avg }}</small></div><div class="meter"><i style="width:{{ s.pct }}%"></i></div></div>{% empty %}<p class="note">Hali ma'lumot yo'q.</p>{% endfor %}
+    </div>
+    <div class="card">
+      <h2>Nima qilishgan</h2><p class="note">Shu harakatni qilgan odamlar soni.</p>
+      {% for a in actions %}<div class="row"><div><span>{{ a.label }}</span><small>{{ a.n }} kishi · {{ a.pct }}%</small></div><div class="meter"><i style="width:{{ a.pct }}%"></i></div></div>{% empty %}<p class="note">Hali ma'lumot yo'q.</p>{% endfor %}
+    </div>
+  </div>
+
+  <div class="three">
+    <div class="card"><h2>Joylashuv</h2>{% for a in places %}<div class="row"><div><span>{{ a.label }}</span><small>{{ a.n }} · {{ a.pct }}%</small></div><div class="meter"><i style="width:{{ a.pct }}%"></i></div></div>{% empty %}<p class="note">Hali ma'lumot yo'q.</p>{% endfor %}</div>
+    <div class="card"><h2>Qurilma</h2>{% for a in devices %}<div class="row"><div><span>{{ a.label }}</span><small>{{ a.n }} · {{ a.pct }}%</small></div><div class="meter"><i style="width:{{ a.pct }}%"></i></div></div>{% empty %}<p class="note">Hali ma'lumot yo'q.</p>{% endfor %}</div>
+    <div class="card"><h2>Sayt tili</h2>{% for a in langs %}<div class="row"><div><span>{{ a.label }}</span><small>{{ a.n }} · {{ a.pct }}%</small></div><div class="meter"><i style="width:{{ a.pct }}%"></i></div></div>{% empty %}<p class="note">Hali ma'lumot yo'q.</p>{% endfor %}</div>
+  </div>
+
+  <div class="card">
+    <h2>So'nggi tashriflar</h2><p class="note">Mehmonning ismi faqat ariza qoldirsa ma'lum bo'ladi.</p>
+    {% if recent %}
+    <div class="scroll"><table style="min-width:860px">
+      <thead><tr><th>Vaqti</th><th>Kim</th><th>Manba</th><th>Joyi</th><th>Turdi</th><th style="width:38%">Nimalarni ko'rdi</th></tr></thead>
+      <tbody>{% for r in recent %}<tr>
+        <td class="nw">{{ r.v.created_at|date:"d.m H:i" }}</td>
+        <td><a href="{% url 'admin:core_visit_change' r.v.pk %}">{{ r.who }}</a>{% if r.v.lead_id %}<div class="sub">Ariza qoldirgan</div>{% endif %}</td>
+        <td>{{ r.source }}{% if r.v.campaign %}<div class="sub">{{ r.v.campaign }}</div>{% endif %}</td>
+        <td>{{ r.place }}<div class="sub">{{ r.device }}</div></td><td class="nw">{{ r.time }}</td>
+        <td>{{ r.path|default:"-" }}{% if r.acts %}<div class="sub">{{ r.acts }}</div>{% endif %}</td></tr>{% endfor %}</tbody>
+    </table></div>
+    <a class="more" href="{% url 'admin:core_visit_changelist' %}">Hamma tashriflar →</a>
+    {% else %}<p class="note">Hali tashrif yo'q.</p>{% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Instagram uchun havolalar</h2><p class="note">Reklamaga shu havolani qo'ysangiz, reklamadan kelganlar alohida hisoblanadi. Belgisiz havoladan kelganlar oddiy "Instagram" bo'lib chiqadi. Har bir reklama uchun oxiridagi "reklama1" ni o'zgartirsangiz, ular ham bir-biridan ajraladi.</p>
+    <div class="links">
+      <div class="lk"><label for="l1">Reklama uchun</label><input id="l1" readonly value="{{ ad_link }}"><button type="button" data-copy="l1">Nusxalash</button></div>
+      <div class="lk"><label for="l2">Profil (bio) uchun</label><input id="l2" readonly value="{{ bio_link }}"><button type="button" data-copy="l2">Nusxalash</button></div>
+    </div>
+  </div>
+  <p class="sub">{% if since %}Hisob {{ since|date:"d.m.Y" }} dan boshlangan. {% endif %}Admin panelga kirilgan brauzerdan ochilgan tashriflar va botlar hisoblanmaydi.</p>
+</div>
+<script>document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.copy);i.select();(navigator.clipboard?navigator.clipboard.writeText(i.value):Promise.reject()).catch(()=>document.execCommand('copy')).then(()=>{b.textContent='Nusxalandi';setTimeout(()=>b.textContent='Nusxalash',1500)})}))</script>
+{% endblock %}

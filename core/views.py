@@ -13,7 +13,7 @@ from django.utils import translation
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_GET, require_POST
 
-from . import ai, texts
+from . import ai, analytics, texts
 from .models import ChatLog, Lead, SiteSettings, SiteText
 from .netutil import client_ip
 from .telegram import notify_lead
@@ -81,7 +81,7 @@ def index(request):
             "lang": lang,
             "langUrls": urls,
             "static": settings.STATIC_URL,
-            "api": {"lead": reverse("api_lead"), "chat": reverse("api_chat")},
+            "api": {"lead": reverse("api_lead"), "chat": reverse("api_chat"), "stat": reverse("api_stat")},
             "media": data["media"],
             # tugash vaqti serverdan: soat foydalanuvchi kompyuteridagi noto'g'ri vaqtga bog'liq bo'lmaydi
             "promo": promo and {
@@ -159,8 +159,25 @@ def api_lead(request):
         lang=lang,
         ip=_client_ip(request),
     )
+    analytics.link_lead(request, lead)
     notify_lead(lead)
     return JsonResponse({"ok": True})
+
+
+@csrf_exempt  # sendBeacon sarlavha qo'sha olmaydi; himoya: Origin tekshiruvi va yangi yozuvlar chegarasi
+@require_POST
+def api_stat(request):
+    """Tashrif ma'lumoti (static/js/stats.js). Har doim bo'sh javob: sayt ishiga ta'sir qilmaydi."""
+    done = HttpResponse(status=204)
+    if _foreign_origin(request) or int(request.META.get("CONTENT_LENGTH") or 0) > 8192:
+        return done
+    if analytics.is_bot(request.META.get("HTTP_USER_AGENT", "")) or request.user.is_staff:
+        return done
+    d = _payload(request)
+    if isinstance(d, dict):
+        # mobil operatorlarda ko'p odam bitta IP dan kiradi, shuning uchun chegara keng
+        analytics.record(request, d, lambda: not _rate_limited(request, "stat", 200, 600))
+    return done
 
 
 INTENTS = [

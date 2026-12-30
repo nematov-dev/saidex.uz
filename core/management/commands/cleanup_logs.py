@@ -4,7 +4,7 @@ from datetime import timedelta
 from django.core.management.base import BaseCommand
 from django.utils import timezone
 
-from core.models import ChatLog
+from core.models import ChatLog, Visit
 
 
 class Command(BaseCommand):
@@ -15,6 +15,7 @@ class Command(BaseCommand):
 
     def handle(self, *args, days, **opts):
         n, _ = ChatLog.objects.filter(created_at__lt=timezone.now() - timedelta(days=days)).delete()
+        Visit.objects.filter(created_at__lt=timezone.now() - timedelta(days=365)).delete()
         m = 0
         try:
             from axes.models import AccessLog

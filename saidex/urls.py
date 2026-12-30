@@ -14,6 +14,7 @@ urlpatterns = [
     path(f"{settings.ADMIN_URL}/", admin.site.urls),  # admin panel: /panel/
     path("api/lead/", views.api_lead, name="api_lead"),
     path("api/chat/", views.api_chat, name="api_chat"),
+    path("api/stat/", views.api_stat, name="api_stat"),
     path("robots.txt", views.robots_txt),
     path("sitemap.xml", sitemap, {"sitemaps": {"home": views.HomeSitemap}}, name="sitemap"),
 ]

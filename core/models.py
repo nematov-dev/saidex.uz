@@ -344,3 +344,41 @@ class SiteText(models.Model):
 
     def __str__(self):
         return self.label
+
+
+class Visit(models.Model):
+    """Saytga bitta tashrif. static/js/stats.js yuboradi, hisobot: admin > Analitika. IP manzil saqlanmaydi."""
+
+    key = models.CharField(max_length=36, unique=True, editable=False)
+    visitor = models.CharField("Mehmon", max_length=36, db_index=True, editable=False)
+    created_at = models.DateTimeField("Kirgan vaqti", default=timezone.now, db_index=True)
+    last_seen = models.DateTimeField("Oxirgi faollik", default=timezone.now, db_index=True)
+    source = models.CharField("Manba", max_length=40, default="direct")
+    kind = models.CharField("Manba turi", max_length=5, blank=True, choices=[("ad", "Reklama"), ("bio", "Profil havolasi")])
+    campaign = models.CharField("Kampaniya", max_length=100, blank=True)
+    ad = models.CharField("E'lon", max_length=100, blank=True)
+    referrer = models.CharField("Qaysi sahifadan", max_length=200, blank=True)
+    device = models.CharField("Qurilma", max_length=10, blank=True)
+    os = models.CharField("Tizim", max_length=20, blank=True)
+    browser = models.CharField("Brauzer", max_length=30, blank=True)
+    country = models.CharField("Davlat", max_length=2, blank=True)
+    city = models.CharField("Shahar", max_length=80, blank=True)
+    lang = models.CharField("Til", max_length=5, blank=True)
+    seconds = models.PositiveIntegerField("Faol vaqt (soniya)", default=0)
+    scroll = models.PositiveSmallIntegerField("Sahifaning necha foizini ko'rdi", default=0)
+    sections = models.JSONField("Bo'limlar", default=dict, blank=True)
+    actions = models.JSONField("Harakatlar", default=dict, blank=True)
+    lead = models.ForeignKey(Lead, verbose_name="Ariza", null=True, blank=True, on_delete=models.SET_NULL, related_name="visits")
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "Tashrif"
+        verbose_name_plural = "Tashriflar"
+
+    def __str__(self):
+        return f"{self.who}, {timezone.localtime(self.created_at):%d.%m.%Y %H:%M}"
+
+    @property
+    def who(self):
+        """Ism faqat ariza qoldirganda ma'lum bo'ladi."""
+        return self.lead.name if self.lead else f"Mehmon {self.visitor[:4].upper()}"

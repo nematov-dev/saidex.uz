@@ -210,6 +210,7 @@ UNFOLD = {
         "navigation": [
             {"title": "Asosiy", "items": [
                 {"title": "Bosh sahifa", "icon": "dashboard", "link": reverse_lazy("admin:index")},
+                {"title": "Analitika", "icon": "monitoring", "link": reverse_lazy("admin:core_visit_analytics")},
                 {"title": "Arizalar", "icon": "inbox", "link": reverse_lazy("admin:core_lead_changelist"),
                  "badge": "core.admin_dashboard.new_leads_badge"},
                 {"title": "Chat savollari", "icon": "forum", "link": reverse_lazy("admin:core_chatlog_changelist")},
